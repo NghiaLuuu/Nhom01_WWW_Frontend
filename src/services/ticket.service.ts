@@ -1,6 +1,7 @@
 import { api } from './api';
 import { type Trip } from '../features/admin/api/trip.service';
 import { type User } from '../features/admin/api/user.service';
+import type { CancellationSummary } from '../features/booking/types/cancellation.types';
 
 export interface Ticket {
   id: number;
@@ -12,6 +13,7 @@ export interface Ticket {
   status: 'PENDING_PAYMENT' | 'PAID' | 'CANCEL_REQUESTED' | 'CANCELLED' | 'USED' | 'EXPIRED' | string;
   createdAt: string;
   tickets?: any[];
+  cancellationRequest?: CancellationSummary | null;
 }
 
 export const TicketService = {

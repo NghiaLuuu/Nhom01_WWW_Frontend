@@ -30,6 +30,9 @@ import {
 import { ProfileService } from '../../../services/profile.service';
 import { Link } from 'react-router-dom';
 import { CustomerPersonalizedHub } from '../components/CustomerPersonalizedHub';
+import { CancellationNotice } from '../../booking/components/CancellationNotice';
+import { getBookingDisplayStatus } from '../../booking/utils/cancellation';
+import { useCancellationRefresh } from '../../../hooks/useCancellationRefresh';
 
 export const ProfilePage: React.FC = () => {
   const { user, setUser } = useAuthStore();
@@ -57,56 +60,23 @@ export const ProfilePage: React.FC = () => {
   const [address, setAddress] = useState((user as any)?.address || '');
   const [isUpdatingProfile, setIsUpdatingProfile] = useState(false);
 
-  const fetchHistory = async () => {
-    setIsLoading(true);
+  const fetchHistory = async (silent = false) => {
+    if (!silent) setIsLoading(true);
     try {
       const res = await TicketService.getMyHistory();
-      if (res.success && res.data.length === 0) {
-        setTickets([
-          {
-            id: 1,
-            bookingCode: 'BKG-883921',
-            trip: {
-              id: 1,
-              route: { id: 1, departureLocation: 'TP. Hồ Chí Minh', arrivalLocation: 'Đà Lạt', basePrice: 280000, distance: 305, duration: 6.5 },
-              vehicle: { id: 1, licensePlate: '51B-888.88', capacity: 34 },
-              departureTime: new Date(Date.now() + 86400000 * 2).toISOString(),
-              price: 280000
-            },
-            seats: ['A01', 'A02'],
-            totalPrice: 560000,
-            status: 'PAID',
-            createdAt: new Date().toISOString()
-          },
-          {
-            id: 2,
-            bookingCode: 'BKG-771420',
-            trip: {
-              id: 2,
-              route: { id: 2, departureLocation: 'TP. Hồ Chí Minh', arrivalLocation: 'Nha Trang', basePrice: 320000, distance: 430, duration: 8 },
-              vehicle: { id: 1, licensePlate: '51B-999.68', capacity: 36 },
-              departureTime: new Date(Date.now() - 86400000 * 3).toISOString(),
-              price: 320000
-            },
-            seats: ['B05'],
-            totalPrice: 320000,
-            status: 'USED',
-            createdAt: new Date(Date.now() - 86400000 * 5).toISOString()
-          }
-        ]);
-      } else {
-        setTickets(res.data);
-      }
+      setTickets(Array.isArray(res.data) ? res.data : []);
     } catch {
-      toast.error('Không thể lấy lịch sử đặt vé');
+      if (!silent) toast.error('Không thể lấy lịch sử đặt vé');
     } finally {
-      setIsLoading(false);
+      if (!silent) setIsLoading(false);
     }
   };
 
   useEffect(() => {
     fetchHistory();
   }, []);
+
+  useCancellationRefresh(tickets.some(ticket => ticket.cancellationRequest?.status === 'PENDING'), () => fetchHistory(true));
 
   const handleOpenCancelModal = (ticket: Ticket) => {
     setSelectedTicket(ticket);
@@ -521,7 +491,7 @@ export const ProfilePage: React.FC = () => {
                             Đặt ngày {ticket.createdAt ? new Date(ticket.createdAt).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' }) : 'Gần đây'}
                           </span>
                         </div>
-                        <div>{getStatusBadge(ticket.status)}</div>
+                        <div>{getStatusBadge(getBookingDisplayStatus(ticket))}</div>
                       </div>
 
                       {/* Route Journey Visual */}
@@ -544,6 +514,8 @@ export const ProfilePage: React.FC = () => {
                           <h4 className="text-base sm:text-lg font-bold text-white">{ticket.trip?.route?.arrivalLocation || 'Bến đến'}</h4>
                         </div>
                       </div>
+
+                      <CancellationNotice request={ticket.cancellationRequest} dark />
 
                       {/* Metadata Row */}
                       <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-3 border-t border-slate-700 text-xs text-slate-300">
@@ -573,14 +545,14 @@ export const ProfilePage: React.FC = () => {
                       </div>
 
                       <div className="w-full flex items-center justify-between lg:justify-end gap-3 pt-2">
-                        {ticket.status === 'PAID' ? (
+                        {getBookingDisplayStatus(ticket) === 'PAID' && new Date(ticket.trip?.departureTime).getTime() > Date.now() ? (
                           <button
                             onClick={() => handleOpenCancelModal(ticket)}
                             className="px-3.5 py-1.5 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 hover:text-rose-200 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
                           >
                             Yêu cầu hủy vé
                           </button>
-                        ) : ticket.status === 'CANCEL_REQUESTED' ? (
+                        ) : getBookingDisplayStatus(ticket) === 'CANCEL_REQUESTED' ? (
                           <span className="text-xs text-amber-400 italic">Đang chờ duyệt</span>
                         ) : null}
 

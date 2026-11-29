@@ -29,6 +29,9 @@ import {
 import type { BookingItem, BookingStatus } from '../types/booking.types';
 import { BookingService } from '../api/booking.service';
 import { CancelTicketModal } from '../components/CancelTicketModal';
+import { CancellationNotice } from '../components/CancellationNotice';
+import { getBookingDisplayStatus } from '../utils/cancellation';
+import { useCancellationRefresh } from '../../../hooks/useCancellationRefresh';
 import { ChangeSeatModal } from '../components/ChangeSeatModal';
 import { ArrowLeftRight } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -48,10 +51,9 @@ export const TicketDetailPage: React.FC = () => {
   const [isCancelModalOpen, setIsCancelModalOpen] = useState<boolean>(false);
   const [selectedChangeSeatTicket, setSelectedChangeSeatTicket] = useState<any>(null);
 
-  const fetchBookingDetail = async () => {
+  const fetchBookingDetail = async (silent = false) => {
     if (!id) return;
-    setLoading(true);
-    setError(null);
+    if (!silent) { setLoading(true); setError(null); }
     try {
       const res = await BookingService.getBookingById(id);
       if (res.success && res.data) {
@@ -76,13 +78,15 @@ export const TicketDetailPage: React.FC = () => {
       const msg = err.response?.data?.message || 'Không thể tải chi tiết vé. Vui lòng kiểm tra lại.';
       setError(msg);
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
   };
 
   useEffect(() => {
     fetchBookingDetail();
   }, [id]);
+
+  useCancellationRefresh(booking?.cancellationRequest?.status === 'PENDING', () => fetchBookingDetail(true));
 
   const handleCancelSingleTicket = async (ticketId: number, seatName: string) => {
     const reason = await prompt({
@@ -114,7 +118,8 @@ export const TicketDetailPage: React.FC = () => {
 
   const depTime = booking?.trip?.departureTime ? new Date(booking.trip.departureTime) : null;
   const isPast = depTime && depTime.getTime() < Date.now();
-  const isCanCancel = booking?.status === 'PAID' && !isPast;
+  const displayStatus = booking ? getBookingDisplayStatus(booking) : null;
+  const isCanCancel = displayStatus === 'PAID' && !isPast;
 
   // Format Date Helper
   const formatDateTime = (dateStr?: string) => {
@@ -135,7 +140,7 @@ export const TicketDetailPage: React.FC = () => {
   // Timeline Steps logic
   const isPaid = booking?.status === 'PAID' || booking?.status === 'COMPLETED';
   const isCancelled = booking?.status === 'CANCELLED';
-  const isCancelRequested = booking?.status === 'CANCEL_REQUESTED';
+  const isCancelRequested = displayStatus === 'CANCEL_REQUESTED';
   const isPending = booking?.status === 'PENDING_PAYMENT';
   const isExpired = booking?.status === 'EXPIRED';
 
@@ -259,7 +264,7 @@ export const TicketDetailPage: React.FC = () => {
               Về lịch sử vé
             </button>
             <button
-              onClick={fetchBookingDetail}
+              onClick={() => void fetchBookingDetail()}
               className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl text-sm transition-colors"
             >
               Thử lại
@@ -337,19 +342,19 @@ export const TicketDetailPage: React.FC = () => {
             {/* Status Pill */}
             <div className="sm:text-right">
               <span className={`inline-flex items-center px-4 py-1.5 rounded-full text-sm font-bold shadow-2xs ${
-                booking.status === 'PAID'
+                displayStatus === 'PAID'
                   ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                   : booking.status === 'PENDING_PAYMENT'
                   ? 'bg-amber-50 text-amber-700 border border-amber-200'
-                  : booking.status === 'CANCEL_REQUESTED'
+                  : displayStatus === 'CANCEL_REQUESTED'
                   ? 'bg-purple-50 text-purple-700 border border-purple-200'
                   : 'bg-rose-50 text-rose-700 border border-rose-200'
               }`}>
-                {booking.status === 'PAID' 
+                {displayStatus === 'PAID'
                   ? 'ĐÃ THANH TOÁN' 
                   : booking.status === 'PENDING_PAYMENT' 
                   ? 'CHỜ THANH TOÁN' 
-                  : booking.status === 'CANCEL_REQUESTED' 
+                  : displayStatus === 'CANCEL_REQUESTED'
                   ? 'YÊU CẦU HỦY VÉ' 
                   : 'ĐÃ HỦY'}
               </span>
@@ -358,6 +363,8 @@ export const TicketDetailPage: React.FC = () => {
               </div>
             </div>
           </div>
+
+          <CancellationNotice request={booking.cancellationRequest} />
 
           {/* Trip & Route Information Box */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-gray-50/70 p-6 rounded-3xl border border-gray-100">
