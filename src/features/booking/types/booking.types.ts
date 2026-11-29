@@ -1,4 +1,6 @@
-export type BookingStatus = 'PAID' | 'PENDING_PAYMENT' | 'CANCELLED' | 'COMPLETED' | 'CANCEL_REQUESTED' | 'EXPIRED';
+import type { CancellationRequest, CancellationSummary } from './cancellation.types';
+
+export type BookingStatus = 'PAID' | 'PENDING_PAYMENT' | 'CANCELLED' | 'COMPLETED' | 'CANCEL_REQUESTED' | 'EXPIRED' | 'PARTIALLY_CANCELLED';
 
 export interface RouteInfo {
   id: number;
@@ -71,6 +73,7 @@ export interface BookingItem {
   pickupPoint?: string;
   dropoffPoint?: string;
   paymentMethod?: string;
+  cancellationRequest?: CancellationSummary | null;
 }
 
 export interface PaymentItem {
@@ -82,15 +85,7 @@ export interface PaymentItem {
   createdAt: string;
 }
 
-export interface CancelRequestItem {
-  id: number;
-  booking: BookingItem;
-  reason: string;
-  status: 'PENDING' | 'APPROVED' | 'REJECTED';
-  rejectReason?: string;
-  createdAt: string;
-  resolvedAt?: string;
-}
+export type CancelRequestItem = CancellationRequest;
 
 export interface CancelPolicy {
   timeBeforeDeparture: string;

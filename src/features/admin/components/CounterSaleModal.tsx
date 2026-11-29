@@ -209,7 +209,7 @@ export const CounterSaleModal: React.FC<CounterSaleModalProps> = ({ isOpen, onCl
   if (!isOpen) return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 bg-black/60 backdrop-blur-xs overflow-hidden">
+    <div className="admin-ticket-theme fixed inset-0 z-[100] flex items-center justify-center p-3 bg-black/60 backdrop-blur-xs overflow-hidden">
       <div className="bg-white rounded-3xl w-full max-w-5xl max-h-[calc(100vh-1.5rem)] flex flex-col shadow-2xl border border-gray-100 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
 
         {/* Header */}

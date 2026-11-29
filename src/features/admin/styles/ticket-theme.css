@@ -1,0 +1,47 @@
+/* Compatibility theme scoped to the legacy admin ticket workflow/dialogs.
+   Public booking pages are deliberately not targeted. New screens use slate directly. */
+.admin-ticket-theme { color: #e2e8f0; color-scheme: dark; }
+.admin-ticket-theme .bg-white:not(.ticket-qr-paper) { background-color: #1e293b; }
+.admin-ticket-theme :is(.bg-gray-50, .bg-gray-50\/50, .bg-gray-50\/70, .bg-white\/80) { background-color: #172235; }
+.admin-ticket-theme .bg-gray-100 { background-color: #334155; }
+.admin-ticket-theme .bg-gray-200 { background-color: #475569; }
+.admin-ticket-theme :is(.text-gray-900, .text-gray-800) { color: #f1f5f9; }
+.admin-ticket-theme :is(.text-gray-700, .text-gray-600) { color: #cbd5e1; }
+.admin-ticket-theme :is(.text-gray-500, .text-gray-400) { color: #94a3b8; }
+.admin-ticket-theme .text-gray-300 { color: #64748b; }
+.admin-ticket-theme :is(.border-gray-100, .border-gray-200) { border-color: #334155; }
+.admin-ticket-theme .border-gray-300 { border-color: #475569; }
+.admin-ticket-theme .divide-gray-50 > :not([hidden]) ~ :not([hidden]) { border-color: #334155; }
+.admin-ticket-theme .rounded-3xl { border-radius: 1rem; }
+.admin-ticket-theme .font-black { font-weight: 700; }
+.admin-ticket-theme :is(input:not([type='checkbox']):not([type='radio']), select, textarea) { background-color: #0f172a; color: #e2e8f0; border-color: #475569; }
+.admin-ticket-theme input::placeholder,
+.admin-ticket-theme textarea::placeholder { color: #64748b; }
+.admin-ticket-theme :is(input, select, textarea):focus-visible { outline: 2px solid #60a5fa; outline-offset: 2px; }
+.admin-ticket-theme :is(.bg-blue-50, .bg-blue-50\/70, .bg-blue-100) { background-color: rgb(59 130 246 / 12%); }
+.admin-ticket-theme :is(.text-blue-600, .text-blue-700, .text-blue-800, .text-blue-900, .text-blue-950) { color: #93c5fd; }
+.admin-ticket-theme :is(.border-blue-100, .border-blue-200) { border-color: rgb(59 130 246 / 30%); }
+.admin-ticket-theme .bg-gradient-to-r { background-image: none; background-color: rgb(59 130 246 / 10%); }
+.admin-ticket-theme :is(.bg-emerald-50, .bg-emerald-50\/90, .bg-emerald-100) { background-color: rgb(16 185 129 / 12%); }
+.admin-ticket-theme :is(.text-emerald-600, .text-emerald-700, .text-emerald-800, .text-emerald-950) { color: #6ee7b7; }
+.admin-ticket-theme :is(.border-emerald-100, .border-emerald-200, .border-emerald-300) { border-color: rgb(16 185 129 / 30%); }
+.admin-ticket-theme :is(.bg-rose-50, .bg-rose-50\/90, .bg-rose-100) { background-color: rgb(244 63 94 / 12%); }
+.admin-ticket-theme :is(.text-rose-600, .text-rose-700, .text-rose-800, .text-rose-950) { color: #fda4af; }
+.admin-ticket-theme :is(.border-rose-100, .border-rose-200, .border-rose-300) { border-color: rgb(244 63 94 / 30%); }
+.admin-ticket-theme :is(.bg-amber-50, .bg-amber-50\/90, .bg-amber-100) { background-color: rgb(245 158 11 / 12%); }
+.admin-ticket-theme :is(.text-amber-600, .text-amber-700, .text-amber-800, .text-amber-950) { color: #fcd34d; }
+.admin-ticket-theme :is(.border-amber-100, .border-amber-200, .border-amber-300) { border-color: rgb(245 158 11 / 30%); }
+.admin-ticket-theme .bg-purple-50 { background-color: rgb(168 85 247 / 12%); }
+.admin-ticket-theme .text-purple-700 { color: #d8b4fe; }
+.admin-ticket-theme .border-purple-200 { border-color: rgb(168 85 247 / 30%); }
+.admin-ticket-theme :is([class~='hover:bg-gray-50'], [class~='hover:bg-gray-50/80'], [class~='hover:bg-gray-200'], [class~='hover:bg-white']):hover { background-color: #334155; }
+.admin-ticket-theme [class~='hover:bg-gray-300']:hover { background-color: #64748b; }
+.admin-ticket-theme [class~='hover:bg-blue-100']:hover { background-color: rgb(59 130 246 / 23%); }
+.admin-ticket-theme [class~='hover:bg-rose-100']:hover { background-color: rgb(244 63 94 / 23%); }
+.admin-ticket-theme .ticket-qr-paper { background-color: white; color: #0f172a; }
+@media print {
+  .admin-ticket-theme { color-scheme: light; color: #172033; }
+  .admin-ticket-theme :is(.bg-white, .bg-gray-50, .bg-gray-100, .bg-gray-50\/50, .bg-gray-50\/70, .bg-white\/80) { background-color: white; }
+  .admin-ticket-theme :is(.text-gray-900, .text-gray-800, .text-gray-700, .text-gray-600) { color: #172033; }
+  .admin-ticket-theme :is(.text-gray-400, .text-gray-500) { color: #475569; }
+}

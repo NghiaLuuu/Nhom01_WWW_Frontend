@@ -24,6 +24,9 @@ import {
 import type { BookingItem, BookingStatus } from '../types/booking.types';
 import { BookingService } from '../api/booking.service';
 import { CancelTicketModal } from '../components/CancelTicketModal';
+import { CancellationNotice } from '../components/CancellationNotice';
+import { getBookingDisplayStatus } from '../utils/cancellation';
+import { useCancellationRefresh } from '../../../hooks/useCancellationRefresh';
 import { useAuthStore } from '../../../store/useAuthStore';
 import toast from 'react-hot-toast';
 
@@ -31,6 +34,7 @@ const STATUS_TABS: { label: string; value: string; countKey?: string }[] = [
   { label: 'Tất cả', value: 'ALL' },
   { label: 'Đã thanh toán', value: 'PAID' },
   { label: 'Chờ thanh toán', value: 'PENDING_PAYMENT' },
+  { label: 'Chờ duyệt hủy', value: 'CANCEL_REQUESTED' },
   { label: 'Đã hoàn thành', value: 'COMPLETED' },
   { label: 'Đã hủy', value: 'CANCELLED' },
 ];
@@ -71,9 +75,8 @@ export const BookingHistoryPage: React.FC = () => {
     return ticketSeats?.length ? ticketSeats : (booking.seats || []);
   };
 
-  const fetchBookings = async () => {
-    setLoading(true);
-    setError(null);
+  const fetchBookings = async (silent = false) => {
+    if (!silent) { setLoading(true); setError(null); }
     try {
       const res = await BookingService.getMyHistory();
       if (res.success && Array.isArray(res.data)) {
@@ -104,7 +107,7 @@ export const BookingHistoryPage: React.FC = () => {
       const msg = err.response?.data?.message || 'Không thể tải danh sách vé. Vui lòng thử lại sau.';
       setError(msg);
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
   };
 
@@ -114,26 +117,30 @@ export const BookingHistoryPage: React.FC = () => {
     }
   }, [isAuthenticated]);
 
+  useCancellationRefresh(bookings.some(b => b.cancellationRequest?.status === 'PENDING'), () => fetchBookings(true));
+
   // Status Counts
   const statusCounts = useMemo(() => {
     const counts: Record<string, number> = {
       ALL: bookings.length,
       PAID: 0,
       PENDING_PAYMENT: 0,
+      CANCEL_REQUESTED: 0,
       COMPLETED: 0,
       CANCELLED: 0,
     };
 
     bookings.forEach((b) => {
-      if (b.status === 'PAID') {
+      const displayStatus = getBookingDisplayStatus(b);
+      if (displayStatus === 'PAID') {
         const isPast = b.trip?.departureTime && new Date(b.trip.departureTime).getTime() < Date.now();
         if (isPast) {
           counts['COMPLETED'] = (counts['COMPLETED'] || 0) + 1;
         } else {
           counts['PAID'] = (counts['PAID'] || 0) + 1;
         }
-      } else if (counts[b.status] !== undefined) {
-        counts[b.status] = (counts[b.status] || 0) + 1;
+      } else if (counts[displayStatus] !== undefined) {
+        counts[displayStatus] = (counts[displayStatus] || 0) + 1;
       }
     });
 
@@ -145,7 +152,8 @@ export const BookingHistoryPage: React.FC = () => {
     return bookings.filter((b) => {
       // 1. Status Filter
       const isPast = b.trip?.departureTime && new Date(b.trip.departureTime).getTime() < Date.now();
-      const derivedStatus = b.status === 'PAID' && isPast ? 'COMPLETED' : b.status;
+      const displayStatus = getBookingDisplayStatus(b);
+      const derivedStatus = displayStatus === 'PAID' && isPast ? 'COMPLETED' : displayStatus;
 
       if (activeStatus !== 'ALL' && derivedStatus !== activeStatus) {
         return false;
@@ -268,7 +276,7 @@ export const BookingHistoryPage: React.FC = () => {
 
           <div className="flex items-center space-x-3">
             <button
-              onClick={fetchBookings}
+              onClick={() => void fetchBookings()}
               disabled={loading}
               className="p-2.5 rounded-xl border border-gray-200 hover:bg-gray-50 text-gray-600 transition-colors flex items-center justify-center"
               title="Tải lại dữ liệu"
@@ -407,7 +415,7 @@ export const BookingHistoryPage: React.FC = () => {
             <h3 className="text-lg font-bold text-gray-900">Không thể tải dữ liệu</h3>
             <p className="text-sm text-gray-500 leading-relaxed">{error}</p>
             <button
-              onClick={fetchBookings}
+              onClick={() => void fetchBookings()}
               className="inline-flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl font-semibold text-sm transition-colors shadow-sm"
             >
               <RefreshCw size={16} />
@@ -454,7 +462,7 @@ export const BookingHistoryPage: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {paginatedBookings.map((booking) => {
               const depTime = booking.trip?.departureTime ? new Date(booking.trip.departureTime) : null;
-              const isCanCancel = booking.status === 'PAID' && depTime && depTime.getTime() > Date.now();
+              const isCanCancel = getBookingDisplayStatus(booking) === 'PAID' && depTime && depTime.getTime() > Date.now();
 
               return (
                 <div
@@ -481,7 +489,7 @@ export const BookingHistoryPage: React.FC = () => {
                           </span>
                         </div>
                       </div>
-                      {getStatusBadge(booking.status, booking.trip?.departureTime)}
+                      {getStatusBadge(getBookingDisplayStatus(booking), booking.trip?.departureTime)}
                     </div>
 
                     {/* Route Line */}
@@ -526,6 +534,7 @@ export const BookingHistoryPage: React.FC = () => {
                     </div>
                   </div>
 
+                  {booking.cancellationRequest && <div className="px-6 pb-4"><CancellationNotice request={booking.cancellationRequest} /></div>}
                   {/* Card Actions Footer */}
                   <div className="px-6 py-4 bg-gray-50/70 border-t border-gray-100 flex items-center justify-between gap-2">
                     <div className="flex items-center space-x-2">
@@ -588,7 +597,7 @@ export const BookingHistoryPage: React.FC = () => {
                 <tbody className="divide-y divide-gray-100 text-gray-700">
                   {paginatedBookings.map((booking) => {
                     const depTime = booking.trip?.departureTime ? new Date(booking.trip.departureTime) : null;
-                    const isCanCancel = booking.status === 'PAID' && depTime && depTime.getTime() > Date.now();
+                    const isCanCancel = getBookingDisplayStatus(booking) === 'PAID' && depTime && depTime.getTime() > Date.now();
 
                     return (
                       <tr key={booking.id} className="hover:bg-gray-50/60 transition-colors">
@@ -630,7 +639,8 @@ export const BookingHistoryPage: React.FC = () => {
                           {Number(booking.totalPrice).toLocaleString('vi-VN')}₫
                         </td>
                         <td className="py-4 px-6 whitespace-nowrap">
-                          {getStatusBadge(booking.status, booking.trip?.departureTime)}
+                          {getStatusBadge(getBookingDisplayStatus(booking), booking.trip?.departureTime)}
+                          {booking.cancellationRequest?.status === 'REJECTED' && <p className="mt-2 max-w-56 whitespace-normal break-words text-xs text-rose-600">Lý do từ chối: {booking.cancellationRequest.rejectReason}</p>}
                         </td>
                         <td className="py-4 px-6 text-right whitespace-nowrap">
                           <div className="flex items-center justify-end space-x-2">

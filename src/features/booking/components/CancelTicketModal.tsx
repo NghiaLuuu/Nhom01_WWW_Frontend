@@ -56,7 +56,7 @@ export const CancelTicketModal: React.FC<CancelTicketModalProps> = ({
     const diffHours = (departure - now) / (1000 * 60 * 60);
 
     const rate = diffHours > 2 ? 0.8 : 0.0;
-const total = Number(booking.totalPrice) || 0;
+    const total = Number(booking.totalPrice) || 0;
     const refAmount = Math.round(total * rate);
     const fee = total - refAmount;
 
@@ -115,7 +115,7 @@ const total = Number(booking.totalPrice) || 0;
               <AlertTriangle className="text-white" size={22} />
             </div>
             <div>
-              <h3 className="text-lg font-bold">Xác nhận hủy vé</h3>
+              <h3 className="text-lg font-bold">Yêu cầu hủy vé</h3>
               <p className="text-xs text-red-100">Mã đơn: #{booking.id}</p>
             </div>
           </div>
@@ -191,6 +191,9 @@ const total = Number(booking.totalPrice) || 0;
           </div>
 
           {/* Reason Selection */}
+          <p className="rounded-xl border border-blue-100 bg-blue-50 p-3 text-xs leading-relaxed text-blue-800">
+            Yêu cầu sẽ được gửi đến nhân viên xét duyệt. Vé chỉ bị hủy sau khi được duyệt; số tiền hoàn ở trên là dự kiến.
+          </p>
           <div className="space-y-2">
             <label className="block text-sm font-semibold text-gray-800">
               Lý do hủy vé <span className="text-red-500">*</span>
@@ -216,6 +219,7 @@ const total = Number(booking.totalPrice) || 0;
                 onChange={(e) => setCustomReason(e.target.value)}
                 placeholder="Nhập lý do chi tiết..."
                 rows={2}
+                maxLength={1000}
                 className="w-full mt-2 bg-gray-50 border border-gray-200 rounded-xl p-3 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-500"
               />
             )}
@@ -286,7 +290,7 @@ const total = Number(booking.totalPrice) || 0;
               {isSubmitting ? (
                 <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
               ) : (
-                <span>Xác nhận hủy</span>
+                <span>Gửi yêu cầu hủy</span>
               )}
             </button>
           </div>

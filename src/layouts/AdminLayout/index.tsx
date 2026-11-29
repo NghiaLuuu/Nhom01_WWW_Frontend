@@ -5,12 +5,13 @@ import { Header } from './Header';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 
 export const AdminLayout: React.FC = () => {
-  const [isCollapsed, setIsCollapsed] = useState(false);
+  const [isCollapsed, setIsCollapsed] = useState(() => window.matchMedia('(max-width: 768px)').matches);
   const location = useLocation();
   const titles: Record<string, string> = {
     "/admin": "Bảng điều khiển",
     "/admin/trips": "Quản lý chuyến xe",
     "/admin/tickets": "Quản lý đặt vé",
+    "/admin/cancel-requests": "Yêu cầu hủy vé",
     "/admin/users": "Tài khoản & quyền",
     "/admin/profile": "Hồ sơ cá nhân",
     "/admin/vehicles-drivers": "Quản lý xe & tài xế",
