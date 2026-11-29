@@ -1,5 +1,5 @@
 import { VietnameseDateInput } from '../../../components/VietnameseDateInput';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useAuthStore } from '../../../store/useAuthStore';
 import { ProfileService } from '../../../services/profile.service';
 import toast from 'react-hot-toast';
@@ -33,16 +33,40 @@ export const AdminProfilePage: React.FC = () => {
   const [isUpdatingPassword, setIsUpdatingPassword] = useState(false);
 
   // Profile update state
-  const displayName = user?.fullName || 'Lưu Trung Nghĩa (Admin)';
-  const displayEmail = user?.email || 'admin@vexe.vn';
-  const displayRole = (user as any)?.role?.name?.replace('ROLE_', '') || (user as any)?.roles?.[0]?.replace('ROLE_', '') || 'QUẢN TRỊ VIÊN';
-  const displayStation = (user as any)?.workStation || 'Trụ sở VEXELuxury TP.HCM';
-  const displayStaffCode = (user as any)?.staffCode || 'NV-ADMIN-01';
-
-  const [fullName, setFullName] = useState(user?.fullName || 'Lưu Trung Nghĩa');
-  const [phoneNumber, setPhoneNumber] = useState((user as any)?.phoneNumber || '0909 123 456');
-  const [dateOfBirth, setDateOfBirth] = useState((user as any)?.dateOfBirth ? String((user as any).dateOfBirth).split('T')[0] : '1992-08-15');
+  const [profileData, setProfileData] = useState<any>(user);
+  const [fullName, setFullName] = useState(user?.fullName || '');
+  const [phoneNumber, setPhoneNumber] = useState((user as any)?.phoneNumber || '');
+  const [dateOfBirth, setDateOfBirth] = useState((user as any)?.dateOfBirth ? String((user as any).dateOfBirth).split('T')[0] : '');
   const [isUpdatingProfile, setIsUpdatingProfile] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    const loadProfile = async () => {
+      try {
+        const res = await ProfileService.getProfile();
+        if (active && res?.success && res.data) {
+          const p = res.data;
+          setProfileData(p);
+          setFullName(p.fullName || '');
+          setPhoneNumber(p.phoneNumber || '');
+          setDateOfBirth(p.dateOfBirth ? String(p.dateOfBirth).split('T')[0] : '');
+          setUser(p);
+        }
+      } catch (error) {
+        console.error('Không thể tải hồ sơ quản trị viên:', error);
+      }
+    };
+    void loadProfile();
+    return () => { active = false; };
+  }, []);
+
+  const displayName = profileData?.fullName || user?.fullName || 'Quản Trị Viên';
+  const displayEmail = profileData?.email || user?.email || '';
+  const rawRoleName = profileData?.role?.name || (user as any)?.role?.name || (user as any)?.roles?.[0] || 'ROLE_STAFF';
+  const isAdminRole = rawRoleName === 'ROLE_ADMIN' || (user?.roles || []).includes('ROLE_ADMIN');
+  const displayRole = isAdminRole ? 'ADMIN' : rawRoleName.replace('ROLE_', '');
+  const displayStation = profileData?.workStation || (user as any)?.workStation || 'Trụ sở VEXELuxury TP.HCM';
+  const displayStaffCode = profileData?.staffCode || (user as any)?.staffCode || '—';
 
   const handleChangePassword = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -70,12 +94,24 @@ export const AdminProfilePage: React.FC = () => {
 
   const handleUpdateProfile = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!fullName.trim()) {
+      toast.error('Họ và tên không được để trống');
+      return;
+    }
     setIsUpdatingProfile(true);
     try {
-      const res = await ProfileService.updateProfile({ fullName, phoneNumber, dateOfBirth });
+      const res = await ProfileService.updateProfile({
+        fullName: fullName.trim(),
+        phoneNumber: phoneNumber.trim() || null,
+        dateOfBirth: dateOfBirth || null,
+      });
       toast.success('Cập nhật hồ sơ thành công!');
-      if (res.data) {
-        setUser({ ...user, ...res.data });
+      if (res?.data) {
+        setProfileData(res.data);
+        setFullName(res.data.fullName || fullName.trim());
+        setPhoneNumber(res.data.phoneNumber || '');
+        setDateOfBirth(res.data.dateOfBirth ? String(res.data.dateOfBirth).split('T')[0] : '');
+        setUser(res.data);
       }
     } catch (error: any) {
       toast.error(error.response?.data?.message || 'Có lỗi xảy ra khi cập nhật hồ sơ');
@@ -147,7 +183,7 @@ export const AdminProfilePage: React.FC = () => {
               </div>
               <div className="flex items-center gap-2.5 text-xs text-slate-300 bg-slate-900/60 border border-slate-700/60 px-3 py-2 rounded-xl sm:col-span-2 lg:col-span-1">
                 <Briefcase size={15} className="text-blue-400 shrink-0" />
-                <span>Quyền: <strong className="text-white">Toàn Quyền Quản Trị</strong></span>
+                <span>Quyền: <strong className="text-white">{isAdminRole ? 'Toàn Quyền Quản Trị' : 'Nhân Viên Điều Phối'}</strong></span>
               </div>
             </div>
           </div>

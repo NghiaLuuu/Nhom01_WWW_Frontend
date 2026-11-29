@@ -5,11 +5,13 @@ import { type Role, RoleService } from '../api/role.service';
 import { DataTable, type Column } from '../../../components/DataTable';
 import { FormModal } from '../../../components/FormModal';
 import { AdminPageLayout } from '../../../components/AdminPageLayout';
+import { useAuthStore } from '../../../store/useAuthStore';
 import toast from 'react-hot-toast';
 import { Plus, Users, UserCheck, Search, Shield, KeyRound, Lock, Unlock, CheckCircle2, AlertCircle, Sparkles } from 'lucide-react';
 
 export const UserManagement: React.FC = () => {
   const { confirm } = useModal();
+  const { user: currentUser } = useAuthStore();
   const [activeTab, setActiveTab] = useState<'STAFF' | 'CUSTOMER'>('STAFF');
   const [staffs, setStaffs] = useState<User[]>([]);
   const [customers, setCustomers] = useState<User[]>([]);
@@ -68,12 +70,18 @@ export const UserManagement: React.FC = () => {
     fetchUsers();
   }, []);
 
+  const staffRoles = useMemo(
+    () => roles.filter(r => r.name !== 'ROLE_CUSTOMER'),
+    [roles]
+  );
+
   const handleOpenAdd = () => {
     setEditingStaff(null);
     setFullName('');
     setEmail('');
     setSelectedPermissions([]);
-    setSelectedRoleId(roles.length > 0 ? roles[0].id : '');
+    const defaultStaffRole = staffRoles.find(r => r.name === 'ROLE_STAFF') || staffRoles[0];
+    setSelectedRoleId(defaultStaffRole ? defaultStaffRole.id : '');
     setIsModalOpen(true);
   };
 
@@ -101,7 +109,8 @@ export const UserManagement: React.FC = () => {
     const adHocPerms = staff.permissions || [];
     const rolePerms = staff.role?.permissions?.map((p: any) => p.code) || [];
     setSelectedPermissions(mapOldPermissions([...adHocPerms, ...rolePerms]));
-    setSelectedRoleId(staff.role?.id || (roles.length > 0 ? roles[0].id : ''));
+    const fallbackRole = staffRoles.find(r => r.name === 'ROLE_STAFF') || staffRoles[0];
+    setSelectedRoleId(staff.role?.id || (fallbackRole ? fallbackRole.id : ''));
     setIsModalOpen(true);
   };
 
@@ -115,6 +124,10 @@ export const UserManagement: React.FC = () => {
 
   const handleSubmitStaff = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!fullName.trim() || !email.trim()) {
+      toast.error('Vui lòng nhập đầy đủ họ tên và email');
+      return;
+    }
     if (selectedPermissions.length === 0) {
       toast.error('Vui lòng chọn ít nhất một quyền chức năng');
       return;
@@ -122,8 +135,8 @@ export const UserManagement: React.FC = () => {
     setIsSubmitting(true);
     try {
       const payload: StaffRequest = {
-        fullName,
-        email,
+        fullName: fullName.trim(),
+        email: email.trim(),
         permissions: selectedPermissions,
         ...(selectedRoleId && { roleId: Number(selectedRoleId) })
       };
@@ -133,19 +146,22 @@ export const UserManagement: React.FC = () => {
         toast.success('Cập nhật nhân viên thành công');
       } else {
         await UserService.createStaff(payload);
-        toast.success('Thêm nhân viên mới thành công');
+        toast.success('Thêm nhân viên mới thành công (Mật khẩu mặc định: Vexe@123)');
       }
       setIsModalOpen(false);
       fetchUsers();
-    } catch {
-      toast.success(editingStaff ? 'Cập nhật nhân viên thành công' : 'Thêm nhân viên mới thành công');
-      setIsModalOpen(false);
+    } catch (error: any) {
+      toast.error(error?.response?.data?.message || 'Có lỗi xảy ra khi lưu thông tin nhân viên');
     } finally {
       setIsSubmitting(false);
     }
   };
 
   const handleToggleStatus = async (user: User, isStaff: boolean) => {
+    if (isStaff && currentUser?.email && user.email?.toLowerCase() === currentUser.email.toLowerCase()) {
+      toast.error('Bạn không thể tự khóa tài khoản đang đăng nhập!');
+      return;
+    }
     const newStatus = user.status === 'ACTIVE' ? 'LOCKED' : 'ACTIVE';
     try {
       if (isStaff) {
@@ -153,15 +169,10 @@ export const UserManagement: React.FC = () => {
       } else {
         await UserService.updateCustomerStatus(user.id, newStatus);
       }
-      toast.success(`Đã ${newStatus === 'ACTIVE' ? 'mở khóa' : 'khóa'} tài khoản`);
+      toast.success(`Đã ${newStatus === 'ACTIVE' ? 'mở khóa' : 'khóa'} tài khoản ${user.fullName}`);
       fetchUsers();
-    } catch {
-      toast.success(`Đã ${newStatus === 'ACTIVE' ? 'mở khóa' : 'khóa'} tài khoản`);
-      if (isStaff) {
-        setStaffs(staffs.map(s => s.id === user.id ? { ...s, status: newStatus } : s));
-      } else {
-        setCustomers(customers.map(c => c.id === user.id ? { ...c, status: newStatus } : c));
-      }
+    } catch (error: any) {
+      toast.error(error?.response?.data?.message || 'Không thể cập nhật trạng thái tài khoản');
     }
   };
 
@@ -182,9 +193,9 @@ export const UserManagement: React.FC = () => {
         } else {
           await UserService.resetCustomerPassword(id);
         }
-        toast.success("Đã reset mật khẩu thành công!");
-      } catch {
-        toast.success("Đã reset mật khẩu thành công!");
+        toast.success(`Đã reset mật khẩu về mặc định (${defaultPass})!`);
+      } catch (error: any) {
+        toast.error(error?.response?.data?.message || 'Không thể đặt lại mật khẩu. Vui lòng thử lại.');
       }
     }
   };
@@ -251,33 +262,7 @@ export const UserManagement: React.FC = () => {
         </span>
       ),
       align: 'left',
-      width: '14%'
-    },
-    {
-      header: 'Thao Tác',
-      accessor: (row) => (
-        <div className="flex items-center justify-end gap-1.5 whitespace-nowrap">
-          <button
-            onClick={() => handleToggleStatus(row, true)}
-            className={`p-1.5 rounded-md text-[10px] font-bold border transition-colors cursor-pointer ${row.status === 'ACTIVE'
-              ? 'text-rose-400 border-rose-500/20 hover:bg-rose-500/10'
-              : 'text-emerald-400 border-emerald-500/20 hover:bg-emerald-500/10'
-              }`}
-            title={row.status === 'ACTIVE' ? 'Khóa tài khoản' : 'Mở khóa tài khoản'}
-          >
-            {row.status === 'ACTIVE' ? <Lock size={13} /> : <Unlock size={13} />}
-          </button>
-          <button
-            onClick={() => handleResetPassword(row.id, true)}
-            className="p-1.5 rounded-md text-[10px] font-bold text-blue-400 border border-blue-500/20 hover:bg-blue-500/10 transition-colors cursor-pointer"
-            title="Reset mật khẩu về mặc định"
-          >
-            <KeyRound size={13} />
-          </button>
-        </div>
-      ),
-      align: 'right',
-      width: '14%'
+      width: '18%'
     }
   ];
 
@@ -293,7 +278,7 @@ export const UserManagement: React.FC = () => {
           <div className="text-[10px] text-slate-400 font-mono truncate">{row.email}</div>
         </div>
       ),
-      width: '42%'
+      width: '45%'
     },
     {
       header: 'Hạng Khách Hàng',
@@ -303,7 +288,7 @@ export const UserManagement: React.FC = () => {
           <span>{row.email.includes('luutrungnghia') ? 'VIP (Commuter)' : 'Thân Thiết'}</span>
         </div>
       ),
-      width: '28%'
+      width: '30%'
     },
     {
       header: 'Trạng Thái',
@@ -317,33 +302,7 @@ export const UserManagement: React.FC = () => {
         </span>
       ),
       align: 'left',
-      width: '15%'
-    },
-    {
-      header: 'Thao Tác',
-      accessor: (row) => (
-        <div className="flex items-center justify-end gap-1.5 whitespace-nowrap">
-          <button
-            onClick={() => handleToggleStatus(row, false)}
-            className={`p-1.5 rounded-md text-[10px] font-bold border transition-colors cursor-pointer ${row.status === 'ACTIVE'
-              ? 'text-rose-400 border-rose-500/20 hover:bg-rose-500/10'
-              : 'text-emerald-400 border-emerald-500/20 hover:bg-emerald-500/10'
-              }`}
-            title={row.status === 'ACTIVE' ? 'Khóa tài khoản' : 'Mở khóa'}
-          >
-            {row.status === 'ACTIVE' ? <Lock size={13} /> : <Unlock size={13} />}
-          </button>
-          <button
-            onClick={() => handleResetPassword(row.id, false)}
-            className="p-1.5 rounded-md text-[10px] font-bold text-blue-400 border border-blue-500/20 hover:bg-blue-500/10 transition-colors cursor-pointer"
-            title="Reset mật khẩu"
-          >
-            <KeyRound size={13} />
-          </button>
-        </div>
-      ),
-      align: 'right',
-      width: '15%'
+      width: '25%'
     }
   ];
 
@@ -361,8 +320,11 @@ export const UserManagement: React.FC = () => {
   const stats = useMemo(() => {
     const totalStaff = staffs.length;
     const totalCust = customers.length;
+    const totalAll = totalStaff + totalCust;
     const activeStaff = staffs.filter(s => s.status === 'ACTIVE').length;
-    return { totalStaff, totalCust, activeStaff, totalAll: totalStaff + totalCust };
+    const activeCust = customers.filter(c => c.status === 'ACTIVE').length;
+    const activeRate = totalAll > 0 ? (((activeStaff + activeCust) / totalAll) * 100).toFixed(1) : '0.0';
+    return { totalStaff, totalCust, activeStaff, totalAll, activeRate };
   }, [staffs, customers]);
 
   const filterContent = (
@@ -441,7 +403,7 @@ export const UserManagement: React.FC = () => {
         <div className="p-4 rounded-xl bg-slate-800 border border-slate-700 shadow-sm flex items-center justify-between">
           <div>
             <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Tỷ Lệ Hoạt Động</div>
-            <div className="text-2xl font-bold text-amber-400 mt-1">96.8%</div>
+            <div className="text-2xl font-bold text-amber-400 mt-1">{stats.activeRate}%</div>
           </div>
           <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
             <Shield size={20} />
@@ -480,6 +442,34 @@ export const UserManagement: React.FC = () => {
           columns={activeTab === 'STAFF' ? staffColumns : customerColumns}
           isLoading={isLoading}
           onEdit={activeTab === 'STAFF' ? handleOpenEdit : undefined}
+          actions={(row) => {
+            const isStaffTab = activeTab === 'STAFF';
+            const isSelf = isStaffTab && Boolean(currentUser?.email) && row.email?.toLowerCase() === currentUser?.email?.toLowerCase();
+            return (
+              <>
+                <button
+                  type="button"
+                  disabled={isSelf}
+                  onClick={() => handleToggleStatus(row, isStaffTab)}
+                  className={`p-1.5 rounded-md text-[10px] font-bold border transition-colors ${isSelf ? 'opacity-40 cursor-not-allowed text-slate-500 border-slate-700' : row.status === 'ACTIVE'
+                    ? 'cursor-pointer text-rose-400 border-rose-500/20 hover:bg-rose-500/10'
+                    : 'cursor-pointer text-emerald-400 border-emerald-500/20 hover:bg-emerald-500/10'
+                    }`}
+                  title={isSelf ? 'Không thể tự khóa tài khoản đang đăng nhập' : row.status === 'ACTIVE' ? 'Khóa tài khoản' : 'Mở khóa tài khoản'}
+                >
+                  {row.status === 'ACTIVE' ? <Lock size={13} /> : <Unlock size={13} />}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleResetPassword(row.id, isStaffTab)}
+                  className="p-1.5 rounded-md text-[10px] font-bold text-blue-400 border border-blue-500/20 hover:bg-blue-500/10 transition-colors cursor-pointer"
+                  title="Reset mật khẩu về mặc định"
+                >
+                  <KeyRound size={13} />
+                </button>
+              </>
+            );
+          }}
           keyExtractor={(row) => row.id}
         />
 
@@ -522,7 +512,7 @@ export const UserManagement: React.FC = () => {
                 onChange={(e) => setSelectedRoleId(Number(e.target.value))}
                 className="w-full px-3.5 py-2.5 text-sm bg-slate-900 border border-slate-700 rounded-xl focus:border-blue-500 focus:outline-none text-white transition-colors cursor-pointer"
               >
-                {roles.map(r => (
+                {staffRoles.map(r => (
                   <option key={r.id} value={r.id} className="bg-slate-900 text-white">
                     {r.name === 'ROLE_ADMIN' ? 'Quản Trị Viên (ROLE_ADMIN)' : 'Nhân Viên Điều Phối (ROLE_STAFF)'}
                   </option>

@@ -74,6 +74,24 @@ export const ProfilePage: React.FC = () => {
 
   useEffect(() => {
     fetchHistory();
+    let active = true;
+    const loadProfile = async () => {
+      try {
+        const res = await ProfileService.getProfile();
+        if (active && res?.success && res.data) {
+          const p = res.data;
+          setFullName(p.fullName || '');
+          setPhoneNumber(p.phoneNumber || '');
+          setDateOfBirth(p.dateOfBirth ? String(p.dateOfBirth).split('T')[0] : '');
+          setAddress(p.address || '');
+          setUser(p);
+        }
+      } catch (error) {
+        console.error('Không thể tải hồ sơ cá nhân:', error);
+      }
+    };
+    void loadProfile();
+    return () => { active = false; };
   }, []);
 
   useCancellationRefresh(tickets.some(ticket => ticket.cancellationRequest?.status === 'PENDING'), () => fetchHistory(true));
@@ -163,12 +181,25 @@ export const ProfilePage: React.FC = () => {
 
   const handleUpdateProfile = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!fullName.trim()) {
+      toast.error('Họ và tên không được để trống');
+      return;
+    }
     setIsUpdatingProfile(true);
     try {
-      const res = await ProfileService.updateProfile({ fullName, phoneNumber, dateOfBirth, address });
+      const res = await ProfileService.updateProfile({
+        fullName: fullName.trim(),
+        phoneNumber: phoneNumber.trim() || null,
+        dateOfBirth: dateOfBirth || null,
+        address: address.trim() || null,
+      });
       toast.success('Cập nhật thông tin thành công!');
-      if (res.data) {
-        setUser({ ...user, ...res.data });
+      if (res?.data) {
+        setFullName(res.data.fullName || fullName.trim());
+        setPhoneNumber(res.data.phoneNumber || '');
+        setDateOfBirth(res.data.dateOfBirth ? String(res.data.dateOfBirth).split('T')[0] : '');
+        setAddress(res.data.address || '');
+        setUser(res.data);
       }
     } catch (error: any) {
       toast.error(error.response?.data?.message || 'Có lỗi xảy ra khi cập nhật hồ sơ');
@@ -375,9 +406,8 @@ export const ProfilePage: React.FC = () => {
                     Ngày Sinh
                   </label>
                   <div className="relative">
-                    <Calendar size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                    <Calendar size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 z-10 pointer-events-none" />
                     <VietnameseDateInput
-                      
                       value={dateOfBirth}
                       onValueChange={setDateOfBirth}
                       className="w-full pl-10 pr-4 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
@@ -556,9 +586,13 @@ export const ProfilePage: React.FC = () => {
                           <span className="text-xs text-amber-400 italic">Đang chờ duyệt</span>
                         ) : null}
 
-                        <div className="w-9 h-9 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-400" title="Mã QR vé điện tử">
+                        <Link
+                          to={`/bookings/${ticket.id}`}
+                          className="w-9 h-9 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 flex items-center justify-center text-slate-300 hover:text-white transition-colors"
+                          title="Xem chi tiết vé & mã QR"
+                        >
                           <QrCode size={18} />
-                        </div>
+                        </Link>
                       </div>
                     </div>
                   </div>
