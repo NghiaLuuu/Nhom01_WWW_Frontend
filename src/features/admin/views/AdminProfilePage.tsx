@@ -2,6 +2,11 @@ import { VietnameseDateInput } from '../../../components/VietnameseDateInput';
 import React, { useEffect, useState } from 'react';
 import { useAuthStore } from '../../../store/useAuthStore';
 import { ProfileService } from '../../../services/profile.service';
+import {
+  ALL_GRANULAR_PERMISSION_CODES,
+  getPermissionLabel,
+  normalizeToGranularPermissions,
+} from '../constants/permissions';
 import toast from 'react-hot-toast';
 import {
   User,
@@ -67,6 +72,17 @@ export const AdminProfilePage: React.FC = () => {
   const displayRole = isAdminRole ? 'ADMIN' : rawRoleName.replace('ROLE_', '');
   const displayStation = profileData?.workStation || (user as any)?.workStation || 'Trụ sở VEXELuxury TP.HCM';
   const displayStaffCode = profileData?.staffCode || (user as any)?.staffCode || '—';
+  const displayStatus = profileData?.status || 'ACTIVE';
+  const displayHireDate = profileData?.hireDate
+    ? new Date(profileData.hireDate).toLocaleDateString('vi-VN')
+    : '—';
+  const grantedPermissions = isAdminRole
+    ? ALL_GRANULAR_PERMISSION_CODES
+    : normalizeToGranularPermissions(
+        (profileData?.permissions && profileData.permissions.length > 0)
+          ? profileData.permissions
+          : (profileData?.role?.permissions || user?.roles || [])
+      );
 
   const handleChangePassword = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -130,9 +146,9 @@ export const AdminProfilePage: React.FC = () => {
             <span>Trung Tâm Định Danh & Tác Nghiệp</span>
           </div>
           <h1 className="text-2xl font-bold text-white tracking-tight flex items-center gap-3">
-            Hồ Sơ Quản Trị Viên
+            Hồ Sơ Nhân Sự Quản Trị
             <span className="text-xs font-mono font-medium bg-blue-500/10 text-blue-400 border border-blue-500/20 px-2.5 py-0.5 rounded-full">
-              SOC Verified
+              {displayStaffCode}
             </span>
           </h1>
           <p className="text-sm text-slate-400 mt-1">
@@ -332,41 +348,50 @@ export const AdminProfilePage: React.FC = () => {
             <div className="bg-slate-800 border border-slate-700 rounded-xl p-5 shadow-sm">
               <h4 className="text-xs font-bold uppercase tracking-wider text-blue-400 flex items-center gap-2 mb-3">
                 <ShieldCheck size={16} />
-                <span>Thẩm Quyền Tác Nghiệp</span>
+                <span>Quyền Hạn Được Cấp ({grantedPermissions.length})</span>
               </h4>
               <div className="space-y-2 text-xs">
                 <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/60 border border-slate-700/60">
-                  <span className="text-slate-400">Cấp an ninh</span>
-                  <span className="text-blue-400 font-semibold font-mono">SOC Level-3</span>
+                  <span className="text-slate-400">Vai trò hệ thống</span>
+                  <span className="text-blue-400 font-semibold font-mono">{isAdminRole ? 'ROLE_ADMIN' : 'ROLE_STAFF'}</span>
                 </div>
                 <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/60 border border-slate-700/60">
-                  <span className="text-slate-400">AI Prompt & Vector</span>
-                  <span className="text-emerald-400 font-semibold">Toàn Quyền</span>
+                  <span className="text-slate-400">Phạm vi quyền</span>
+                  <span className="text-emerald-400 font-semibold">
+                    {isAdminRole ? 'Toàn quyền hệ thống' : `${grantedPermissions.length} quyền chi tiết`}
+                  </span>
                 </div>
-                <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/60 border border-slate-700/60">
-                  <span className="text-slate-400">Giám sát phiên</span>
-                  <span className="text-blue-400 font-semibold">Live Inspector</span>
-                </div>
+                {!isAdminRole && grantedPermissions.length > 0 && (
+                  <div className="p-2.5 rounded-lg bg-slate-900/60 border border-slate-700/60 flex flex-wrap gap-1.5 max-h-40 overflow-y-auto">
+                    {grantedPermissions.map(code => (
+                      <span key={code} className="px-2 py-0.5 rounded bg-blue-500/10 border border-blue-500/20 text-[10px] text-blue-300">
+                        {getPermissionLabel(code)}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
 
             <div className="bg-slate-800 border border-slate-700 rounded-xl p-5 shadow-sm">
               <h4 className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2 mb-3">
                 <CheckCircle2 size={16} className="text-emerald-400" />
-                <span>Trạng Thái Tài Khoản</span>
+                <span>Thông Tin Tài Khoản</span>
               </h4>
               <div className="space-y-2 text-xs text-slate-300">
-                <p className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  <span>Định danh: <strong>Đã chứng thực</strong></span>
+                <p className="flex items-center justify-between">
+                  <span className="text-slate-400">Trạng thái:</span>
+                  <strong className={displayStatus === 'ACTIVE' ? 'text-emerald-400' : 'text-rose-400'}>
+                    {displayStatus === 'ACTIVE' ? 'Đang hoạt động' : 'Đã khóa'}
+                  </strong>
                 </p>
-                <p className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  <span>Xác thực 2 lớp: <strong>Kích hoạt</strong></span>
+                <p className="flex items-center justify-between">
+                  <span className="text-slate-400">Mã nhân sự:</span>
+                  <strong className="font-mono text-white">{displayStaffCode}</strong>
                 </p>
-                <p className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
-                  <span>Khóa mã hóa: <strong>AES-256 GCM</strong></span>
+                <p className="flex items-center justify-between">
+                  <span className="text-slate-400">Ngày vào làm:</span>
+                  <strong className="font-mono text-white">{displayHireDate}</strong>
                 </p>
               </div>
             </div>
