@@ -271,7 +271,7 @@ export const UserManagement: React.FC = () => {
       accessor: (row) => (
         <div className="min-w-0">
           <div className="flex items-center gap-1.5">
-            <span className="font-mono font-medium text-blue-400 text-xs whitespace-nowrap">#{row.staffCode || 'NV-001'}</span>
+            <span className="font-mono font-medium text-blue-400 text-xs whitespace-nowrap">{row.staffCode ? `#${row.staffCode}` : '—'}</span>
             <span className="font-semibold text-white text-xs truncate">{row.fullName}</span>
           </div>
           <div className="text-[10px] text-slate-400 font-mono truncate">{row.email}</div>
@@ -355,12 +355,11 @@ export const UserManagement: React.FC = () => {
       width: '45%'
     },
     {
-      header: 'Hạng Khách Hàng',
+      header: 'Số Điện Thoại',
       accessor: (row) => (
-        <div className="flex items-center gap-1.5 text-xs whitespace-nowrap font-medium text-slate-300">
-          <Sparkles size={12} className="text-amber-400 shrink-0" />
-          <span>{row.email.includes('luutrungnghia') ? 'VIP (Commuter)' : 'Thân Thiết'}</span>
-        </div>
+        <span className="text-xs font-mono text-slate-300 whitespace-nowrap">
+          {(row as any).phoneNumber || '—'}
+        </span>
       ),
       width: '30%'
     },
@@ -450,7 +449,7 @@ export const UserManagement: React.FC = () => {
         <div className="p-4 rounded-xl bg-slate-800 border border-slate-700 shadow-sm flex items-center justify-between">
           <div>
             <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Tổng Tài Khoản</div>
-            <div className="text-2xl font-bold text-white mt-1">{stats.totalAll} User</div>
+            <div className="text-2xl font-bold text-white mt-1">{stats.totalAll} tài khoản</div>
           </div>
           <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
             <Users size={20} />
@@ -459,8 +458,8 @@ export const UserManagement: React.FC = () => {
 
         <div className="p-4 rounded-xl bg-slate-800 border border-slate-700 shadow-sm flex items-center justify-between">
           <div>
-            <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Nhân Viên Vận Hành</div>
-            <div className="text-2xl font-bold text-blue-400 mt-1">{stats.totalStaff} Cán bộ</div>
+            <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Nhân Viên</div>
+            <div className="text-2xl font-bold text-blue-400 mt-1">{stats.totalStaff} nhân viên</div>
           </div>
           <div className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
             <UserCheck size={20} />
@@ -469,8 +468,8 @@ export const UserManagement: React.FC = () => {
 
         <div className="p-4 rounded-xl bg-slate-800 border border-slate-700 shadow-sm flex items-center justify-between">
           <div>
-            <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Khách Hàng Thành Viên</div>
-            <div className="text-2xl font-bold text-emerald-400 mt-1">{stats.totalCust} Khách</div>
+            <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Khách Hàng</div>
+            <div className="text-2xl font-bold text-emerald-400 mt-1">{stats.totalCust} khách hàng</div>
           </div>
           <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
             <Sparkles size={20} />
@@ -501,7 +500,7 @@ export const UserManagement: React.FC = () => {
                 }`}
             >
               <UserCheck size={15} />
-              <span>Đội Ngũ Nhân Viên ({staffs.length})</span>
+              <span>Danh Sách Nhân Viên ({staffs.length})</span>
             </button>
           )}
           {canViewCustomer && (
@@ -513,7 +512,7 @@ export const UserManagement: React.FC = () => {
                 }`}
             >
               <Users size={15} />
-              <span>Khách Hàng Thành Viên ({customers.length})</span>
+              <span>Danh Sách Khách Hàng ({customers.length})</span>
             </button>
           )}
         </div>

@@ -139,8 +139,13 @@ export const RouteManagement: React.FC = () => {
   const stats = useMemo(() => {
     const total = routes.length;
     const avgPrice = total > 0 ? Math.round(routes.reduce((acc, cur) => acc + cur.basePrice, 0) / total) : 0;
-    const avgDistance = total > 0 ? Math.round(routes.reduce((acc, cur) => acc + (cur.distance || 300), 0) / total) : 0;
-    return { total, avgPrice, avgDistance };
+    const routesWithDistance = routes.filter((r) => typeof r.distance === 'number' && r.distance > 0);
+    const avgDistance =
+      routesWithDistance.length > 0
+        ? Math.round(routesWithDistance.reduce((acc, cur) => acc + (cur.distance || 0), 0) / routesWithDistance.length)
+        : null;
+    const uniqueDepartures = new Set(routes.map((r) => (r.departureLocation || '').trim()).filter(Boolean)).size;
+    return { total, avgPrice, avgDistance, uniqueDepartures };
   }, [routes]);
 
   const columns: Column<Route>[] = [
@@ -175,9 +180,9 @@ export const RouteManagement: React.FC = () => {
       header: 'Cự Ly & Thời Gian', 
       accessor: (row) => (
         <div className="font-mono text-xs text-slate-300 text-right whitespace-nowrap">
-          <span>{row.distance || 350} km</span>
+          <span>{row.distance ? `${row.distance} km` : '—'}</span>
           <span className="text-slate-500 mx-1">•</span>
-          <span className="text-cyan-300">~{row.duration || 7}h</span>
+          <span className="text-cyan-300">{row.duration ? `${row.duration}h` : '—'}</span>
         </div>
       ),
       align: 'right',
@@ -225,8 +230,8 @@ export const RouteManagement: React.FC = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <div className="p-4 rounded-2xl bg-slate-900/60 backdrop-blur-xl border border-white/10 shadow-xl flex items-center justify-between">
           <div>
-            <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Tổng Tuyến Vận Hành</div>
-            <div className="text-2xl font-black text-white mt-1">{stats.total} Tuyến</div>
+            <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Tổng Số Tuyến</div>
+            <div className="text-2xl font-black text-white mt-1">{stats.total} tuyến</div>
           </div>
           <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
             <RouteIcon size={20} />
@@ -235,8 +240,8 @@ export const RouteManagement: React.FC = () => {
 
         <div className="p-4 rounded-2xl bg-slate-900/60 backdrop-blur-xl border border-white/10 shadow-xl flex items-center justify-between">
           <div>
-            <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Tuyến Trọng Điểm AI</div>
-            <div className="text-2xl font-black text-cyan-300 mt-1">SG ⇌ PY</div>
+            <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Điểm Khởi Hành</div>
+            <div className="text-2xl font-black text-cyan-300 mt-1">{stats.uniqueDepartures} điểm</div>
           </div>
           <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
             <Compass size={20} />
@@ -246,7 +251,9 @@ export const RouteManagement: React.FC = () => {
         <div className="p-4 rounded-2xl bg-slate-900/60 backdrop-blur-xl border border-white/10 shadow-xl flex items-center justify-between">
           <div>
             <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Cự Ly Trung Bình</div>
-            <div className="text-2xl font-black text-amber-300 mt-1">{stats.avgDistance} km</div>
+            <div className="text-2xl font-black text-amber-300 mt-1">
+              {stats.avgDistance !== null ? `${stats.avgDistance} km` : 'Chưa cập nhật'}
+            </div>
           </div>
           <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
             <Clock size={20} />

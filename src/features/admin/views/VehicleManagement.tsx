@@ -132,7 +132,8 @@ export const VehicleManagement: React.FC = () => {
     const total = vehicles.length;
     const totalSeats = vehicles.reduce((acc, cur) => acc + cur.capacity, 0);
     const vipCabins = vehicles.filter(v => v.capacity <= 24).length;
-    return { total, totalSeats, vipCabins };
+    const avgCapacity = total > 0 ? Math.round(totalSeats / total) : 0;
+    return { total, totalSeats, vipCabins, avgCapacity };
   }, [vehicles]);
 
   const columns: Column<Vehicle>[] = [
@@ -141,7 +142,7 @@ export const VehicleManagement: React.FC = () => {
       accessor: (row) => (
         <span className="font-mono font-bold text-cyan-300">#{row.id}</span>
       ), 
-      width: '8%' 
+      width: '10%' 
     },
     { 
       header: 'Biển Số Xe', 
@@ -155,28 +156,17 @@ export const VehicleManagement: React.FC = () => {
           </span>
         </div>
       ), 
-      width: '26%' 
+      width: '34%' 
     },
     { 
       header: 'Phân Hạng', 
       accessor: (row) => (
         <div className="flex items-center gap-1.5 text-xs whitespace-nowrap font-medium text-slate-300">
           <Sparkles size={13} className="text-amber-400 shrink-0" />
-          <span>{row.capacity <= 24 ? 'VIP Cabin' : row.capacity <= 34 ? 'VIP Limousine' : 'Giường Nằm'}</span>
+          <span>{row.capacity <= 24 ? 'Cabin VIP' : row.capacity <= 34 ? 'Limousine' : 'Giường nằm'}</span>
         </div>
       ), 
-      width: '24%' 
-    },
-    { 
-      header: 'Kiểm Định', 
-      accessor: () => (
-        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 whitespace-nowrap">
-          <ShieldCheck size={12} />
-          <span>Đạt kiểm định</span>
-        </span>
-      ),
-      align: 'left',
-      width: '22%'
+      width: '32%' 
     },
     { 
       header: 'Sức Chứa', 
@@ -186,7 +176,7 @@ export const VehicleManagement: React.FC = () => {
         </div>
       ),
       align: 'right',
-      width: '14%'
+      width: '24%'
     }
   ];
 
@@ -238,8 +228,8 @@ export const VehicleManagement: React.FC = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <div className="p-4 rounded-2xl bg-slate-900/60 backdrop-blur-xl border border-white/10 shadow-xl flex items-center justify-between">
           <div>
-            <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Tổng Đội Xe Vận Hành</div>
-            <div className="text-2xl font-black text-white mt-1">{stats.total} Xe</div>
+            <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Tổng Số Xe</div>
+            <div className="text-2xl font-black text-white mt-1">{stats.total} xe</div>
           </div>
           <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
             <Car size={20} />
@@ -248,8 +238,8 @@ export const VehicleManagement: React.FC = () => {
 
         <div className="p-4 rounded-2xl bg-slate-900/60 backdrop-blur-xl border border-white/10 shadow-xl flex items-center justify-between">
           <div>
-            <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Cabin VIP Cao Cấp</div>
-            <div className="text-2xl font-black text-amber-300 mt-1">{stats.vipCabins} Xe</div>
+            <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Xe Cabin VIP (≤ 24 chỗ)</div>
+            <div className="text-2xl font-black text-amber-300 mt-1">{stats.vipCabins} xe</div>
           </div>
           <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
             <Sparkles size={20} />
@@ -258,8 +248,8 @@ export const VehicleManagement: React.FC = () => {
 
         <div className="p-4 rounded-2xl bg-slate-900/60 backdrop-blur-xl border border-white/10 shadow-xl flex items-center justify-between">
           <div>
-            <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Tổng Số Ghế Cung Ứng</div>
-            <div className="text-2xl font-black text-cyan-300 mt-1">{stats.totalSeats} Chỗ</div>
+            <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Tổng Số Chỗ Ngồi</div>
+            <div className="text-2xl font-black text-cyan-300 mt-1">{stats.totalSeats} chỗ</div>
           </div>
           <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
             <Users size={20} />
@@ -268,8 +258,8 @@ export const VehicleManagement: React.FC = () => {
 
         <div className="p-4 rounded-2xl bg-slate-900/60 backdrop-blur-xl border border-white/10 shadow-xl flex items-center justify-between">
           <div>
-            <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Kiểm Định An Toàn</div>
-            <div className="text-2xl font-black text-emerald-300 mt-1">100% Đạt</div>
+            <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Sức Chứa Trung Bình</div>
+            <div className="text-2xl font-black text-emerald-300 mt-1">{stats.avgCapacity} chỗ/xe</div>
           </div>
           <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
             <ShieldCheck size={20} />

@@ -209,7 +209,7 @@ export const UserBehaviorAnalytics: React.FC = () => {
         {/* Card 2 */}
         <div className="p-4 rounded-2xl bg-slate-800 border border-slate-700 shadow-sm flex items-center justify-between h-[88px]">
           <div>
-            <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider whitespace-nowrap">Khách Định Danh</div>
+            <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider whitespace-nowrap">Khách Đã Đăng Nhập</div>
             <div className="text-2xl font-black text-emerald-300 mt-1 font-mono">
               {safeData.uniqueVisitors} Khách
             </div>

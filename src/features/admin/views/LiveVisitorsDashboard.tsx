@@ -184,7 +184,7 @@ export const LiveVisitorsDashboard: React.FC = () => {
                 <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-400"></span>
               </span>
               <span className="text-[11px] font-bold uppercase tracking-widest text-emerald-400 bg-emerald-950/70 border border-emerald-500/30 px-2 py-0.2 rounded-full whitespace-nowrap">
-                Realtime SOC Monitor
+                Theo Dõi Trực Tuyến
               </span>
               <span className="text-xs text-slate-400 whitespace-nowrap">
                 Đồng bộ: {data?.checkedAt ? new Date(data.checkedAt).toLocaleTimeString('vi-VN') : 'Mới nhất'}

@@ -70,12 +70,34 @@ export const AdminProfilePage: React.FC = () => {
   const rawRoleName = profileData?.role?.name || (user as any)?.role?.name || (user as any)?.roles?.[0] || 'ROLE_STAFF';
   const isAdminRole = rawRoleName === 'ROLE_ADMIN' || (user?.roles || []).includes('ROLE_ADMIN');
   const displayRole = isAdminRole ? 'ADMIN' : rawRoleName.replace('ROLE_', '');
-  const displayStation = profileData?.workStation || (user as any)?.workStation || 'Trụ sở VEXELuxury TP.HCM';
+  const displayStation = profileData?.workStation || (user as any)?.workStation || 'Chưa cập nhật';
   const displayStaffCode = profileData?.staffCode || (user as any)?.staffCode || '—';
   const displayStatus = profileData?.status || 'ACTIVE';
   const displayHireDate = profileData?.hireDate
     ? new Date(profileData.hireDate).toLocaleDateString('vi-VN')
     : '—';
+  const currentBrowserInfo = (() => {
+    if (typeof navigator === 'undefined') return 'Trình duyệt web';
+    const ua = navigator.userAgent;
+    const browser = ua.includes('Edg/')
+      ? 'Microsoft Edge'
+      : ua.includes('Chrome/')
+      ? 'Google Chrome'
+      : ua.includes('Firefox/')
+      ? 'Mozilla Firefox'
+      : ua.includes('Safari/')
+      ? 'Safari'
+      : 'Trình duyệt web';
+    const os = ua.includes('Windows')
+      ? 'Windows'
+      : ua.includes('Mac OS')
+      ? 'macOS'
+      : ua.includes('Linux')
+      ? 'Linux'
+      : 'Thiết bị hiện tại';
+    return `${browser} trên ${os}`;
+  })();
+  const currentHost = typeof window !== 'undefined' ? window.location.host : '—';
   const grantedPermissions = isAdminRole
     ? ALL_GRANULAR_PERMISSION_CODES
     : normalizeToGranularPermissions(
@@ -143,23 +165,23 @@ export const AdminProfilePage: React.FC = () => {
         <div>
           <div className="flex items-center gap-2 text-xs font-semibold text-blue-400 uppercase tracking-widest mb-1.5">
             <ShieldCheck size={14} className="text-blue-400" />
-            <span>Trung Tâm Định Danh & Tác Nghiệp</span>
+            <span>Tài Khoản Quản Trị</span>
           </div>
           <h1 className="text-2xl font-bold text-white tracking-tight flex items-center gap-3">
-            Hồ Sơ Nhân Sự Quản Trị
+            Hồ Sơ Cá Nhân
             <span className="text-xs font-mono font-medium bg-blue-500/10 text-blue-400 border border-blue-500/20 px-2.5 py-0.5 rounded-full">
               {displayStaffCode}
             </span>
           </h1>
           <p className="text-sm text-slate-400 mt-1">
-            Quản lý thông tin định danh, thẩm quyền tác nghiệp và chính sách an toàn bảo mật hệ thống.
+            Xem và cập nhật thông tin cá nhân, mật khẩu đăng nhập và quyền truy cập của tài khoản.
           </p>
         </div>
 
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium">
             <Radio size={14} />
-            <span>Phiên Làm Việc An Toàn</span>
+            <span>{displayStatus === 'ACTIVE' ? 'Đang hoạt động' : 'Đã khóa'}</span>
           </div>
         </div>
       </div>
@@ -241,7 +263,7 @@ export const AdminProfilePage: React.FC = () => {
           }`}
         >
           <Laptop size={16} />
-          <span>Phiên & Thiết Bị Tác Nghiệp</span>
+          <span>Phiên Đăng Nhập</span>
         </button>
       </div>
 
@@ -252,7 +274,7 @@ export const AdminProfilePage: React.FC = () => {
             <div className="flex items-center justify-between pb-4 border-b border-slate-700 mb-6">
               <div>
                 <h3 className="text-base font-bold text-white">Chỉnh Sửa Thông Tin Cá Nhân</h3>
-                <p className="text-xs text-slate-400 mt-0.5">Cập nhật hồ sơ tài khoản nhân sự được định danh trên toàn bộ hệ sinh thái</p>
+                <p className="text-xs text-slate-400 mt-0.5">Cập nhật họ tên, số điện thoại và ngày sinh của tài khoản</p>
               </div>
               <Sparkles size={18} className="text-blue-400" />
             </div>
@@ -313,12 +335,12 @@ export const AdminProfilePage: React.FC = () => {
                     value={displayEmail}
                     className="w-full bg-slate-900/40 border border-slate-700/60 rounded-xl px-4 py-2.5 text-sm text-slate-400 cursor-not-allowed font-mono"
                   />
-                  <p className="text-[11px] text-slate-500 mt-1">Email gắn liền với SSO tổ chức, không thể tự chỉnh sửa</p>
+                  <p className="text-[11px] text-slate-500 mt-1">Email đăng nhập không thể tự chỉnh sửa</p>
                 </div>
 
                 <div>
                   <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
-                    Trạm / Khu Vực Tác Nghiệp
+                    Nơi Làm Việc
                   </label>
                   <input
                     type="text"
@@ -326,7 +348,7 @@ export const AdminProfilePage: React.FC = () => {
                     value={displayStation}
                     className="w-full bg-slate-900/40 border border-slate-700/60 rounded-xl px-4 py-2.5 text-sm text-slate-400 cursor-not-allowed"
                   />
-                  <p className="text-[11px] text-slate-500 mt-1">Phân bổ bởi Phòng Tổ Chức Nhân Sự</p>
+                  <p className="text-[11px] text-slate-500 mt-1">Thông tin do quản trị viên cập nhật</p>
                 </div>
               </div>
 
@@ -456,11 +478,11 @@ export const AdminProfilePage: React.FC = () => {
             </div>
 
             <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-700/60 space-y-2 text-xs text-slate-400">
-              <p className="font-semibold text-slate-300">Tiêu chuẩn mật khẩu an toàn:</p>
+              <p className="font-semibold text-slate-300">Lưu ý đặt mật khẩu:</p>
               <ul className="list-disc list-inside space-y-1 text-slate-400">
-                <li>Bao gồm ít nhất 6 ký tự (khuyến nghị 12 ký tự trở lên).</li>
-                <li>Kết hợp chữ hoa, chữ thường, chữ số và ký tự đặc biệt (@, #, $, %).</li>
-                <li>Không trùng lặp với 3 mật khẩu đã sử dụng gần nhất.</li>
+                <li>Tối thiểu 6 ký tự (khuyến nghị từ 8 ký tự trở lên).</li>
+                <li>Nên kết hợp chữ hoa, chữ thường, chữ số và ký tự đặc biệt.</li>
+                <li>Không chia sẻ mật khẩu tài khoản quản trị cho người khác.</li>
               </ul>
             </div>
 
@@ -478,38 +500,36 @@ export const AdminProfilePage: React.FC = () => {
         </div>
       )}
 
-      {/* Tab 3: Sessions & Workstations */}
+      {/* Tab 3: Current Browser Session */}
       {activeTab === 'SESSIONS' && (
         <div className="space-y-6">
           <div className="bg-slate-800 border border-slate-700 rounded-xl p-6 shadow-sm">
-            <h3 className="text-base font-bold text-white mb-2">Thiết Bị Đang Đăng Nhập</h3>
-            <p className="text-xs text-slate-400 mb-6">Danh sách các phiên làm việc đang có quyền truy cập vào bảng điều khiển</p>
+            <h3 className="text-base font-bold text-white mb-2">Phiên Đăng Nhập Hiện Tại</h3>
+            <p className="text-xs text-slate-400 mb-6">Thông tin trình duyệt đang sử dụng để truy cập hệ thống quản lý</p>
 
             <div className="space-y-3">
-              <div className="p-4 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-between">
+              <div className="p-4 rounded-xl bg-slate-900 border border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-4">
                   <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 shrink-0">
                     <Laptop size={20} />
                   </div>
                   <div>
-                    <div className="flex items-center gap-2">
-                      <h4 className="text-sm font-semibold text-white">Edge / Chrome on Windows Workstation</h4>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <h4 className="text-sm font-semibold text-white">{currentBrowserInfo}</h4>
                       <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                        Phiên Hiện Tại
+                        Phiên hiện tại
                       </span>
                     </div>
-                    <div className="flex items-center gap-3 text-xs text-slate-400 mt-1 font-mono">
-                      <span>IP: 127.0.0.1 (Localhost Direct)</span>
+                    <div className="flex items-center gap-2.5 text-xs text-slate-400 mt-1 font-mono flex-wrap">
+                      <span>Máy chủ: {currentHost}</span>
                       <span>•</span>
-                      <span>Khu vực: TP. Hồ Chí Minh, VN</span>
-                      <span>•</span>
-                      <span className="text-emerald-400 font-semibold">Hoạt động vừa xong</span>
+                      <span>Tài khoản: {displayEmail}</span>
                     </div>
                   </div>
                 </div>
                 <div className="text-right">
-                  <span className="text-xs font-mono font-medium text-blue-400 bg-blue-500/10 px-2.5 py-1 rounded-md border border-blue-500/20">
-                    TLS 1.3 Verified
+                  <span className="text-xs font-medium text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20">
+                    Đã xác thực JWT
                   </span>
                 </div>
               </div>

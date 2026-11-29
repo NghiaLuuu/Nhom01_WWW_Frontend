@@ -198,7 +198,7 @@ export const LiveVisitorDetailView: React.FC = () => {
             <div className="flex items-center justify-between pb-3 border-b border-slate-800">
               <span className="text-xs uppercase font-bold text-slate-400 tracking-wider flex items-center gap-2 whitespace-nowrap">
                 <Globe size={14} className="text-blue-400 shrink-0" />
-                Định Danh & Mạng
+                Thông Tin Khách & Kết Nối
               </span>
               {v.isRegisteredCustomer ? (
                 <span className="text-[11px] font-bold text-emerald-400 bg-emerald-950/80 border border-emerald-500/40 px-2 py-0.5 rounded-full whitespace-nowrap">

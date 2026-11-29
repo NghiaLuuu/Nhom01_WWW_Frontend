@@ -18,6 +18,7 @@ export const AdminLayout: React.FC = () => {
     "/admin/routes": "Quản lý tuyến đường",
     "/admin/reports": "Báo cáo & thống kê",
     "/admin/audit-logs": "Nhật ký hệ thống",
+    "/admin/tracking": "Giám sát & phân tích khách",
   };
   useDocumentTitle(titles[location.pathname] || "Quản trị");
 

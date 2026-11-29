@@ -338,7 +338,7 @@ export const UserTrackingHub: React.FC = () => {
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-bold mb-2">
             <Radio size={13} className="text-blue-400 animate-pulse" />
-            <span>Trung Tâm Giám Sát & Phân Tích Khách Hàng (Unified SOC Hub)</span>
+            <span>Theo Dõi & Phân Tích Khách Truy Cập</span>
           </div>
           <h1 className="text-xl sm:text-2xl font-black text-white tracking-tight flex items-center gap-2">
             Giám Sát Trực Tuyến & Phân Tích Hành Vi
@@ -404,8 +404,8 @@ export const UserTrackingHub: React.FC = () => {
             <div className="flex items-center gap-3">
               <span className="flex items-center gap-1.5 text-xs text-slate-300">
                 <span className={`w-2.5 h-2.5 rounded-full ${autoRefresh ? 'bg-emerald-400' : 'bg-slate-600'}`} />
-                <strong className="text-white font-mono">Realtime SOC:</strong>
-                <span className="text-slate-400">{autoRefresh ? 'Tự quét mỗi 5s' : 'Đã tạm dừng tự quét'}</span>
+                <strong className="text-white">Cập nhật tự động:</strong>
+                <span className="text-slate-400">{autoRefresh ? 'Mỗi 5 giây' : 'Đang tạm dừng'}</span>
               </span>
               
               <button
@@ -801,7 +801,7 @@ export const UserTrackingHub: React.FC = () => {
 
             <div className="p-4 rounded-2xl bg-slate-800 border border-slate-700 shadow-sm flex items-center justify-between h-[88px]">
               <div>
-                <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider whitespace-nowrap">Khách Định Danh</div>
+                <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider whitespace-nowrap">Khách Đã Đăng Nhập</div>
                 <div className="text-2xl font-black text-emerald-300 mt-1 font-mono">
                   {analytics.uniqueVisitors} Khách
                 </div>
@@ -1068,7 +1068,7 @@ export const UserTrackingHub: React.FC = () => {
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className="font-bold text-white text-xs">Hồ Sơ Khách Hàng Đã Định Danh</span>
+                          <span className="font-bold text-white text-xs">Thông Tin Khách Hàng</span>
                           <span className="px-2 py-0.2 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 whitespace-nowrap">
                             Identity Stitched
                           </span>

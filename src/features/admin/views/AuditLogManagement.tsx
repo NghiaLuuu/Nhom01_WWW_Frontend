@@ -78,8 +78,8 @@ export const AuditLogManagement: React.FC = () => {
         setTotalElements(0);
       }
     } catch (error) {
-      console.error('Lỗi tải nhật ký kiểm toán:', error);
-      toast.error('Không thể kết nối đến máy chủ lấy nhật ký kiểm toán.');
+      console.error('Lỗi tải nhật ký hệ thống:', error);
+      toast.error('Không thể kết nối đến máy chủ lấy nhật ký hệ thống.');
       setLogs([]);
       setTotalPages(1);
       setTotalElements(0);
@@ -186,8 +186,8 @@ export const AuditLogManagement: React.FC = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <div className="p-4 rounded-xl bg-slate-800 border border-slate-700 shadow-sm flex items-center justify-between">
           <div>
-            <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Tổng Sự Kiện Audit</div>
-            <div className="text-2xl font-bold text-white mt-1">{kpiStats.total} Bản ghi</div>
+            <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Tổng Nhật Ký</div>
+            <div className="text-2xl font-bold text-white mt-1">{kpiStats.total} bản ghi</div>
           </div>
           <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
             <Shield size={20} />
@@ -197,7 +197,7 @@ export const AuditLogManagement: React.FC = () => {
         <div className="p-4 rounded-xl bg-slate-800 border border-slate-700 shadow-sm flex items-center justify-between">
           <div>
             <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Thao Tác Tạo Mới</div>
-            <div className="text-2xl font-bold text-emerald-400 mt-1">{kpiStats.creates} Record</div>
+            <div className="text-2xl font-bold text-emerald-400 mt-1">{kpiStats.creates} bản ghi</div>
           </div>
           <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
             <Sparkles size={20} />
@@ -206,8 +206,8 @@ export const AuditLogManagement: React.FC = () => {
 
         <div className="p-4 rounded-xl bg-slate-800 border border-slate-700 shadow-sm flex items-center justify-between">
           <div>
-            <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Cập Nhật & Biến Động</div>
-            <div className="text-2xl font-bold text-blue-400 mt-1">{kpiStats.updates} Biến động</div>
+            <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Thao Tác Cập Nhật</div>
+            <div className="text-2xl font-bold text-blue-400 mt-1">{kpiStats.updates} bản ghi</div>
           </div>
           <div className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
             <Activity size={20} />
@@ -216,8 +216,8 @@ export const AuditLogManagement: React.FC = () => {
 
         <div className="p-4 rounded-xl bg-slate-800 border border-slate-700 shadow-sm flex items-center justify-between">
           <div>
-            <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Bảo Mật & Đăng Nhập</div>
-            <div className="text-2xl font-bold text-purple-400 mt-1">{kpiStats.security} Phiên</div>
+            <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Đăng Nhập & Xóa</div>
+            <div className="text-2xl font-bold text-purple-400 mt-1">{kpiStats.security} bản ghi</div>
           </div>
           <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
             <Terminal size={20} />

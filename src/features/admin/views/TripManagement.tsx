@@ -282,7 +282,7 @@ export const TripManagement: React.FC = () => {
 
       <AdminPageLayout
         title="Quản Lý Chuyến Xe"
-        description="Điều hành, phân tài, định giá và kiểm soát tiến độ lịch trình xe khách toàn hệ thống"
+        description="Quản lý lịch khởi hành, phân công xe, giá vé và trạng thái các chuyến xe"
         action={
           canCreateTrip ? (
             <button 
@@ -379,7 +379,7 @@ export const TripManagement: React.FC = () => {
                   <option value="" disabled className="bg-slate-950 text-slate-400">-- Chọn xe --</option>
                   {vehicles.map(v => (
                     <option key={v.id} value={v.id} className="bg-slate-950 text-white">
-                      {v.licensePlate} ({v.capacity} chỗ - VIP Limousine)
+                      {v.licensePlate} ({v.capacity} chỗ)
                     </option>
                   ))}
                 </select>
