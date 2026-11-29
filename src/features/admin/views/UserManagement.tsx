@@ -13,6 +13,7 @@ import {
   TICKET_STAFF_PRESET_CODES,
   normalizeToGranularPermissions,
   getPermissionLabel,
+  hasAnyPermission,
   type PermissionModuleGroup,
 } from '../constants/permissions';
 import toast from 'react-hot-toast';
@@ -36,7 +37,18 @@ import {
 export const UserManagement: React.FC = () => {
   const { confirm } = useModal();
   const { user: currentUser } = useAuthStore();
-  const [activeTab, setActiveTab] = useState<'STAFF' | 'CUSTOMER'>('STAFF');
+  const userRoles = currentUser?.roles || [];
+
+  const canViewStaff = hasAnyPermission(userRoles, ['STAFF_VIEW', 'STAFF_CREATE', 'STAFF_UPDATE', 'STAFF_DELETE', 'STAFF_MANAGE']);
+  const canCreateStaff = hasAnyPermission(userRoles, ['STAFF_CREATE', 'STAFF_MANAGE']);
+  const canUpdateStaff = hasAnyPermission(userRoles, ['STAFF_UPDATE', 'STAFF_MANAGE']);
+  const canDeleteStaff = hasAnyPermission(userRoles, ['STAFF_DELETE', 'STAFF_UPDATE', 'STAFF_MANAGE']);
+
+  const canViewCustomer = hasAnyPermission(userRoles, ['CUSTOMER_VIEW', 'CUSTOMER_UPDATE', 'CUSTOMER_DELETE', 'CUSTOMER_MANAGE']);
+  const canUpdateCustomer = hasAnyPermission(userRoles, ['CUSTOMER_UPDATE', 'CUSTOMER_MANAGE']);
+  const canDeleteCustomer = hasAnyPermission(userRoles, ['CUSTOMER_DELETE', 'CUSTOMER_UPDATE', 'CUSTOMER_MANAGE']);
+
+  const [activeTab, setActiveTab] = useState<'STAFF' | 'CUSTOMER'>(canViewStaff ? 'STAFF' : 'CUSTOMER');
   const [staffs, setStaffs] = useState<User[]>([]);
   const [customers, setCustomers] = useState<User[]>([]);
   const [roles, setRoles] = useState<Role[]>([]);
@@ -57,13 +69,21 @@ export const UserManagement: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('ALL');
 
+  useEffect(() => {
+    if (activeTab === 'STAFF' && !canViewStaff && canViewCustomer) {
+      setActiveTab('CUSTOMER');
+    } else if (activeTab === 'CUSTOMER' && !canViewCustomer && canViewStaff) {
+      setActiveTab('STAFF');
+    }
+  }, [activeTab, canViewStaff, canViewCustomer]);
+
   const fetchUsers = async () => {
     setIsLoading(true);
     try {
       const [staffsRes, customersRes, rolesRes] = await Promise.all([
-        UserService.getStaffs(),
-        UserService.getCustomers(),
-        RoleService.getAll()
+        canViewStaff ? UserService.getStaffs() : Promise.resolve({ success: true, data: [] as User[] }),
+        canViewCustomer ? UserService.getCustomers() : Promise.resolve({ success: true, data: [] as User[] }),
+        canViewStaff ? RoleService.getAll() : Promise.resolve({ success: true, data: [] as Role[] }),
       ]);
       setStaffs(staffsRes?.success && Array.isArray(staffsRes.data) ? staffsRes.data : []);
       setCustomers(customersRes?.success && Array.isArray(customersRes.data) ? customersRes.data : []);
@@ -81,7 +101,7 @@ export const UserManagement: React.FC = () => {
 
   useEffect(() => {
     fetchUsers();
-  }, []);
+  }, [canViewStaff, canViewCustomer]);
 
   const staffRoles = useMemo(
     () => roles.filter(r => r.name !== 'ROLE_CUSTOMER'),
@@ -413,7 +433,7 @@ export const UserManagement: React.FC = () => {
     </div>
   );
 
-  const actionButton = activeTab === 'STAFF' ? (
+  const actionButton = activeTab === 'STAFF' && canCreateStaff ? (
     <button
       onClick={handleOpenAdd}
       className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs shadow-sm flex items-center gap-1.5 transition-colors cursor-pointer"
@@ -472,61 +492,75 @@ export const UserManagement: React.FC = () => {
       <AdminPageLayout filters={filterContent} actionButton={actionButton}>
         {/* Custom Clean Tabs */}
         <div className="flex items-center border-b border-slate-700 px-4 bg-slate-900/40">
-          <button
-            onClick={() => setActiveTab('STAFF')}
-            className={`flex items-center space-x-2 px-5 py-3 border-b-2 text-xs font-semibold transition-colors cursor-pointer ${activeTab === 'STAFF'
-              ? 'border-blue-500 text-blue-400 bg-slate-800/40'
-              : 'border-transparent text-slate-400 hover:text-slate-200'
-              }`}
-          >
-            <UserCheck size={15} />
-            <span>Đội Ngũ Nhân Viên ({staffs.length})</span>
-          </button>
-          <button
-            onClick={() => setActiveTab('CUSTOMER')}
-            className={`flex items-center space-x-2 px-5 py-3 border-b-2 text-xs font-semibold transition-colors cursor-pointer ${activeTab === 'CUSTOMER'
-              ? 'border-blue-500 text-blue-400 bg-slate-800/40'
-              : 'border-transparent text-slate-400 hover:text-slate-200'
-              }`}
-          >
-            <Users size={15} />
-            <span>Khách Hàng Thành Viên ({customers.length})</span>
-          </button>
+          {canViewStaff && (
+            <button
+              onClick={() => setActiveTab('STAFF')}
+              className={`flex items-center space-x-2 px-5 py-3 border-b-2 text-xs font-semibold transition-colors cursor-pointer ${activeTab === 'STAFF'
+                ? 'border-blue-500 text-blue-400 bg-slate-800/40'
+                : 'border-transparent text-slate-400 hover:text-slate-200'
+                }`}
+            >
+              <UserCheck size={15} />
+              <span>Đội Ngũ Nhân Viên ({staffs.length})</span>
+            </button>
+          )}
+          {canViewCustomer && (
+            <button
+              onClick={() => setActiveTab('CUSTOMER')}
+              className={`flex items-center space-x-2 px-5 py-3 border-b-2 text-xs font-semibold transition-colors cursor-pointer ${activeTab === 'CUSTOMER'
+                ? 'border-blue-500 text-blue-400 bg-slate-800/40'
+                : 'border-transparent text-slate-400 hover:text-slate-200'
+                }`}
+            >
+              <Users size={15} />
+              <span>Khách Hàng Thành Viên ({customers.length})</span>
+            </button>
+          )}
         </div>
 
         <DataTable
           data={filteredData}
           columns={activeTab === 'STAFF' ? staffColumns : customerColumns}
           isLoading={isLoading}
-          onEdit={activeTab === 'STAFF' ? handleOpenEdit : undefined}
-          actions={(row) => {
-            const isStaffTab = activeTab === 'STAFF';
-            const isSelf = isStaffTab && Boolean(currentUser?.email) && row.email?.toLowerCase() === currentUser?.email?.toLowerCase();
-            return (
-              <>
-                <button
-                  type="button"
-                  disabled={isSelf}
-                  onClick={() => handleToggleStatus(row, isStaffTab)}
-                  className={`p-1.5 rounded-md text-[10px] font-bold border transition-colors ${isSelf ? 'opacity-40 cursor-not-allowed text-slate-500 border-slate-700' : row.status === 'ACTIVE'
-                    ? 'cursor-pointer text-rose-400 border-rose-500/20 hover:bg-rose-500/10'
-                    : 'cursor-pointer text-emerald-400 border-emerald-500/20 hover:bg-emerald-500/10'
-                    }`}
-                  title={isSelf ? 'Không thể tự khóa tài khoản đang đăng nhập' : row.status === 'ACTIVE' ? 'Khóa tài khoản' : 'Mở khóa tài khoản'}
-                >
-                  {row.status === 'ACTIVE' ? <Lock size={13} /> : <Unlock size={13} />}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleResetPassword(row.id, isStaffTab)}
-                  className="p-1.5 rounded-md text-[10px] font-bold text-blue-400 border border-blue-500/20 hover:bg-blue-500/10 transition-colors cursor-pointer"
-                  title="Reset mật khẩu về mặc định"
-                >
-                  <KeyRound size={13} />
-                </button>
-              </>
-            );
-          }}
+          onEdit={activeTab === 'STAFF' && canUpdateStaff ? handleOpenEdit : undefined}
+          actions={
+            (activeTab === 'STAFF' ? (canDeleteStaff || canUpdateStaff) : (canDeleteCustomer || canUpdateCustomer))
+              ? (row) => {
+                  const isStaffTab = activeTab === 'STAFF';
+                  const isSelf = isStaffTab && Boolean(currentUser?.email) && row.email?.toLowerCase() === currentUser?.email?.toLowerCase();
+                  const canToggleThis = isStaffTab ? canDeleteStaff : canDeleteCustomer;
+                  const canResetThis = isStaffTab ? canUpdateStaff : canUpdateCustomer;
+                  return (
+                    <>
+                      {canToggleThis && (
+                        <button
+                          type="button"
+                          disabled={isSelf}
+                          onClick={() => handleToggleStatus(row, isStaffTab)}
+                          className={`p-1.5 rounded-md text-[10px] font-bold border transition-colors ${isSelf ? 'opacity-40 cursor-not-allowed text-slate-500 border-slate-700' : row.status === 'ACTIVE'
+                            ? 'cursor-pointer text-rose-400 border-rose-500/20 hover:bg-rose-500/10'
+                            : 'cursor-pointer text-emerald-400 border-emerald-500/20 hover:bg-emerald-500/10'
+                            }`}
+                          title={isSelf ? 'Không thể tự khóa tài khoản đang đăng nhập' : row.status === 'ACTIVE' ? 'Khóa tài khoản' : 'Mở khóa tài khoản'}
+                        >
+                          {row.status === 'ACTIVE' ? <Lock size={13} /> : <Unlock size={13} />}
+                        </button>
+                      )}
+                      {canResetThis && (
+                        <button
+                          type="button"
+                          onClick={() => handleResetPassword(row.id, isStaffTab)}
+                          className="p-1.5 rounded-md text-[10px] font-bold text-blue-400 border border-blue-500/20 hover:bg-blue-500/10 transition-colors cursor-pointer"
+                          title="Reset mật khẩu về mặc định"
+                        >
+                          <KeyRound size={13} />
+                        </button>
+                      )}
+                    </>
+                  );
+                }
+              : undefined
+          }
           keyExtractor={(row) => row.id}
         />
 

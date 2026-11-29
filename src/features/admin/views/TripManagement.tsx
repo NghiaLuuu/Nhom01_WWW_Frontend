@@ -10,9 +10,16 @@ import { AdminPageLayout } from '../../../components/AdminPageLayout';
 import toast from 'react-hot-toast';
 import { Plus, Bus, Clock, Search, Filter, CheckCircle2, PlayCircle, XCircle, Users } from 'lucide-react';
 import { PassengerManifestModal } from '../components/PassengerManifestModal';
+import { useAuthStore } from '../../../store/useAuthStore';
+import { hasAnyPermission } from '../constants/permissions';
 
 export const TripManagement: React.FC = () => {
   const { confirm } = useModal();
+  const { user: currentUser } = useAuthStore();
+  const userRoles = currentUser?.roles || [];
+  const canCreateTrip = hasAnyPermission(userRoles, ['TRIP_CREATE', 'TRIP_MANAGE']);
+  const canUpdateTrip = hasAnyPermission(userRoles, ['TRIP_UPDATE', 'TRIP_MANAGE']);
+  const canDeleteTrip = hasAnyPermission(userRoles, ['TRIP_DELETE', 'TRIP_MANAGE']);
   const [trips, setTrips] = useState<Trip[]>([]);
   const [routes, setRoutes] = useState<Route[]>([]);
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
@@ -277,13 +284,15 @@ export const TripManagement: React.FC = () => {
         title="Quản Lý Chuyến Xe"
         description="Điều hành, phân tài, định giá và kiểm soát tiến độ lịch trình xe khách toàn hệ thống"
         action={
-          <button 
-            onClick={handleOpenAdd}
-            className="flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 text-xs font-bold rounded-xl shadow-lg shadow-cyan-500/20 transition-all cursor-pointer active:scale-95"
-          >
-            <Plus size={16} />
-            <span>Thêm Chuyến Mới</span>
-          </button>
+          canCreateTrip ? (
+            <button 
+              onClick={handleOpenAdd}
+              className="flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 text-xs font-bold rounded-xl shadow-lg shadow-cyan-500/20 transition-all cursor-pointer active:scale-95"
+            >
+              <Plus size={16} />
+              <span>Thêm Chuyến Mới</span>
+            </button>
+          ) : undefined
         }
       >
         {/* Search & Filter Toolbar */}
@@ -322,8 +331,8 @@ export const TripManagement: React.FC = () => {
           columns={columns}
           data={filteredTrips}
           isLoading={isLoading}
-          onEdit={handleOpenEdit}
-          onDelete={handleDelete}
+          onEdit={canUpdateTrip ? handleOpenEdit : undefined}
+          onDelete={canDeleteTrip ? handleDelete : undefined}
           actions={(row: Trip) => (
             <button
               onClick={() => setManifestTrip(row)}

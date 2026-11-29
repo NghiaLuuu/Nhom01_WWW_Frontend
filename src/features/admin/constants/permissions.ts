@@ -171,3 +171,20 @@ export function normalizeToGranularPermissions(rawPerms: any[]): string[] {
   }
   return Array.from(new Set(expanded));
 }
+
+/**
+ * Checks if a user's granted roles/permissions include ROLE_ADMIN or any of the required codes.
+ * Legacy coarse codes (e.g. TRIP_MANAGE) are automatically expanded before checking.
+ */
+export function hasAnyPermission(
+  userRoles: string[] | undefined | null,
+  requiredCodes: string[]
+): boolean {
+  if (!userRoles || userRoles.length === 0) return false;
+  if (userRoles.includes('ROLE_ADMIN')) return true;
+  const expanded = new Set<string>([
+    ...userRoles,
+    ...normalizeToGranularPermissions(userRoles),
+  ]);
+  return requiredCodes.some((code) => expanded.has(code));
+}

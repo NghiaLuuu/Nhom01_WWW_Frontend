@@ -6,9 +6,16 @@ import { FormModal } from '../../../components/FormModal';
 import { AdminPageLayout } from '../../../components/AdminPageLayout';
 import toast from 'react-hot-toast';
 import { Plus, MapPin, Navigation, Clock, Search, ArrowRight, Route as RouteIcon, TrendingUp, Compass } from 'lucide-react';
+import { useAuthStore } from '../../../store/useAuthStore';
+import { hasAnyPermission } from '../constants/permissions';
 
 export const RouteManagement: React.FC = () => {
   const { confirm } = useModal();
+  const { user: currentUser } = useAuthStore();
+  const userRoles = currentUser?.roles || [];
+  const canCreateRoute = hasAnyPermission(userRoles, ['ROUTE_CREATE', 'ROUTE_MANAGE']);
+  const canUpdateRoute = hasAnyPermission(userRoles, ['ROUTE_UPDATE', 'ROUTE_MANAGE']);
+  const canDeleteRoute = hasAnyPermission(userRoles, ['ROUTE_DELETE', 'ROUTE_MANAGE']);
   const [routes, setRoutes] = useState<Route[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -260,13 +267,13 @@ export const RouteManagement: React.FC = () => {
       </div>
 
       {/* Main Table Layout */}
-      <AdminPageLayout actionButton={actionButton} filters={toolbarFilters}>
+      <AdminPageLayout actionButton={canCreateRoute ? actionButton : undefined} filters={toolbarFilters}>
         <DataTable 
           data={filteredRoutes} 
           columns={columns} 
           isLoading={isLoading}
-          onEdit={handleOpenEdit}
-          onDelete={handleDelete}
+          onEdit={canUpdateRoute ? handleOpenEdit : undefined}
+          onDelete={canDeleteRoute ? handleDelete : undefined}
           keyExtractor={(row) => row.id}
         />
 

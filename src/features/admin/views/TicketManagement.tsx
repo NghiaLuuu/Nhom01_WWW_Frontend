@@ -29,9 +29,15 @@ import { ChangeSeatModal } from '../../booking/components/ChangeSeatModal';
 import { PassengerManifestModal } from '../components/PassengerManifestModal';
 import toast from 'react-hot-toast';
 import '../styles/ticket-theme.css';
+import { useAuthStore } from '../../../store/useAuthStore';
+import { hasAnyPermission } from '../constants/permissions';
 
 export const TicketManagement: React.FC = () => {
   const { prompt } = useModal();
+  const { user: currentUser } = useAuthStore();
+  const userRoles = currentUser?.roles || [];
+  const canCreateTicket = hasAnyPermission(userRoles, ['TICKET_CREATE', 'TICKET_MANAGE', 'MANAGE_TICKET']);
+  const canUpdateTicket = hasAnyPermission(userRoles, ['TICKET_UPDATE', 'TICKET_MANAGE', 'MANAGE_TICKET']);
   const [activeTab, setActiveTab] = useState<'BOOKINGS' | 'CHECK_IN'>('BOOKINGS');
   
   // Bookings state
@@ -391,13 +397,15 @@ export const TicketManagement: React.FC = () => {
 
         <div className="flex items-center space-x-2.5">
           {/* POS Counter Sale Button */}
-          <button
-            onClick={() => setIsCounterSaleOpen(true)}
-            className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white transition-colors flex items-center space-x-2 text-xs font-bold shadow-md shadow-blue-600/20"
-          >
-            <CreditCard size={15} />
-            <span>Bán Vé Tại Quầy (POS)</span>
-          </button>
+          {canCreateTicket && (
+            <button
+              onClick={() => setIsCounterSaleOpen(true)}
+              className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white transition-colors flex items-center space-x-2 text-xs font-bold shadow-md shadow-blue-600/20"
+            >
+              <CreditCard size={15} />
+              <span>Bán Vé Tại Quầy (POS)</span>
+            </button>
+          )}
 
           <button
             onClick={() => {
@@ -427,17 +435,19 @@ export const TicketManagement: React.FC = () => {
               <Ticket size={14} />
               <span>Đơn đặt vé ({bookings.length})</span>
             </button>
-            <button
-              onClick={() => setActiveTab('CHECK_IN')}
-              className={`px-5 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 ${
-                activeTab === 'CHECK_IN'
-                  ? 'bg-blue-600 text-white shadow-md shadow-blue-600/20'
-                  : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-              }`}
-            >
-              <ScanLine size={14} />
-              <span>Soát Vé Lên Xe (Check-in)</span>
-            </button>
+            {canUpdateTicket && (
+              <button
+                onClick={() => setActiveTab('CHECK_IN')}
+                className={`px-5 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 ${
+                  activeTab === 'CHECK_IN'
+                    ? 'bg-blue-600 text-white shadow-md shadow-blue-600/20'
+                    : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                }`}
+              >
+                <ScanLine size={14} />
+                <span>Soát Vé Lên Xe (Check-in)</span>
+              </button>
+            )}
           </div>
         </div>
 

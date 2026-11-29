@@ -7,9 +7,16 @@ import { AdminPageLayout } from '../../../components/AdminPageLayout';
 import toast from 'react-hot-toast';
 import { Plus, Car, Bus, Users, Search, ShieldCheck, CheckCircle2, AlertCircle, Wrench, Sparkles, Filter, Grid } from 'lucide-react';
 import { VehicleSeatsModal } from '../components/VehicleSeatsModal';
+import { useAuthStore } from '../../../store/useAuthStore';
+import { hasAnyPermission } from '../constants/permissions';
 
 export const VehicleManagement: React.FC = () => {
   const { confirm } = useModal();
+  const { user: currentUser } = useAuthStore();
+  const userRoles = currentUser?.roles || [];
+  const canCreateVehicle = hasAnyPermission(userRoles, ['VEHICLE_CREATE', 'VEHICLE_MANAGE']);
+  const canUpdateVehicle = hasAnyPermission(userRoles, ['VEHICLE_UPDATE', 'VEHICLE_MANAGE']);
+  const canDeleteVehicle = hasAnyPermission(userRoles, ['VEHICLE_DELETE', 'VEHICLE_MANAGE']);
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -271,13 +278,13 @@ export const VehicleManagement: React.FC = () => {
       </div>
 
       {/* Main Table Layout */}
-      <AdminPageLayout actionButton={actionButton} filters={toolbarFilters}>
+      <AdminPageLayout actionButton={canCreateVehicle ? actionButton : undefined} filters={toolbarFilters}>
         <DataTable 
           data={filteredVehicles} 
           columns={columns} 
           isLoading={isLoading}
-          onEdit={handleOpenEdit}
-          onDelete={handleDelete}
+          onEdit={canUpdateVehicle ? handleOpenEdit : undefined}
+          onDelete={canDeleteVehicle ? handleDelete : undefined}
           keyExtractor={(row) => row.id}
         />
 

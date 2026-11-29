@@ -7,12 +7,16 @@ import type { ReportData, ReportFilters } from '../types/report.types';
 import { RevenueTrendChart } from '../components/RevenueTrendChart';
 import { VietnameseDateInput } from '../../../components/VietnameseDateInput';
 import { bookingStatusNames, paymentMethodNames, reportDate, reportMoney, reportTime, reportToday, shiftReportDate } from '../utils/reportFormat';
+import { useAuthStore } from '../../../store/useAuthStore';
+import { hasAnyPermission } from '../constants/permissions';
 
 const inputStyle = 'w-full min-w-0 rounded-lg border border-slate-600 bg-slate-900 px-3 py-2.5 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-400 [color-scheme:dark]';
 const panelStyle = 'rounded-2xl border border-slate-700 bg-slate-800';
 const presets = { TODAY: 'Hôm nay', WEEK: '7 ngày', MONTH: 'Tháng này', DAYS30: '30 ngày' };
 
 export const ReportManagement = () => {
+  const { user: currentUser } = useAuthStore();
+  const canExportReport = hasAnyPermission(currentUser?.roles, ['REPORT_EXPORT', 'VIEW_STATISTICS']);
   const [draft, setDraft] = useState<ReportFilters>(() => {
     const today = reportToday();
     return { from: shiftReportDate(today, -29), to: today, status: 'ALL', paymentMethod: 'ALL', groupBy: 'DAY' };
@@ -83,8 +87,12 @@ export const ReportManagement = () => {
         </div>
         <div className="flex flex-wrap gap-2">
           <button onClick={() => setVersion(value => value + 1)} disabled={loading} className="inline-flex items-center gap-2 rounded-lg border border-slate-600 px-3 py-2 text-sm hover:bg-slate-700 disabled:opacity-50"><RefreshCw size={15} className={loading ? 'animate-spin' : ''} />Làm mới</button>
-          <button onClick={() => void exportReport('excel')} disabled={Boolean(exporting) || loading || dirty || !data} className="inline-flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-300 hover:bg-emerald-500/20 disabled:opacity-40"><FileSpreadsheet size={16} />{exporting === 'excel' ? 'Đang xuất...' : 'Xuất Excel'}</button>
-          <button onClick={() => void exportReport('pdf')} disabled={Boolean(exporting) || loading || dirty || !data} className="inline-flex items-center gap-2 rounded-lg border border-blue-500/30 bg-blue-500/10 px-3 py-2 text-sm text-blue-300 hover:bg-blue-500/20 disabled:opacity-40"><Download size={16} />{exporting === 'pdf' ? 'Đang xuất...' : 'Xuất PDF'}</button>
+          {canExportReport && (
+            <>
+              <button onClick={() => void exportReport('excel')} disabled={Boolean(exporting) || loading || dirty || !data} className="inline-flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-300 hover:bg-emerald-500/20 disabled:opacity-40"><FileSpreadsheet size={16} />{exporting === 'excel' ? 'Đang xuất...' : 'Xuất Excel'}</button>
+              <button onClick={() => void exportReport('pdf')} disabled={Boolean(exporting) || loading || dirty || !data} className="inline-flex items-center gap-2 rounded-lg border border-blue-500/30 bg-blue-500/10 px-3 py-2 text-sm text-blue-300 hover:bg-blue-500/20 disabled:opacity-40"><Download size={16} />{exporting === 'pdf' ? 'Đang xuất...' : 'Xuất PDF'}</button>
+            </>
+          )}
         </div>
       </div>
 
