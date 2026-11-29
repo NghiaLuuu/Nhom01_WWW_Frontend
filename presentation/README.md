@@ -26,7 +26,7 @@ http://localhost:5173/presentation/index.html
 | `→` / `Space` / `PageDown` | Chuyển slide tiếp theo |
 | `←` / `PageUp` | Quay lại slide trước |
 | `Home` / `End` | Về slide đầu / cuối |
-| **`L`** | **Đổi Nền Sáng / Nền Tối** *(khuyên bấm `L` sang Nền Sáng khi chiếu máy chiếu phòng sáng)* |
+| **`L`** | **Đổi Nền Sáng / Nền Tối** *(mặc định là Nền Sáng kiểu Swiss-Grid để ảnh chụp giao diện VEXE nổi bật trên máy chiếu; bấm `L` nếu muốn chiếu Nền Tối trong phòng tối)* |
 | **`N`** | Bật / tắt **Ghi chú thuyết trình** (kịch bản nói + thời lượng gợi ý cho từng slide) |
 | **`G`** | Mở **Mục lục 18 slide** để nhảy nhanh đến bất kỳ phần nào khi giảng viên hỏi Q&A |
 | **`T`** / **`R`** | Bắt đầu–tạm dừng / đặt lại đồng hồ bấm giờ |
@@ -62,7 +62,7 @@ http://localhost:5173/presentation/index.html
 
 ## 4. Tùy chỉnh nhanh cho nhóm
 
-- **Sửa tên thành viên / giảng viên ở Slide 01:** Mở `index.html`, tìm thẻ `<div class="hero-meta">` (khoảng dòng 55) và chỉnh trực tiếp nội dung.
+- **Sửa tên thành viên / ngày báo cáo ở Slide 01:** Mở `index.html`, tìm thẻ `<div class="hero-foot">` (khoảng dòng 75) và chỉnh trực tiếp nội dung.
 - **Chụp lại toàn bộ 16 ảnh màn hình có highlight** (khi có giao diện mới):
   1. Đảm bảo Backend (`http://127.0.0.1:8080`) và Frontend (`http://127.0.0.1:5173`) đang chạy.
   2. Chạy lệnh:

@@ -20,7 +20,7 @@
   let timerHandle = null;
 
   function fit() {
-    const hudH = 46;
+    const hudH = 40;
     const vw = window.innerWidth;
     const vh = Math.max(200, window.innerHeight - hudH);
     const scale = Math.min(vw / 1920, vh / 1080);
@@ -61,7 +61,7 @@
     const html = document.documentElement;
     const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
     html.setAttribute('data-theme', next);
-    localStorage.setItem('vexe-ppt-theme', next);
+    localStorage.setItem('vexe-ppt-theme-v2', next);
     const btn = document.getElementById('btn-theme');
     if (btn) btn.textContent = next === 'light' ? 'Nền Tối (L)' : 'Nền Sáng (L)';
   }
@@ -204,8 +204,8 @@
     }
   });
 
-  // Restore theme & hash
-  const savedTheme = localStorage.getItem('vexe-ppt-theme');
+  // Restore theme & hash (v2 defaults to crisp Light Editorial theme)
+  const savedTheme = localStorage.getItem('vexe-ppt-theme-v2');
   if (savedTheme === 'light' || savedTheme === 'dark') {
     document.documentElement.setAttribute('data-theme', savedTheme);
   }
