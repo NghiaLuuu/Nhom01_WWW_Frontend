@@ -46,7 +46,13 @@ const FALLBACK_TRIP = {
 
 export const CheckoutPage: React.FC = () => {
   const navigate = useNavigate();
-  const { selectedTrip: storeTrip, selectedSeats: storeSeats, holdExpiresAt: storeHold, clearBooking } = useBookingStore();
+  const {
+    selectedTrip: storeTrip,
+    selectedSeats: storeSeats,
+    selectedSeatIds: storeSeatIds,
+    holdExpiresAt: storeHold,
+    clearBooking
+  } = useBookingStore();
   const { isAuthenticated, user } = useAuthStore();
 
   // Use store data if present; otherwise use fallback demo data for robust rendering
@@ -99,6 +105,7 @@ export const CheckoutPage: React.FC = () => {
       const payload = {
         tripId: activeTrip.id,
         seats: activeSeats,
+        seatIds: storeSeatIds,
         totalPrice: activeTrip.price * activeSeats.length,
         customerName,
         customerEmail,

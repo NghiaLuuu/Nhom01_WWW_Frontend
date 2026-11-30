@@ -6,12 +6,13 @@ import type { BookingItem, SeatItem } from '../features/booking/types/booking.ty
 interface BookingState {
   selectedTrip: Trip | null;
   selectedSeats: string[];
+  selectedSeatIds: number[];
   selectedSeatItems: SeatItem[];
   currentBooking: BookingItem | null;
   holdExpiresAt: number | null; // Timestamp (ms)
   
   setSelectedTrip: (trip: Trip | null) => void;
-  toggleSeat: (seatId: string, maxSeats?: number) => void;
+  toggleSeat: (seatCode: string, maxSeats?: number, seatId?: number) => void;
   toggleSeatItem: (seat: SeatItem, maxSeats?: number) => void;
   setCurrentBooking: (booking: BookingItem | null) => void;
   setHoldExpiresAt: (timestamp: number | null) => void;
@@ -24,6 +25,7 @@ export const useBookingStore = create<BookingState>()(
     (set, get) => ({
       selectedTrip: null,
       selectedSeats: [],
+      selectedSeatIds: [],
       selectedSeatItems: [],
       currentBooking: null,
       holdExpiresAt: null,
@@ -31,18 +33,27 @@ export const useBookingStore = create<BookingState>()(
       setSelectedTrip: (trip) => set({ 
         selectedTrip: trip, 
         selectedSeats: [], 
+        selectedSeatIds: [],
         selectedSeatItems: [], 
         currentBooking: null, 
         holdExpiresAt: null 
       }),
       
-      toggleSeat: (seatId, maxSeats = 5) => {
-        const { selectedSeats } = get();
-        if (selectedSeats.includes(seatId)) {
-          set({ selectedSeats: selectedSeats.filter(id => id !== seatId) });
+      toggleSeat: (seatCode, maxSeats = 5, seatId) => {
+        const { selectedSeats, selectedSeatIds = [] } = get();
+        if (selectedSeats.includes(seatCode)) {
+          set({
+            selectedSeats: selectedSeats.filter(code => code !== seatCode),
+            selectedSeatIds: seatId === undefined
+              ? selectedSeatIds
+              : selectedSeatIds.filter(id => id !== seatId)
+          });
         } else {
           if (selectedSeats.length < maxSeats) {
-            set({ selectedSeats: [...selectedSeats, seatId] });
+            set({
+              selectedSeats: [...selectedSeats, seatCode],
+              selectedSeatIds: seatId === undefined ? selectedSeatIds : [...selectedSeatIds, seatId]
+            });
           }
         }
       },
@@ -83,6 +94,7 @@ export const useBookingStore = create<BookingState>()(
         set({ 
           selectedTrip: null, 
           selectedSeats: [], 
+          selectedSeatIds: [],
           selectedSeatItems: [], 
           currentBooking: null, 
           holdExpiresAt: null 

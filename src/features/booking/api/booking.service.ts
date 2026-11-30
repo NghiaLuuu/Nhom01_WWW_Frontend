@@ -26,12 +26,15 @@ export interface SearchBookingParams {
 export interface Seat {
   id: string; // e.g. "A1", "A2"
   seatId?: number;
+  floor?: number;
   isBooked: boolean;
+  isLocked?: boolean;
 }
 
 export interface TicketRequest {
   tripId: number;
   seats: string[];
+  seatIds?: number[];
   totalPrice: number;
   customerName: string;
   customerEmail: string;
@@ -69,38 +72,39 @@ export const BookingService = {
   },
 
   getSeatLayout: async (tripId: number, vehicleId?: number) => {
-    try {
-      // 1. Fetch occupied seat IDs for this trip from live backend
-      const occupiedRes = await api.get(`/tickets/occupied-seats/${tripId}`);
-      const occupiedSeatIds: number[] = Array.isArray(occupiedRes.data?.data) 
-        ? occupiedRes.data.data 
-        : [];
-
-      // 2. If vehicleId is provided, fetch seats for that vehicle
-      if (vehicleId) {
-        const seatRes = await api.get(`/seats/vehicle/${vehicleId}`);
-        const seatsData = seatRes.data?.data || [];
-        if (Array.isArray(seatsData) && seatsData.length > 0) {
-          return {
-            success: true,
-            data: seatsData.map((s: any) => ({
-              id: s.seatName || `A${s.id}`,
-              seatId: s.id,
-              isBooked: occupiedSeatIds.includes(s.id)
-            }))
-          };
-        }
-      }
-    } catch {
-      // Ignore error and provide fallback
+    if (!vehicleId) {
+      throw new Error('Chuyến xe chưa được gán phương tiện');
     }
 
-    // Default layout if vehicle seats not seeded
-    const defaultSeats: Seat[] = Array.from({ length: 36 }, (_, i) => ({
-      id: `${i < 18 ? 'A' : 'B'}${i % 18 + 1}`,
-      isBooked: false
-    }));
-    return { success: true, data: defaultSeats };
+    const [availabilityRes, seatRes] = await Promise.all([
+      api.get(`/tickets/seat-availability/${tripId}`),
+      api.get(`/seats/vehicle/${vehicleId}`)
+    ]);
+    const availability = availabilityRes.data?.data;
+    const seatsData = seatRes.data?.data;
+
+    if (!availabilityRes.data?.success || !seatRes.data?.success
+      || !Array.isArray(availability?.bookedSeatIds)
+      || !Array.isArray(availability?.lockedSeatIds)
+      || !Array.isArray(seatsData)) {
+      throw new Error('Không thể tải trạng thái ghế từ máy chủ');
+    }
+    if (seatsData.length === 0) {
+      throw new Error('Xe này chưa được cấu hình sơ đồ ghế');
+    }
+
+    const bookedSeatIds: number[] = availability.bookedSeatIds;
+    const lockedSeatIds: number[] = availability.lockedSeatIds;
+    return {
+      success: true,
+      data: seatsData.map((seat: SeatItem) => ({
+        id: seat.seatName || `A${seat.id}`,
+        seatId: seat.id,
+        floor: seat.floor,
+        isBooked: bookedSeatIds.includes(seat.id),
+        isLocked: lockedSeatIds.includes(seat.id)
+      }))
+    };
   },
 
   // Booking CRUD & Hold
@@ -151,24 +155,26 @@ export const BookingService = {
 
   createMockPayment: async (data: TicketRequest) => {
     // Attempt real backend booking first if available
-    try {
-      const res = await api.post('/bookings', {
-        tripId: data.tripId,
-        seatIds: data.seats.map((_, i) => i + 1)
-      });
-      if (res.data?.success && res.data?.data) {
-        return {
-          success: true,
-          data: {
-            ...res.data.data,
-            bookingId: res.data.data.id ? `BKG-${res.data.data.id}` : `BKG-${Math.floor(100000 + Math.random() * 900000)}`,
-            ...data,
-            status: 'PAID'
-          }
-        };
+    if (data.seatIds?.length) {
+      try {
+        const res = await api.post('/bookings', {
+          tripId: data.tripId,
+          seatIds: data.seatIds
+        });
+        if (res.data?.success && res.data?.data) {
+          return {
+            success: true,
+            data: {
+              ...res.data.data,
+              bookingId: res.data.data.id ? `BKG-${res.data.data.id}` : `BKG-${Math.floor(100000 + Math.random() * 900000)}`,
+              ...data,
+              status: 'PAID'
+            }
+          };
+        }
+      } catch {
+        // Fallback to graceful payment completion
       }
-    } catch {
-      // Fallback to graceful payment completion
     }
 
     return new Promise<{ success: boolean; data: any }>((resolve) => {
