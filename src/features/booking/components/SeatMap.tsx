@@ -21,7 +21,7 @@ interface SeatMapProps {
 const BUS_TYPE_LABELS: Record<BusType, string> = {
   LIMOUSINE_24: 'Limousine VIP 24 phòng',
   LIMOUSINE_34: 'Limousine 34 phòng',
-  SLEEPER_40: 'Xe giường nằm 45 chỗ',
+  SLEEPER_40: 'Xe giường nằm 34–40 chỗ',
   SLEEPER_45: 'Xe giường nằm 45 chỗ'
 };
 
@@ -138,7 +138,7 @@ export const SeatMap: React.FC<SeatMapProps> = ({
                     ? 'repeat(4, minmax(0, 1fr))'
                     : busType === 'LIMOUSINE_24'
                       ? 'minmax(0, 1fr) minmax(12px, 0.25fr) minmax(0, 1fr)'
-                      : isSleeperBenchRow && busType === 'SLEEPER_45'
+                      : isSleeperBenchRow && (busType === 'SLEEPER_45' || busType === 'SLEEPER_40')
                         ? 'repeat(5, minmax(0, 1fr))'
                         : 'minmax(0, 1fr) minmax(8px, 0.22fr) minmax(0, 1fr) minmax(8px, 0.22fr) minmax(0, 1fr)'
                 }}

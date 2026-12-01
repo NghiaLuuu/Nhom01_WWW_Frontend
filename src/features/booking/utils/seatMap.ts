@@ -99,11 +99,9 @@ export const resolveBusType = (vehicleType?: string, capacity?: number): BusType
   if (type.includes('SLEEPER') || type.includes('GIƯỜNG') || type.includes('GIUONG')) {
     return 'SLEEPER_40';
   }
-  if (type.includes('24') || capacity === 24) return 'LIMOUSINE_24';
-  if (type.includes('34') || capacity === 34) return 'LIMOUSINE_34';
+  if (type.includes('24') || (capacity !== undefined && capacity <= 24)) return 'LIMOUSINE_24';
+  if (type.includes('34') || (capacity !== undefined && capacity <= 34)) return 'LIMOUSINE_34';
   if (type.includes('LIMOUSINE') || type.includes('LIMO')) return 'LIMOUSINE_34';
-  if (capacity !== undefined && capacity <= 24) return 'LIMOUSINE_24';
-  if (capacity !== undefined && capacity <= 34) return 'LIMOUSINE_34';
   return 'SLEEPER_40';
 };
 
