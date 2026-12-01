@@ -56,7 +56,7 @@ http://localhost:5173/presentation/index.html
    - **Identity Stitching** (gộp khách vãng lai → thành viên) & **3 quy tắc tách hành trình động A–Z**.
    - **6 cụm Persona**, **Dual-Anchor GPS** (4 kịch bản) & công thức lai `0.60 × Persona + 0.40 × pgvector + GPS (±0.35/-0.25)` (`RecommendationServiceImpl.java`).
 5. **Slide 16–17 · Tóm gọn Quản Trị Admin:** Ma trận phân quyền **27 quyền CRUD × 8 phân hệ**, Báo cáo đối soát tách thu thật/demo + Xuất Excel/PDF, Hàng đợi duyệt hủy vé & Audit Log.
-6. **Slide 18 · Tổng kết & Kiểm thử:** Kết quả test tự động (`70/70` Unit Test · `49/49` E2E RBAC · `95/95` Verify) & Q&A.
+6. **Slide 18–19 · Tổng kết, Kiểm thử & Kho Video Demo (Combobox):** Kết quả test tự động (`70/70` Unit Test · `49/49` E2E RBAC · `95/95` Verify) và **Slide 19 (phím `V`)** cho phép chọn nhanh từ Combobox để phát trực tiếp 7 video demo MP4 không tiếng (bao gồm Chatbot Vector RAG & Tracking/Hybrid AI).
 
 ---
 

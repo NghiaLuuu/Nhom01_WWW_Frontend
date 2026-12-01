@@ -934,3 +934,150 @@ table.ed-tbl.tight td {
     animation: none !important;
   }
 }
+
+/* ==================== SLIDE 19: VIDEO COMBOBOX HUB ==================== */
+.video-hub-body {
+  justify-content: flex-start !important;
+  gap: 18px !important;
+}
+
+.video-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px 20px;
+  background: var(--surface);
+  border: 1.5px solid var(--line-strong);
+  border-radius: 12px;
+}
+
+.video-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  min-width: 0;
+}
+
+.video-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.video-lbl {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.video-select-box {
+  flex: 1;
+  min-width: 420px;
+  padding: 10px 14px;
+  font-size: 17px;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--surface-tint);
+  border: 1.5px solid var(--accent);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.video-speed-box {
+  padding: 8px 12px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  color: var(--text);
+  background: var(--surface-tint);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.video-stage {
+  display: grid;
+  grid-template-columns: 1.48fr 0.82fr;
+  gap: 26px;
+  flex: 1;
+  min-height: 0;
+  align-items: stretch;
+}
+
+.video-frame {
+  background: #070b14;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.video-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.video-side {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.video-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--surface-tint);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.video-summary {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+.video-side .story-list li {
+  font-size: 15.5px;
+  line-height: 1.4;
+}
+
+.video-file-foot {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+
+.video-file-foot a {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.video-file-foot a:hover {
+  text-decoration: underline;
+}

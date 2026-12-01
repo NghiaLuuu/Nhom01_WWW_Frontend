@@ -54,6 +54,9 @@
     if (location.hash !== `#${cur + 1}`) {
       history.replaceState(null, '', `#${cur + 1}`);
     }
+    if (active.id !== 'slide-videos' && pptVideoPlayer && !pptVideoPlayer.paused) {
+      pptVideoPlayer.pause();
+    }
     buildOverviewSelection();
   }
 
@@ -135,6 +138,8 @@
   // HUD buttons
   document.getElementById('btn-prev')?.addEventListener('click', () => show(cur - 1));
   document.getElementById('btn-next')?.addEventListener('click', () => show(cur + 1));
+  document.getElementById('btn-videos')?.addEventListener('click', () => show(slides.length - 1));
+  document.getElementById('btn-jump-videos-hero')?.addEventListener('click', () => show(slides.length - 1));
   document.getElementById('btn-notes')?.addEventListener('click', toggleNotes);
   document.getElementById('btn-overview')?.addEventListener('click', () => toggleOverview());
   document.getElementById('btn-theme')?.addEventListener('click', toggleTheme);
@@ -145,8 +150,145 @@
     else document.exitFullscreen?.();
   });
 
+  // Video Combobox Controller (Slide 19)
+  const pptVideoSelect = document.getElementById('pptVideoSelect');
+  const pptVideoSpeed = document.getElementById('pptVideoSpeed');
+  const pptVideoPlayer = document.getElementById('pptVideoPlayer');
+  const pptVideoBadge = document.getElementById('pptVideoBadge');
+  const pptVideoTitle = document.getElementById('pptVideoTitle');
+  const pptVideoSummary = document.getElementById('pptVideoSummary');
+  const pptVideoBullets = document.getElementById('pptVideoBullets');
+  const pptVideoFileText = document.getElementById('pptVideoFileText');
+  const pptVideoDirectLink = document.getElementById('pptVideoDirectLink');
+  const pptPrevVideo = document.getElementById('pptPrevVideo');
+  const pptNextVideo = document.getElementById('pptNextVideo');
+
+  const PPT_VIDEO_CATALOG = {
+    'vexe-06-chatbot-vector-rag': {
+      badge: '★ AI FLAGSHIP #1 • CHATBOT VECTOR RAG',
+      title: 'Chatbot Vector AI (pgvector RAG & Security Firewall)',
+      summary: 'Video quay liền mạch không cắt, chứng minh Chatbot truy xuất trực tiếp kho vé PostgreSQL qua pgvector thay vì gọi LLM thuần.',
+      bullets: [
+        'Admin bấm "Đồng bộ dữ liệu Chatbot" (POST /api/chatbot/ingest) & đối chiếu trực tiếp bảng /admin/trips.',
+        'Hỏi tiếng Việt viết tắt ("tối mai từ sg đi đà lạt") → khớp đúng giá vé & số ghế trống thật từ DB.',
+        'Đặt vé đa bước ngay trong khung chat: Chọn chuyến → Mở sơ đồ ghế Live đồng bộ PostgreSQL/Redis.',
+        'Security Firewall chặn đứng câu lệnh Prompt Injection đòi liệt kê bảng database / mật khẩu admin.',
+        'Tra cứu đơn đặt vé thật & hỗ trợ hủy vé liên kết trực tiếp CSDL.'
+      ]
+    },
+    'vexe-07-tracking-ai-algorithm': {
+      badge: '★ AI FLAGSHIP #2 • TRACKING & HYBRID AI',
+      title: 'Thuật Toán Tracking Hành Vi & AI Đề Xuất 3 Chân Dung',
+      summary: 'Chứng minh có thuật toán đo lường & ghép danh tính riêng thay vì trừ giờ thô (endTime - startTime).',
+      bullets: [
+        'Heartbeat 8s tách rạch ròi Active Seconds (thao tác) vs Idle Seconds (ẩn/treo tab document.hidden).',
+        'Identity Stitching: Tự động gộp lịch sử ẩn danh (vexe_anon_id) vào Customer ID (/api/tracking/merge-customer).',
+        'Khách Mới (-25% BANMOI25 + mẹo chống say xe) & Thuật toán 50/50 Commuter (Trần Minh Tuấn tại Nha Trang).',
+        'Top-4 Explorer (Lưu Trung Nghĩa 32 vé/13 tỉnh) tự xoay chiều GPS + XAI (0.60×Persona + 0.40×Vector).',
+        'Admin /admin/tracking: Phân trạng thái ONLINE/IDLE/OFFLINE, Session Inspector Drawer & Hành trình A–Z.'
+      ]
+    },
+    'vexe-04-booking-redis-qr': {
+      badge: '◆ CORE • REDIS SEAT LOCK & E-TICKET QR',
+      title: 'Đặt Vé Trực Tuyến, Khóa Ghế Redis 5p & Vé QR',
+      summary: 'Luồng đặt vé hoàn chỉnh từ tìm kiếm đến xuất thẻ lên xe mã QR.',
+      bullets: [
+        'Tìm kiếm /search theo tuyến, bộ lọc nhà xe và loại giường.',
+        'Chọn ghế trên sơ đồ 2 tầng (Tầng dưới A / Tầng trên B).',
+        'Khóa ghế tạm 5 phút trong Redis TTL tại /checkout chống đặt trùng.',
+        'Thanh toán & hiển thị Thẻ lên xe E-Ticket kèm mã QR.'
+      ]
+    },
+    'vexe-05-pos-cancel-reports': {
+      badge: '◆ CORE • POS QUẦY, CHECK-IN & HỦY VÉ 2 BƯỚC',
+      title: 'Bán Vé POS, Soát Vé QR, Duyệt Hủy & Báo Cáo',
+      summary: 'Nghiệp vụ nhân viên quầy vé, soát vé cổng và đối soát doanh thu.',
+      bullets: [
+        'Xuất vé tiền mặt tại quầy POS (/admin/tickets) cập nhật sơ đồ ghế tức thì.',
+        'Tab Soát vé lên xe QR Check-in theo khung giờ mở cổng.',
+        'Khách yêu cầu hủy (/bookings) với tính phí 20%/100% & hàng đợi duyệt Admin (/admin/cancel-requests).',
+        'Xem báo cáo doanh thu & xuất Excel/PDF tại /admin/reports.'
+      ]
+    },
+    'vexe-01-public-auth': {
+      badge: '● CRUD • PUBLIC PORTAL & AUTH OTP',
+      title: 'Cổng Thông Tin Công Khai, Đăng Ký OTP & Hồ Sơ',
+      summary: 'Các trang giới thiệu cộng đồng, luồng xác thực OTP và hồ sơ cá nhân.',
+      bullets: [
+        'Trang chủ (/), Giới thiệu (/about), Thành tựu (/achievements), FAQ (/faq), Liên hệ (/contact).',
+        'Form Đăng ký thành viên xác thực Email + OTP 6 số (/register).',
+        'Đăng nhập JWT (/login) và quản lý thông tin, lịch sử tại /profile.'
+      ]
+    },
+    'vexe-02-admin-routes-vehicles': {
+      badge: '● CRUD • TUYẾN ĐƯỜNG & ĐỘI XE',
+      title: 'Admin CRUD Tuyến Đường & Phương Tiện - Sơ Đồ Ghế',
+      summary: 'Kiểm thử Thêm / Sửa / Tìm kiếm / Xóa tuyến và xe kèm tự sinh ghế 2 tầng.',
+      bullets: [
+        'Thêm tuyến đường mới, sửa thời gian thập phân (3.5h → 3.3h) và xóa dữ liệu thử nghiệm.',
+        'Thêm xe 45 chỗ → tự động sinh sơ đồ ghế 2 tầng A01..A23 / B01..B22 trong VehicleSeatsModal.',
+        'Dọn sạch bản ghi test sau khi hoàn tất.'
+      ]
+    },
+    'vexe-03-admin-trips-users-rbac': {
+      badge: '● CRUD • CHUYẾN XE, 27 QUYỀN RBAC & AUDIT',
+      title: 'Điều Phối Chuyến Xe, Phân Quyền 27 Quyền & Audit Log',
+      summary: 'Quản lý lịch xe chạy, phân quyền chi tiết và nhật ký truy vết.',
+      bullets: [
+        'Xem chuyến xe (/admin/trips), mở Passenger Manifest & tạo/xóa chuyến thử nghiệm.',
+        'Mở Ma trận 27 quyền chi tiết CRUD theo phân hệ trên /admin/users.',
+        'Xem Nhật ký hệ thống (/admin/audit-logs) ghi nhận toàn bộ thao tác.'
+      ]
+    }
+  };
+
+  function resolveVideoUrl(videoId) {
+    const base = window.location.protocol.startsWith('http') ? '/demo/videos' : '../public/demo/videos';
+    return `${base}/${videoId}.mp4`;
+  }
+
+  function loadPptVideo(videoId) {
+    const info = PPT_VIDEO_CATALOG[videoId];
+    if (!info || !pptVideoPlayer) return;
+    const url = resolveVideoUrl(videoId);
+    pptVideoPlayer.src = url;
+    pptVideoPlayer.load();
+    if (pptVideoSpeed) pptVideoPlayer.playbackRate = parseFloat(pptVideoSpeed.value || '1');
+    if (pptVideoSelect) pptVideoSelect.value = videoId;
+    if (pptVideoBadge) pptVideoBadge.textContent = info.badge;
+    if (pptVideoTitle) pptVideoTitle.textContent = info.title;
+    if (pptVideoSummary) pptVideoSummary.textContent = info.summary;
+    if (pptVideoBullets) {
+      pptVideoBullets.innerHTML = info.bullets
+        .map((txt, i) => `<li><span class="num">${i + 1}</span><span>${txt}</span></li>`)
+        .join('');
+    }
+    if (pptVideoFileText) pptVideoFileText.textContent = `${videoId}.mp4 • 1280×720 Silent MP4`;
+    if (pptVideoDirectLink) pptVideoDirectLink.setAttribute('href', url);
+  }
+
+  if (pptVideoSelect) {
+    pptVideoSelect.addEventListener('change', (e) => loadPptVideo(e.target.value));
+    loadPptVideo(pptVideoSelect.value);
+  }
+  if (pptVideoSpeed && pptVideoPlayer) {
+    pptVideoSpeed.addEventListener('change', (e) => {
+      pptVideoPlayer.playbackRate = parseFloat(e.target.value || '1');
+    });
+  }
+  const shiftPptVideo = (delta) => {
+    if (!pptVideoSelect) return;
+    const opts = Array.from(pptVideoSelect.options);
+    const idx = opts.findIndex((o) => o.value === pptVideoSelect.value);
+    const next = (idx + delta + opts.length) % opts.length;
+    loadPptVideo(opts[next].value);
+  };
+  pptPrevVideo?.addEventListener('click', () => shiftPptVideo(-1));
+  pptNextVideo?.addEventListener('click', () => shiftPptVideo(1));
+
   // Keyboard navigation
   window.addEventListener('keydown', (e) => {
+    if (['SELECT', 'INPUT', 'TEXTAREA'].includes(e.target?.tagName)) return;
     if (e.key === 'Escape') {
       lightboxEl.classList.remove('show');
       helpEl.classList.remove('show');
@@ -192,6 +334,10 @@
       case 'g':
       case 'G':
         toggleOverview();
+        break;
+      case 'v':
+      case 'V':
+        show(slides.length - 1);
         break;
       case 'f':
       case 'F':

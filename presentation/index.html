@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Thuyết Trình Hệ Thống Đặt Vé Xe Khách VEXE — Nhóm 01</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚌</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -1190,8 +1191,73 @@ redisTemplate.opsForValue().<span class="kw">set</span>(cacheKey, recommendation
       </div>
 
       <div class="problem-box ok" style="margin-top: 36px; display: flex; justify-content: space-between; align-items: center; gap: 20px;">
-        <span><strong>Cảm ơn thầy/cô và các bạn đã lắng nghe!</strong> Mời thầy/cô đặt câu hỏi hoặc trải nghiệm Live Demo tại <span class="ic">http://localhost:5173</span>.</span>
-        <span class="tag ok">Sẵn sàng Demo · 64 chuyến (30/11 – 10/12/2026)</span>
+        <span><strong>Cảm ơn thầy/cô và các bạn đã lắng nghe!</strong> Mời thầy/cô đặt câu hỏi hoặc mở <strong>Slide 19 (Phím V)</strong> để phát ngay video demo từng chức năng theo yêu cầu.</span>
+        <button id="btn-jump-videos-hero" type="button" class="hud-btn" style="padding: 10px 18px; font-size: 15px; background: var(--accent); color: #fff; border-color: var(--accent);">Mở Kho Video Demo (V) →</button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 19: KHO VIDEO DEMO THỰC TẾ THEO COMBOBOX (PLAYWRIGHT MP4)     -->
+    <!-- =================================================================== -->
+    <section class="slide" id="slide-videos" data-sec="Video Demo" data-title="Kho Video Demo Từng Chức Năng (Chọn Combobox)"
+      data-notes="<b>Hướng dẫn trình chiếu Video (Phím V):</b> Chọn đúng mô-đun Giảng viên muốn kiểm tra từ Combobox trên cùng. Tất cả 7 video quay tự động bằng Playwright không tiếng, bám sát PostgreSQL + pgvector + Redis thật. Riêng Video 06 (Chatbot Vector RAG) và Video 07 (Tracking &amp; Hybrid AI Algorithm) trình bày trọn vẹn thuật toán theo yêu cầu phản biện.">
+      <div class="slide-head">
+        <div class="head-row">
+          <p class="kicker"><span class="dot"></span>Demo Thực Tế · Kiểm Chứng Tự Động</p>
+          <span class="slide-tag">7 Kịch Bản MP4 Không Tiếng · Playwright + PostgreSQL + pgvector + Redis</span>
+        </div>
+        <h2>Chọn Chức Năng Từ Combobox Để Phát Video Demo Ngay</h2>
+      </div>
+
+      <div class="body video-hub-body">
+        <div class="video-bar">
+          <div class="video-bar-left">
+            <label for="pptVideoSelect" class="video-lbl">Kịch bản cần trình chiếu:</label>
+            <select id="pptVideoSelect" class="video-select-box" aria-label="Chọn video demo theo chức năng">
+              <optgroup label="★ Nhóm Trọng Tâm AI (Chatbot Vector RAG &amp; Thuật Toán Tracking)">
+                <option value="vexe-06-chatbot-vector-rag">06. [AI Trọng Tâm #1] Chatbot Vector AI (pgvector RAG, DB Grounding, Đặt vé &amp; Firewall — Uncut)</option>
+                <option value="vexe-07-tracking-ai-algorithm">07. [AI Trọng Tâm #2] Thuật Toán Tracking (Active/Idle, Identity Stitching) &amp; Hybrid AI 3 Chân Dung</option>
+              </optgroup>
+              <optgroup label="◆ Nhóm Nghiệp Vụ Lõi (Đặt Vé Redis &amp; Quầy POS)">
+                <option value="vexe-04-booking-redis-qr">04. [Lõi] Tìm kiếm → Sơ đồ ghế 2 tầng → Khóa ghế Redis 5p → Thanh toán &amp; Vé QR</option>
+                <option value="vexe-05-pos-cancel-reports">05. [Lõi] Quầy POS → Check-in QR → Khách hủy vé → Duyệt hủy 2 bước &amp; Báo cáo doanh thu</option>
+              </optgroup>
+              <optgroup label="● Nhóm Giao Diện &amp; CRUD Tiêu Chuẩn">
+                <option value="vexe-01-public-auth">01. [CRUD] Trang công khai (/about, /faq, /contact), Đăng ký OTP &amp; Hồ sơ cá nhân</option>
+                <option value="vexe-02-admin-routes-vehicles">02. [CRUD] Admin Tuyến đường (thập phân 3.3h) &amp; Đội xe (tự sinh Sơ đồ ghế 2 tầng)</option>
+                <option value="vexe-03-admin-trips-users-rbac">03. [CRUD] Điều phối Chuyến xe, Manifest, Ma trận 27 quyền RBAC &amp; Audit Logs</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="video-bar-right">
+            <label for="pptVideoSpeed" class="video-lbl">Tốc độ:</label>
+            <select id="pptVideoSpeed" class="video-speed-box" aria-label="Tốc độ phát">
+              <option value="1" selected>1.0x</option>
+              <option value="1.25">1.25x</option>
+              <option value="1.5">1.5x</option>
+              <option value="2">2.0x</option>
+            </select>
+            <button type="button" id="pptPrevVideo" class="hud-btn">← Video trước</button>
+            <button type="button" id="pptNextVideo" class="hud-btn">Video sau →</button>
+          </div>
+        </div>
+
+        <div class="video-stage">
+          <div class="video-frame">
+            <video id="pptVideoPlayer" controls playsinline preload="metadata"></video>
+          </div>
+
+          <div class="video-side">
+            <div class="video-badge" id="pptVideoBadge">★ AI FLAGSHIP #1</div>
+            <h3 id="pptVideoTitle" style="font-size: 26px; margin: 4px 0 8px;">Chatbot Vector AI (pgvector RAG &amp; Firewall)</h3>
+            <p id="pptVideoSummary" class="video-summary"></p>
+            <ul id="pptVideoBullets" class="story-list" style="margin-top: 10px; gap: 10px;"></ul>
+            <div class="video-file-foot">
+              <code id="pptVideoFileText">vexe-06-chatbot-vector-rag.mp4</code>
+              <a id="pptVideoDirectLink" href="#" target="_blank" rel="noreferrer">Mở tab riêng ↗</a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1212,8 +1278,9 @@ redisTemplate.opsForValue().<span class="kw">set</span>(cacheKey, recommendation
     </div>
     <div class="hud-right">
       <button id="btn-prev" class="hud-btn" type="button">←</button>
-      <span id="hn" class="hud-count">1 / 18</span>
+      <span id="hn" class="hud-count">1 / 19</span>
       <button id="btn-next" class="hud-btn" type="button">→</button>
+      <button id="btn-videos" class="hud-btn" type="button" style="border-color: var(--accent); color: var(--accent); font-weight: 700;">Video Demo (V)</button>
       <button id="btn-overview" class="hud-btn" type="button">Mục lục (G)</button>
       <button id="btn-notes" class="hud-btn" type="button">Ghi chú (N)</button>
       <button id="btn-theme" class="hud-btn" type="button">Nền Tối (L)</button>
@@ -1243,7 +1310,7 @@ redisTemplate.opsForValue().<span class="kw">set</span>(cacheKey, recommendation
       <p><kbd>→</kbd> <kbd>Space</kbd> Slide tiếp · <kbd>←</kbd> Slide trước · <kbd>Home</kbd> / <kbd>End</kbd></p>
       <p><kbd>L</kbd> Chuyển <strong>Nền Sáng / Nền Tối</strong> (mặc định Nền Sáng rõ nhất trên máy chiếu)</p>
       <p><kbd>N</kbd> Bật/tắt <strong>Ghi chú thuyết trình</strong> (kịch bản nói tự nhiên từng slide)</p>
-      <p><kbd>G</kbd> Mở mục lục 18 slide · <kbd>T</kbd> / <kbd>R</kbd> Đồng hồ · <kbd>F</kbd> Toàn màn hình</p>
+      <p><kbd>G</kbd> Mở mục lục 19 slide · <kbd>V</kbd> Nhảy thẳng Kho Video Demo · <kbd>T</kbd> / <kbd>R</kbd> Đồng hồ · <kbd>F</kbd> Toàn màn hình</p>
       <p><strong>Click vào bất kỳ ảnh chụp nào</strong> để phóng to toàn màn hình (<kbd>Esc</kbd> để đóng).</p>
       <p style="margin-bottom:0; color: var(--muted);">Xuất PDF: <kbd>Ctrl</kbd> + <kbd>P</kbd> → Save as PDF (Landscape, bật Background graphics).</p>
     </div>
