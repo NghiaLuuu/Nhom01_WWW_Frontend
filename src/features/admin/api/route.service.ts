@@ -15,6 +15,8 @@ export interface RouteRequest {
   departureLocation: string;
   arrivalLocation: string;
   basePrice: number;
+  distanceKm?: number;
+  durationMinutes?: number;
   distance?: number;
   duration?: string;
 }

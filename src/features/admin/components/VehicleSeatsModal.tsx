@@ -1,12 +1,10 @@
 import { useModal } from '../../../context/ModalContext';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { 
   X, 
-  Car, 
   Grid, 
   Plus, 
   RefreshCw, 
-  CheckCircle2, 
   AlertCircle 
 } from 'lucide-react';
 import { VehicleService, type Vehicle } from '../api/vehicle.service';
@@ -17,20 +15,23 @@ interface VehicleSeatsModalProps {
   isOpen: boolean;
   vehicle: Vehicle | null;
   onClose: () => void;
+  onSeatsUpdated?: () => void;
 }
 
 export const VehicleSeatsModal: React.FC<VehicleSeatsModalProps> = ({
   isOpen,
   vehicle,
-  onClose
+  onClose,
+  onSeatsUpdated
 }) => {
   const { confirm } = useModal();
   const [seats, setSeats] = useState<SeatItem[]>([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [seatCountInput, setSeatCountInput] = useState<number>(34);
+  const [seatCountInput, setSeatCountInput] = useState<string>('34');
+  const [displayedCapacity, setDisplayedCapacity] = useState<number>(34);
   const [isGenerating, setIsGenerating] = useState(false);
 
-  const fetchSeats = async () => {
+  const fetchSeats = useCallback(async () => {
     if (!vehicle?.id) return;
     setIsLoading(true);
     try {
@@ -40,31 +41,34 @@ export const VehicleSeatsModal: React.FC<VehicleSeatsModalProps> = ({
       } else {
         setSeats([]);
       }
-    } catch (err) {
+    } catch {
       toast.error('Lỗi khi tải danh sách ghế của xe');
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [vehicle?.id]);
 
   useEffect(() => {
     if (isOpen && vehicle) {
-      setSeatCountInput(vehicle.capacity || 34);
+      const cap = vehicle.capacity || 34;
+      setSeatCountInput(String(cap));
+      setDisplayedCapacity(cap);
       fetchSeats();
     }
-  }, [isOpen, vehicle]);
+  }, [isOpen, vehicle, fetchSeats]);
 
   const handleGenerateSeats = async () => {
     if (!vehicle?.id) return;
-    if (seatCountInput <= 0 || seatCountInput > 100) {
-      toast.error('Số lượng ghế phải từ 1 đến 100');
+    const targetCount = Number(seatCountInput);
+    if (!Number.isInteger(targetCount) || targetCount <= 0 || targetCount > 100) {
+      toast.error('Số lượng ghế phải là số nguyên từ 1 đến 100');
       return;
     }
 
     if (seats.length > 0) {
       const ok = await confirm({
         title: "Tạo lại sơ đồ ghế",
-        message: `Xe này hiện đã có ${seats.length} ghế. Bạn có chắc muốn tạo lại danh sách với ${seatCountInput} ghế mới không? Tất cả ghế cũ sẽ được thay thế.`,
+        message: `Xe này hiện đã có ${seats.length} ghế. Bạn có chắc muốn tạo lại danh sách với ${targetCount} ghế mới không? Tất cả ghế cũ sẽ được thay thế.`,
         type: "warning",
         confirmText: "Tạo lại danh sách",
         cancelText: "Hủy"
@@ -75,10 +79,12 @@ export const VehicleSeatsModal: React.FC<VehicleSeatsModalProps> = ({
     setIsGenerating(true);
     const toastId = toast.loading('Đang khởi tạo sơ đồ ghế...');
     try {
-      const res = await VehicleService.createSeats(vehicle.id, seatCountInput);
+      const res = await VehicleService.createSeats(vehicle.id, targetCount);
       if (res.success) {
-        toast.success(`Đã khởi tạo thành công ${seatCountInput} ghế!`, { id: toastId });
+        toast.success(`Đã khởi tạo thành công ${targetCount} ghế!`, { id: toastId });
+        setDisplayedCapacity(targetCount);
         fetchSeats();
+        onSeatsUpdated?.();
       } else {
         toast.error(res.message || 'Khởi tạo ghế thất bại', { id: toastId });
       }
@@ -104,7 +110,7 @@ export const VehicleSeatsModal: React.FC<VehicleSeatsModalProps> = ({
             <div>
               <h2 className="text-base font-bold">Sơ Đồ Ghế - Xe {vehicle.licensePlate}</h2>
               <p className="text-xs text-slate-300">
-                Sức chứa đăng ký: {vehicle.capacity} chỗ • Hiện có: {seats.length} ghế trong hệ thống
+                Sức chứa đăng ký: {displayedCapacity} chỗ • Hiện có: {seats.length} ghế trong hệ thống
               </p>
             </div>
           </div>
@@ -125,8 +131,8 @@ export const VehicleSeatsModal: React.FC<VehicleSeatsModalProps> = ({
               min={1}
               max={100}
               value={seatCountInput}
-              onChange={e => setSeatCountInput(Number(e.target.value))}
-              className="w-20 px-3 py-1.5 rounded-xl border border-gray-300 font-bold text-center bg-white"
+              onChange={e => setSeatCountInput(e.target.value)}
+              className="w-20 px-3 py-1.5 rounded-xl border border-gray-300 font-bold text-center bg-white text-slate-900 focus:border-blue-500 focus:outline-none"
             />
             <button
               onClick={handleGenerateSeats}

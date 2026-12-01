@@ -5,7 +5,7 @@ import { DataTable, type Column } from '../../../components/DataTable';
 import { FormModal } from '../../../components/FormModal';
 import { AdminPageLayout } from '../../../components/AdminPageLayout';
 import toast from 'react-hot-toast';
-import { Plus, MapPin, Navigation, Clock, Search, ArrowRight, Route as RouteIcon, TrendingUp, Compass } from 'lucide-react';
+import { Plus, MapPin, Navigation, Clock, Search, Route as RouteIcon, TrendingUp, Compass } from 'lucide-react';
 import { useAuthStore } from '../../../store/useAuthStore';
 import { hasAnyPermission } from '../constants/permissions';
 
@@ -37,7 +37,7 @@ export const RouteManagement: React.FC = () => {
     try {
       const res = await RouteService.getAll();
       if (res?.success && Array.isArray(res.data)) {
-        setRoutes(res.data);
+        setRoutes([...res.data].sort((a, b) => b.id - a.id));
       } else {
         setRoutes([]);
       }
@@ -64,26 +64,57 @@ export const RouteManagement: React.FC = () => {
     setIsModalOpen(true);
   };
 
+  const getRouteDistanceKm = (route: Route): number | undefined => {
+    const val = route.distanceKm ?? route.distance;
+    return typeof val === 'number' && !Number.isNaN(val) ? val : undefined;
+  };
+
+  const getRouteDurationHours = (route: Route): number | undefined => {
+    if (typeof route.durationMinutes === 'number' && route.durationMinutes > 0) {
+      return Math.round((route.durationMinutes / 60) * 10) / 10;
+    }
+    if (typeof route.duration === 'number' && route.duration > 0) {
+      return route.duration;
+    }
+    return undefined;
+  };
+
   const handleOpenEdit = (route: Route) => {
     setEditingRoute(route);
     setDepartureLocation(route.departureLocation);
     setArrivalLocation(route.arrivalLocation);
     setBasePrice(route.basePrice.toString());
-    setDistance(route.distance ? route.distance.toString() : '');
-    setDuration(route.duration ? route.duration.toString() : '');
+    const distKm = getRouteDistanceKm(route);
+    const durHours = getRouteDurationHours(route);
+    setDistance(distKm !== undefined ? distKm.toString() : '');
+    setDuration(durHours !== undefined ? durHours.toString() : '');
     setIsModalOpen(true);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const depTrimmed = departureLocation.trim();
+    const arrTrimmed = arrivalLocation.trim();
+    if (depTrimmed.toLowerCase() === arrTrimmed.toLowerCase()) {
+      toast.error('Điểm khởi hành và điểm đến không được trùng nhau.');
+      return;
+    }
+
     setIsSubmitting(true);
     try {
+      const parsedDistance = distance.trim() !== '' ? Number(distance) : undefined;
+      const parsedDurationHours = duration.trim() !== '' ? Number(duration) : undefined;
+      const durationMinutes =
+        parsedDurationHours !== undefined && !Number.isNaN(parsedDurationHours)
+          ? Math.round(parsedDurationHours * 60)
+          : undefined;
+
       const payload: RouteRequest = {
-        departureLocation,
-        arrivalLocation,
+        departureLocation: depTrimmed,
+        arrivalLocation: arrTrimmed,
         basePrice: Number(basePrice),
-        distance: distance ? Number(distance) : undefined,
-        duration: duration ? duration : undefined
+        distanceKm: parsedDistance !== undefined && !Number.isNaN(parsedDistance) ? parsedDistance : undefined,
+        durationMinutes
       };
 
       if (editingRoute) {
@@ -139,10 +170,12 @@ export const RouteManagement: React.FC = () => {
   const stats = useMemo(() => {
     const total = routes.length;
     const avgPrice = total > 0 ? Math.round(routes.reduce((acc, cur) => acc + cur.basePrice, 0) / total) : 0;
-    const routesWithDistance = routes.filter((r) => typeof r.distance === 'number' && r.distance > 0);
+    const distances = routes
+      .map((r) => getRouteDistanceKm(r))
+      .filter((d): d is number => typeof d === 'number' && d > 0);
     const avgDistance =
-      routesWithDistance.length > 0
-        ? Math.round(routesWithDistance.reduce((acc, cur) => acc + (cur.distance || 0), 0) / routesWithDistance.length)
+      distances.length > 0
+        ? Math.round(distances.reduce((acc, cur) => acc + cur, 0) / distances.length)
         : null;
     const uniqueDepartures = new Set(routes.map((r) => (r.departureLocation || '').trim()).filter(Boolean)).size;
     return { total, avgPrice, avgDistance, uniqueDepartures };
@@ -178,13 +211,17 @@ export const RouteManagement: React.FC = () => {
     },
     { 
       header: 'Cự Ly & Thời Gian', 
-      accessor: (row) => (
-        <div className="font-mono text-xs text-slate-300 text-right whitespace-nowrap">
-          <span>{row.distance ? `${row.distance} km` : '—'}</span>
-          <span className="text-slate-500 mx-1">•</span>
-          <span className="text-cyan-300">{row.duration ? `${row.duration}h` : '—'}</span>
-        </div>
-      ),
+      accessor: (row) => {
+        const distKm = getRouteDistanceKm(row);
+        const durHours = getRouteDurationHours(row);
+        return (
+          <div className="font-mono text-xs text-slate-300 text-right whitespace-nowrap">
+            <span>{distKm ? `${distKm} km` : '—'}</span>
+            <span className="text-slate-500 mx-1">•</span>
+            <span className="text-cyan-300">{durHours ? `${durHours}h` : '—'}</span>
+          </div>
+        );
+      },
       align: 'right',
       width: '20%'
     },
@@ -321,6 +358,7 @@ export const RouteManagement: React.FC = () => {
                 <input 
                   type="number"
                   min="0"
+                  step="any"
                   value={distance}
                   onChange={(e) => setDistance(e.target.value)}
                   className="w-full px-3.5 py-2.5 text-sm bg-slate-950 border border-white/10 rounded-xl focus:border-cyan-400 focus:outline-none text-white transition-colors"
@@ -331,11 +369,13 @@ export const RouteManagement: React.FC = () => {
               <div className="space-y-1.5">
                 <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider">Thời Gian (giờ)</label>
                 <input 
-                  type="text"
+                  type="number"
+                  min="0.1"
+                  step="any"
                   value={duration}
                   onChange={(e) => setDuration(e.target.value)}
                   className="w-full px-3.5 py-2.5 text-sm bg-slate-950 border border-white/10 rounded-xl focus:border-cyan-400 focus:outline-none text-white transition-colors"
-                  placeholder="VD: 10"
+                  placeholder="VD: 10 (hoặc 3.5)"
                 />
               </div>
             </div>
@@ -345,7 +385,8 @@ export const RouteManagement: React.FC = () => {
               <input 
                 required
                 type="number"
-                min="0"
+                min="1"
+                step="1"
                 value={basePrice}
                 onChange={(e) => setBasePrice(e.target.value)}
                 className="w-full px-3.5 py-2.5 text-sm bg-slate-950 border border-white/10 rounded-xl focus:border-cyan-400 focus:outline-none text-white transition-colors"

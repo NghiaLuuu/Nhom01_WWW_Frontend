@@ -5,7 +5,7 @@ import { DataTable, type Column } from '../../../components/DataTable';
 import { FormModal } from '../../../components/FormModal';
 import { AdminPageLayout } from '../../../components/AdminPageLayout';
 import toast from 'react-hot-toast';
-import { Plus, Car, Bus, Users, Search, ShieldCheck, CheckCircle2, AlertCircle, Wrench, Sparkles, Filter, Grid } from 'lucide-react';
+import { Plus, Car, Bus, Users, Search, ShieldCheck, Sparkles, Filter, Grid } from 'lucide-react';
 import { VehicleSeatsModal } from '../components/VehicleSeatsModal';
 import { useAuthStore } from '../../../store/useAuthStore';
 import { hasAnyPermission } from '../constants/permissions';
@@ -37,7 +37,7 @@ export const VehicleManagement: React.FC = () => {
     try {
       const res = await VehicleService.getAll();
       if (res?.success && Array.isArray(res.data)) {
-        setVehicles(res.data);
+        setVehicles([...res.data].sort((a, b) => b.id - a.id));
       } else {
         setVehicles([]);
       }
@@ -203,8 +203,10 @@ export const VehicleManagement: React.FC = () => {
         >
           <option value="ALL">Tất cả hạng xe</option>
           <option value="22">VIP Cabin (22 chỗ)</option>
+          <option value="24">VIP Cabin (24 chỗ)</option>
           <option value="34">Limousine (34 chỗ)</option>
           <option value="40">Giường nằm (40 chỗ)</option>
+          <option value="45">Giường nằm (45 chỗ)</option>
         </select>
         <Filter size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
       </div>
@@ -275,61 +277,77 @@ export const VehicleManagement: React.FC = () => {
           isLoading={isLoading}
           onEdit={canUpdateVehicle ? handleOpenEdit : undefined}
           onDelete={canDeleteVehicle ? handleDelete : undefined}
+          actions={(row: Vehicle) => (
+            <button
+              onClick={() => setSeatsVehicle(row)}
+              className="p-1.5 rounded-lg text-cyan-400 hover:text-cyan-300 hover:bg-cyan-500/10 transition-colors cursor-pointer"
+              title="Xem & Cấu Hình Sơ Đồ Ghế"
+            >
+              <Grid size={15} />
+            </button>
+          )}
           keyExtractor={(row) => row.id}
         />
-
-        <FormModal 
-          isOpen={isModalOpen} 
-          onClose={() => setIsModalOpen(false)}
-          title={editingVehicle ? "Cập Nhật Thông Tin Xe" : "Thêm Phương Tiện Mới"}
-          maxWidth="max-w-md"
-        >
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="space-y-1.5">
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider">Biển Số Xe</label>
-              <input 
-                required
-                type="text"
-                value={licensePlate}
-                onChange={(e) => setLicensePlate(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-sm bg-slate-950 border border-white/10 rounded-xl focus:border-cyan-400 focus:outline-none text-white transition-colors"
-                placeholder="VD: 51B-891.22"
-              />
-            </div>
-            
-            <div className="space-y-1.5">
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider">Số Chỗ Ngồi (Sức Chứa)</label>
-              <input 
-                required
-                type="number"
-                min="1"
-                max="60"
-                value={capacity}
-                onChange={(e) => setCapacity(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-sm bg-slate-950 border border-white/10 rounded-xl focus:border-cyan-400 focus:outline-none text-white transition-colors"
-                placeholder="VD: 34"
-              />
-            </div>
-
-            <div className="pt-5 mt-4 flex justify-end space-x-3 border-t border-white/10">
-              <button 
-                type="button" 
-                onClick={() => setIsModalOpen(false)}
-                className="px-4 py-2 text-xs font-semibold text-slate-300 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 transition-colors cursor-pointer"
-              >
-                Hủy
-              </button>
-              <button 
-                type="submit" 
-                disabled={isSubmitting}
-                className="px-5 py-2 text-xs font-bold text-slate-950 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-xl hover:from-cyan-400 hover:to-blue-500 transition-colors disabled:opacity-50 cursor-pointer shadow-lg shadow-cyan-500/20"
-              >
-                {isSubmitting ? 'Đang lưu...' : (editingVehicle ? 'Lưu Thay Đổi' : 'Thêm Xe Mới')}
-              </button>
-            </div>
-          </form>
-        </FormModal>
       </AdminPageLayout>
+
+      <FormModal 
+        isOpen={isModalOpen} 
+        onClose={() => setIsModalOpen(false)}
+        title={editingVehicle ? "Cập Nhật Thông Tin Xe" : "Thêm Phương Tiện Mới"}
+        maxWidth="max-w-md"
+      >
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div className="space-y-1.5">
+            <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider">Biển Số Xe</label>
+            <input 
+              required
+              type="text"
+              value={licensePlate}
+              onChange={(e) => setLicensePlate(e.target.value)}
+              className="w-full px-3.5 py-2.5 text-sm bg-slate-950 border border-white/10 rounded-xl focus:border-cyan-400 focus:outline-none text-white transition-colors"
+              placeholder="VD: 51B-891.22"
+            />
+          </div>
+          
+          <div className="space-y-1.5">
+            <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider">Số Chỗ Ngồi (Sức Chứa)</label>
+            <input 
+              required
+              type="number"
+              min="1"
+              max="100"
+              value={capacity}
+              onChange={(e) => setCapacity(e.target.value)}
+              className="w-full px-3.5 py-2.5 text-sm bg-slate-950 border border-white/10 rounded-xl focus:border-cyan-400 focus:outline-none text-white transition-colors"
+              placeholder="VD: 34"
+            />
+          </div>
+
+          <div className="pt-5 mt-4 flex justify-end space-x-3 border-t border-white/10">
+            <button 
+              type="button" 
+              onClick={() => setIsModalOpen(false)}
+              className="px-4 py-2 text-xs font-semibold text-slate-300 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 transition-colors cursor-pointer"
+            >
+              Hủy
+            </button>
+            <button 
+              type="submit" 
+              disabled={isSubmitting}
+              className="px-5 py-2 text-xs font-bold text-slate-950 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-xl hover:from-cyan-400 hover:to-blue-500 transition-colors disabled:opacity-50 cursor-pointer shadow-lg shadow-cyan-500/20"
+            >
+              {isSubmitting ? 'Đang lưu...' : (editingVehicle ? 'Lưu Thay Đổi' : 'Thêm Xe Mới')}
+            </button>
+          </div>
+        </form>
+      </FormModal>
+
+      <VehicleSeatsModal
+        isOpen={Boolean(seatsVehicle)}
+        vehicle={seatsVehicle}
+        onClose={() => setSeatsVehicle(null)}
+        onSeatsUpdated={fetchVehicles}
+      />
 
     </div>
   );
