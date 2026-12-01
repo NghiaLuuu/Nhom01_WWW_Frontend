@@ -1,12 +1,10 @@
 import { useModal } from '../../../context/ModalContext';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { 
   X, 
-  Car, 
   Grid, 
   Plus, 
   RefreshCw, 
-  CheckCircle2, 
   AlertCircle 
 } from 'lucide-react';
 import { VehicleService, type Vehicle } from '../api/vehicle.service';
@@ -33,7 +31,7 @@ export const VehicleSeatsModal: React.FC<VehicleSeatsModalProps> = ({
   const [displayedCapacity, setDisplayedCapacity] = useState<number>(34);
   const [isGenerating, setIsGenerating] = useState(false);
 
-  const fetchSeats = async () => {
+  const fetchSeats = useCallback(async () => {
     if (!vehicle?.id) return;
     setIsLoading(true);
     try {
@@ -43,12 +41,12 @@ export const VehicleSeatsModal: React.FC<VehicleSeatsModalProps> = ({
       } else {
         setSeats([]);
       }
-    } catch (err) {
+    } catch {
       toast.error('Lỗi khi tải danh sách ghế của xe');
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [vehicle?.id]);
 
   useEffect(() => {
     if (isOpen && vehicle) {
@@ -57,7 +55,7 @@ export const VehicleSeatsModal: React.FC<VehicleSeatsModalProps> = ({
       setDisplayedCapacity(cap);
       fetchSeats();
     }
-  }, [isOpen, vehicle]);
+  }, [isOpen, vehicle, fetchSeats]);
 
   const handleGenerateSeats = async () => {
     if (!vehicle?.id) return;

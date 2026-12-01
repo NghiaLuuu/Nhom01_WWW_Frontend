@@ -5,7 +5,7 @@ import { DataTable, type Column } from '../../../components/DataTable';
 import { FormModal } from '../../../components/FormModal';
 import { AdminPageLayout } from '../../../components/AdminPageLayout';
 import toast from 'react-hot-toast';
-import { Plus, Car, Bus, Users, Search, ShieldCheck, CheckCircle2, AlertCircle, Wrench, Sparkles, Filter, Grid } from 'lucide-react';
+import { Plus, Car, Bus, Users, Search, ShieldCheck, Sparkles, Filter, Grid } from 'lucide-react';
 import { VehicleSeatsModal } from '../components/VehicleSeatsModal';
 import { useAuthStore } from '../../../store/useAuthStore';
 import { hasAnyPermission } from '../constants/permissions';
@@ -203,8 +203,10 @@ export const VehicleManagement: React.FC = () => {
         >
           <option value="ALL">Tất cả hạng xe</option>
           <option value="22">VIP Cabin (22 chỗ)</option>
+          <option value="24">VIP Cabin (24 chỗ)</option>
           <option value="34">Limousine (34 chỗ)</option>
           <option value="40">Giường nằm (40 chỗ)</option>
+          <option value="45">Giường nằm (45 chỗ)</option>
         </select>
         <Filter size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
       </div>
@@ -313,7 +315,7 @@ export const VehicleManagement: React.FC = () => {
               required
               type="number"
               min="1"
-              max="60"
+              max="100"
               value={capacity}
               onChange={(e) => setCapacity(e.target.value)}
               className="w-full px-3.5 py-2.5 text-sm bg-slate-950 border border-white/10 rounded-xl focus:border-cyan-400 focus:outline-none text-white transition-colors"

@@ -5,7 +5,7 @@ import { DataTable, type Column } from '../../../components/DataTable';
 import { FormModal } from '../../../components/FormModal';
 import { AdminPageLayout } from '../../../components/AdminPageLayout';
 import toast from 'react-hot-toast';
-import { Plus, MapPin, Navigation, Clock, Search, ArrowRight, Route as RouteIcon, TrendingUp, Compass } from 'lucide-react';
+import { Plus, MapPin, Navigation, Clock, Search, Route as RouteIcon, TrendingUp, Compass } from 'lucide-react';
 import { useAuthStore } from '../../../store/useAuthStore';
 import { hasAnyPermission } from '../constants/permissions';
 
@@ -358,6 +358,7 @@ export const RouteManagement: React.FC = () => {
                 <input 
                   type="number"
                   min="0"
+                  step="any"
                   value={distance}
                   onChange={(e) => setDistance(e.target.value)}
                   className="w-full px-3.5 py-2.5 text-sm bg-slate-950 border border-white/10 rounded-xl focus:border-cyan-400 focus:outline-none text-white transition-colors"
@@ -369,12 +370,12 @@ export const RouteManagement: React.FC = () => {
                 <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider">Thời Gian (giờ)</label>
                 <input 
                   type="number"
-                  min="0.5"
-                  step="0.5"
+                  min="0.1"
+                  step="any"
                   value={duration}
                   onChange={(e) => setDuration(e.target.value)}
                   className="w-full px-3.5 py-2.5 text-sm bg-slate-950 border border-white/10 rounded-xl focus:border-cyan-400 focus:outline-none text-white transition-colors"
-                  placeholder="VD: 10"
+                  placeholder="VD: 10 (hoặc 3.5)"
                 />
               </div>
             </div>
@@ -384,7 +385,8 @@ export const RouteManagement: React.FC = () => {
               <input 
                 required
                 type="number"
-                min="0"
+                min="1"
+                step="1"
                 value={basePrice}
                 onChange={(e) => setBasePrice(e.target.value)}
                 className="w-full px-3.5 py-2.5 text-sm bg-slate-950 border border-white/10 rounded-xl focus:border-cyan-400 focus:outline-none text-white transition-colors"
