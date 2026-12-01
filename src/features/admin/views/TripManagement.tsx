@@ -81,7 +81,7 @@ export const TripManagement: React.FC = () => {
     setEditingTrip(trip);
     setRouteId(trip.route?.id || '');
     setVehicleId(trip.vehicle?.id || '');
-    const formattedDate = trip.departureTime ? new Date(trip.departureTime).toISOString().slice(0, 16) : '';
+    const formattedDate = trip.departureTime ? trip.departureTime.slice(0, 16) : '';
     setDepartureTime(formattedDate);
     setPrice(trip.price.toString());
     setStatus(trip.status || 'PENDING');
@@ -100,7 +100,7 @@ export const TripManagement: React.FC = () => {
       const payload: TripRequest = {
         routeId: Number(routeId),
         vehicleId: Number(vehicleId),
-        departureTime: new Date(departureTime).toISOString(),
+        departureTime,
         price: Number(price),
         status
       };
@@ -401,7 +401,7 @@ export const TripManagement: React.FC = () => {
                 <input 
                   required
                   type="number"
-                  min="0"
+                  min="1"
                   value={price}
                   onChange={(e) => setPrice(e.target.value)}
                   className="w-full px-3.5 py-2.5 text-sm bg-slate-950 border border-white/10 rounded-xl focus:border-cyan-400 focus:outline-none text-white transition-colors"
