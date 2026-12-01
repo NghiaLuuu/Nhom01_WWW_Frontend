@@ -3,6 +3,7 @@ import { type Trip } from '../../admin/api/trip.service';
 import { BookingService, type Seat } from '../api/booking.service';
 import { useBookingStore } from '../../../store/useBookingStore';
 import { SeatMap } from './SeatMap';
+import { resolveBusType, type SeatItem } from '../utils/seatMap';
 import { useNavigate } from 'react-router-dom';
 import { 
   Clock, 
@@ -41,6 +42,14 @@ export const TripList: React.FC<TripListProps> = ({ trips, isLoading }) => {
   const [seats, setSeats] = useState<Seat[]>([]);
   const [loadingSeats, setLoadingSeats] = useState(false);
   const [recMap, setRecMap] = useState<Record<number, RecTripInfo>>({});
+  const [selectedSeatSummary, setSelectedSeatSummary] = useState<{ seats: SeatItem[]; totalPrice: number }>({
+    seats: [],
+    totalPrice: 0
+  });
+
+  const handleSelectionChange = React.useCallback((selectedItems: SeatItem[], totalPrice: number) => {
+    setSelectedSeatSummary({ seats: selectedItems, totalPrice });
+  }, []);
 
   React.useEffect(() => {
     const anonId = localStorage.getItem('vexe_anon_id') || undefined;
@@ -73,6 +82,7 @@ export const TripList: React.FC<TripListProps> = ({ trips, isLoading }) => {
   const handleSelectTrip = async (trip: Trip) => {
     if (selectedTrip?.id === trip.id) {
       setSelectedTrip(null);
+      setSelectedSeatSummary({ seats: [], totalPrice: 0 });
       return;
     }
     
@@ -84,6 +94,7 @@ export const TripList: React.FC<TripListProps> = ({ trips, isLoading }) => {
     });
 
     setSelectedTrip(trip);
+    setSelectedSeatSummary({ seats: [], totalPrice: 0 });
     setLoadingSeats(true);
     try {
       const res = await BookingService.getSeatLayout(trip.id, trip.vehicle?.id);
@@ -91,7 +102,7 @@ export const TripList: React.FC<TripListProps> = ({ trips, isLoading }) => {
         setSeats(res.data);
       }
     } catch (error) {
-      toast.error('Không thể lấy sơ đồ ghế, vui lòng thử lại');
+      toast.error(error instanceof Error ? error.message : 'Không thể lấy sơ đồ ghế, vui lòng thử lại');
       setSelectedTrip(null);
     } finally {
       setLoadingSeats(false);
@@ -103,12 +114,16 @@ export const TripList: React.FC<TripListProps> = ({ trips, isLoading }) => {
       toast.error('Vui lòng chọn ít nhất 1 chỗ ngồi');
       return;
     }
+    if (selectedSeatSummary.seats.length !== selectedSeats.length) {
+      toast.error('Không thể xác nhận danh sách ghế đã chọn, vui lòng chọn lại');
+      return;
+    }
 
     dispatchTrackAction('PROCEED_CHECKOUT', {
       tripId: selectedTrip?.id,
-      seatsCount: selectedSeats.length,
-      seats: selectedSeats,
-      totalPrice: selectedSeats.length * (selectedTrip?.price || 0)
+      seatsCount: selectedSeatSummary.seats.length,
+      seats: selectedSeatSummary.seats.map(seat => seat.code),
+      totalPrice: selectedSeatSummary.totalPrice
     });
 
     startHoldTimer();
@@ -245,6 +260,9 @@ export const TripList: React.FC<TripListProps> = ({ trips, isLoading }) => {
                     <div className="text-2xl sm:text-3xl font-black text-white font-mono tracking-tight leading-none">
                       {formatTime(trip.departureTime)}
                     </div>
+                    <div className="text-xs sm:text-sm font-medium text-slate-300">
+                      Ngày khởi hành: {new Date(trip.departureTime).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' })}
+                    </div>
                     <div className="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-cyan-300">
                       <MapPin size={14} className="text-cyan-400 shrink-0" />
                       <span className="truncate">{trip.route?.departureLocation || 'Bến xe'}</span>
@@ -332,14 +350,19 @@ export const TripList: React.FC<TripListProps> = ({ trips, isLoading }) => {
 
                 <button 
                   onClick={() => handleSelectTrip(trip)}
+                  disabled={trip.webBookingOpen === false}
                   type="button"
-                  className={`px-5 py-2.5 sm:px-6 sm:py-3 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all duration-300 shadow-lg cursor-pointer whitespace-nowrap shrink-0 ${
+                  className={`px-5 py-2.5 sm:px-6 sm:py-3 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all duration-300 shadow-lg cursor-pointer whitespace-nowrap shrink-0 disabled:opacity-50 disabled:cursor-not-allowed ${
                     isExpanded 
                       ? 'bg-slate-800 hover:bg-slate-700 text-white border border-slate-600' 
-                      : 'bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 hover:scale-105 shadow-cyan-500/25 active:scale-95'
+                      : trip.webBookingOpen === false
+                        ? 'bg-slate-800 text-slate-500 border border-slate-700'
+                        : 'bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 hover:scale-105 shadow-cyan-500/25 active:scale-95'
                   }`}
                 >
-                  <span className="whitespace-nowrap shrink-0">{isExpanded ? 'Đóng chọn chỗ' : 'Chọn chuyến'}</span>
+                  <span className="whitespace-nowrap shrink-0">
+                    {isExpanded ? 'Đóng chọn chỗ' : trip.webBookingOpen === false ? 'Đã đóng bán vé web' : 'Chọn chuyến'}
+                  </span>
                   {isExpanded ? <ChevronUp size={16} className="shrink-0" /> : <ChevronDown size={16} className="shrink-0" />}
                 </button>
               </div>
@@ -356,38 +379,24 @@ export const TripList: React.FC<TripListProps> = ({ trips, isLoading }) => {
                   </div>
                 ) : (
                   <div className="space-y-6">
-                    <SeatMap seats={seats} maxSeats={5} />
+                    <SeatMap
+                      seats={seats}
+                      busType={resolveBusType(trip.vehicle?.type, capacity)}
+                      unitPrice={trip.price}
+                      maxSeats={5}
+                      onSelectionChange={handleSelectionChange}
+                    />
                     
                     {/* Sticky Bottom Booking Action Bar */}
                     <div className="rounded-2xl bg-slate-900/95 backdrop-blur-xl border border-cyan-500/40 p-4 sm:p-5 flex flex-col md:flex-row items-center justify-between gap-4 shadow-2xl">
-                      <div className="flex flex-wrap items-center gap-3">
-                        <div className="text-xs text-slate-400">
-                          Ghế đang chọn:
-                        </div>
-                        {selectedSeats.length > 0 ? (
-                          <div className="flex flex-wrap gap-1.5">
-                            {selectedSeats.map(seatId => (
-                              <span key={seatId} className="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 text-xs font-bold font-mono">
-                                {seatId}
-                              </span>
-                            ))}
-                          </div>
-                        ) : (
-                          <span className="text-xs text-slate-500 italic">Vui lòng nhấp chọn ghế trên sơ đồ</span>
-                        )}
+                      <div className="text-xs text-slate-400">
+                        Đã chọn <span className="font-bold text-cyan-300">{selectedSeatSummary.seats.length}</span>/{5} ghế
                       </div>
 
                       <div className="flex items-center space-x-6 w-full md:w-auto justify-between md:justify-end">
-                        <div className="text-right">
-                          <div className="text-[11px] text-slate-400">Tổng tiền tạm tính:</div>
-                          <div className="text-xl sm:text-2xl font-black text-cyan-400 font-mono">
-                            {formatPrice(selectedSeats.length * trip.price)}
-                          </div>
-                        </div>
-
                         <button 
                           onClick={handleContinue}
-                          disabled={selectedSeats.length === 0}
+                          disabled={selectedSeatSummary.seats.length === 0}
                           type="button"
                           className="px-6 sm:px-8 py-3 bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 disabled:from-slate-800 disabled:to-slate-800 disabled:text-slate-600 disabled:cursor-not-allowed text-slate-950 font-bold text-xs sm:text-sm rounded-xl transition-all shadow-lg shadow-emerald-500/20 cursor-pointer flex items-center gap-2"
                         >

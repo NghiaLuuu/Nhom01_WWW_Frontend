@@ -1,16 +1,27 @@
+import { useModal } from '../../../context/ModalContext';
 import React, { useState, useEffect, useMemo } from 'react';
 import { type Vehicle, type VehicleRequest, VehicleService } from '../api/vehicle.service';
 import { DataTable, type Column } from '../../../components/DataTable';
 import { FormModal } from '../../../components/FormModal';
 import { AdminPageLayout } from '../../../components/AdminPageLayout';
 import toast from 'react-hot-toast';
-import { Plus, Car, Bus, Users, Search, ShieldCheck, CheckCircle2, AlertCircle, Wrench, Sparkles, Filter } from 'lucide-react';
+import { Plus, Car, Bus, Users, Search, ShieldCheck, CheckCircle2, AlertCircle, Wrench, Sparkles, Filter, Grid } from 'lucide-react';
+import { VehicleSeatsModal } from '../components/VehicleSeatsModal';
+import { useAuthStore } from '../../../store/useAuthStore';
+import { hasAnyPermission } from '../constants/permissions';
 
 export const VehicleManagement: React.FC = () => {
+  const { confirm } = useModal();
+  const { user: currentUser } = useAuthStore();
+  const userRoles = currentUser?.roles || [];
+  const canCreateVehicle = hasAnyPermission(userRoles, ['VEHICLE_CREATE', 'VEHICLE_MANAGE']);
+  const canUpdateVehicle = hasAnyPermission(userRoles, ['VEHICLE_UPDATE', 'VEHICLE_MANAGE']);
+  const canDeleteVehicle = hasAnyPermission(userRoles, ['VEHICLE_DELETE', 'VEHICLE_MANAGE']);
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingVehicle, setEditingVehicle] = useState<Vehicle | null>(null);
+  const [seatsVehicle, setSeatsVehicle] = useState<Vehicle | null>(null);
 
   // Search & Filter State
   const [searchTerm, setSearchTerm] = useState('');
@@ -26,7 +37,7 @@ export const VehicleManagement: React.FC = () => {
     try {
       const res = await VehicleService.getAll();
       if (res?.success && Array.isArray(res.data)) {
-        setVehicles(res.data);
+        setVehicles([...res.data].sort((a, b) => b.id - a.id));
       } else {
         setVehicles([]);
       }
@@ -83,9 +94,14 @@ export const VehicleManagement: React.FC = () => {
   };
 
   const handleDelete = async (vehicle: Vehicle) => {
-    if (!window.confirm(`Bạn có chắc chắn muốn xóa xe biển số ${vehicle.licensePlate}?`)) {
-      return;
-    }
+    const ok = await confirm({
+      title: "Xóa xe",
+      message: `Bạn có chắc chắn muốn xóa xe biển số ${vehicle.licensePlate} không? Hành động này không thể hoàn tác.`,
+      type: "danger",
+      confirmText: "Xóa xe",
+      cancelText: "Hủy"
+    });
+    if (!ok) return;
     
     try {
       await VehicleService.delete(vehicle.id);
@@ -116,7 +132,8 @@ export const VehicleManagement: React.FC = () => {
     const total = vehicles.length;
     const totalSeats = vehicles.reduce((acc, cur) => acc + cur.capacity, 0);
     const vipCabins = vehicles.filter(v => v.capacity <= 24).length;
-    return { total, totalSeats, vipCabins };
+    const avgCapacity = total > 0 ? Math.round(totalSeats / total) : 0;
+    return { total, totalSeats, vipCabins, avgCapacity };
   }, [vehicles]);
 
   const columns: Column<Vehicle>[] = [
@@ -125,7 +142,7 @@ export const VehicleManagement: React.FC = () => {
       accessor: (row) => (
         <span className="font-mono font-bold text-cyan-300">#{row.id}</span>
       ), 
-      width: '8%' 
+      width: '10%' 
     },
     { 
       header: 'Biển Số Xe', 
@@ -139,28 +156,17 @@ export const VehicleManagement: React.FC = () => {
           </span>
         </div>
       ), 
-      width: '26%' 
+      width: '34%' 
     },
     { 
       header: 'Phân Hạng', 
       accessor: (row) => (
         <div className="flex items-center gap-1.5 text-xs whitespace-nowrap font-medium text-slate-300">
           <Sparkles size={13} className="text-amber-400 shrink-0" />
-          <span>{row.capacity <= 24 ? 'VIP Cabin' : row.capacity <= 34 ? 'VIP Limousine' : 'Giường Nằm'}</span>
+          <span>{row.capacity <= 24 ? 'Cabin VIP' : row.capacity <= 34 ? 'Limousine' : 'Giường nằm'}</span>
         </div>
       ), 
-      width: '24%' 
-    },
-    { 
-      header: 'Kiểm Định', 
-      accessor: () => (
-        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 whitespace-nowrap">
-          <ShieldCheck size={12} />
-          <span>Đạt kiểm định</span>
-        </span>
-      ),
-      align: 'left',
-      width: '22%'
+      width: '32%' 
     },
     { 
       header: 'Sức Chứa', 
@@ -170,7 +176,7 @@ export const VehicleManagement: React.FC = () => {
         </div>
       ),
       align: 'right',
-      width: '14%'
+      width: '24%'
     }
   ];
 
@@ -222,8 +228,8 @@ export const VehicleManagement: React.FC = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <div className="p-4 rounded-2xl bg-slate-900/60 backdrop-blur-xl border border-white/10 shadow-xl flex items-center justify-between">
           <div>
-            <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Tổng Đội Xe Vận Hành</div>
-            <div className="text-2xl font-black text-white mt-1">{stats.total} Xe</div>
+            <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Tổng Số Xe</div>
+            <div className="text-2xl font-black text-white mt-1">{stats.total} xe</div>
           </div>
           <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
             <Car size={20} />
@@ -232,8 +238,8 @@ export const VehicleManagement: React.FC = () => {
 
         <div className="p-4 rounded-2xl bg-slate-900/60 backdrop-blur-xl border border-white/10 shadow-xl flex items-center justify-between">
           <div>
-            <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Cabin VIP Cao Cấp</div>
-            <div className="text-2xl font-black text-amber-300 mt-1">{stats.vipCabins} Xe</div>
+            <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Xe Cabin VIP (≤ 24 chỗ)</div>
+            <div className="text-2xl font-black text-amber-300 mt-1">{stats.vipCabins} xe</div>
           </div>
           <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
             <Sparkles size={20} />
@@ -242,8 +248,8 @@ export const VehicleManagement: React.FC = () => {
 
         <div className="p-4 rounded-2xl bg-slate-900/60 backdrop-blur-xl border border-white/10 shadow-xl flex items-center justify-between">
           <div>
-            <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Tổng Số Ghế Cung Ứng</div>
-            <div className="text-2xl font-black text-cyan-300 mt-1">{stats.totalSeats} Chỗ</div>
+            <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Tổng Số Chỗ Ngồi</div>
+            <div className="text-2xl font-black text-cyan-300 mt-1">{stats.totalSeats} chỗ</div>
           </div>
           <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
             <Users size={20} />
@@ -252,8 +258,8 @@ export const VehicleManagement: React.FC = () => {
 
         <div className="p-4 rounded-2xl bg-slate-900/60 backdrop-blur-xl border border-white/10 shadow-xl flex items-center justify-between">
           <div>
-            <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Kiểm Định An Toàn</div>
-            <div className="text-2xl font-black text-emerald-300 mt-1">100% Đạt</div>
+            <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Sức Chứa Trung Bình</div>
+            <div className="text-2xl font-black text-emerald-300 mt-1">{stats.avgCapacity} chỗ/xe</div>
           </div>
           <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
             <ShieldCheck size={20} />
@@ -262,68 +268,84 @@ export const VehicleManagement: React.FC = () => {
       </div>
 
       {/* Main Table Layout */}
-      <AdminPageLayout actionButton={actionButton} filters={toolbarFilters}>
+      <AdminPageLayout actionButton={canCreateVehicle ? actionButton : undefined} filters={toolbarFilters}>
         <DataTable 
           data={filteredVehicles} 
           columns={columns} 
           isLoading={isLoading}
-          onEdit={handleOpenEdit}
-          onDelete={handleDelete}
+          onEdit={canUpdateVehicle ? handleOpenEdit : undefined}
+          onDelete={canDeleteVehicle ? handleDelete : undefined}
+          actions={(row: Vehicle) => (
+            <button
+              onClick={() => setSeatsVehicle(row)}
+              className="p-1.5 rounded-lg text-cyan-400 hover:text-cyan-300 hover:bg-cyan-500/10 transition-colors cursor-pointer"
+              title="Xem & Cấu Hình Sơ Đồ Ghế"
+            >
+              <Grid size={15} />
+            </button>
+          )}
           keyExtractor={(row) => row.id}
         />
-
-        <FormModal 
-          isOpen={isModalOpen} 
-          onClose={() => setIsModalOpen(false)}
-          title={editingVehicle ? "Cập Nhật Thông Tin Xe" : "Thêm Phương Tiện Mới"}
-          maxWidth="max-w-md"
-        >
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="space-y-1.5">
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider">Biển Số Xe</label>
-              <input 
-                required
-                type="text"
-                value={licensePlate}
-                onChange={(e) => setLicensePlate(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-sm bg-slate-950 border border-white/10 rounded-xl focus:border-cyan-400 focus:outline-none text-white transition-colors"
-                placeholder="VD: 51B-891.22"
-              />
-            </div>
-            
-            <div className="space-y-1.5">
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider">Số Chỗ Ngồi (Sức Chứa)</label>
-              <input 
-                required
-                type="number"
-                min="1"
-                max="60"
-                value={capacity}
-                onChange={(e) => setCapacity(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-sm bg-slate-950 border border-white/10 rounded-xl focus:border-cyan-400 focus:outline-none text-white transition-colors"
-                placeholder="VD: 34"
-              />
-            </div>
-
-            <div className="pt-5 mt-4 flex justify-end space-x-3 border-t border-white/10">
-              <button 
-                type="button" 
-                onClick={() => setIsModalOpen(false)}
-                className="px-4 py-2 text-xs font-semibold text-slate-300 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 transition-colors cursor-pointer"
-              >
-                Hủy
-              </button>
-              <button 
-                type="submit" 
-                disabled={isSubmitting}
-                className="px-5 py-2 text-xs font-bold text-slate-950 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-xl hover:from-cyan-400 hover:to-blue-500 transition-colors disabled:opacity-50 cursor-pointer shadow-lg shadow-cyan-500/20"
-              >
-                {isSubmitting ? 'Đang lưu...' : (editingVehicle ? 'Lưu Thay Đổi' : 'Thêm Xe Mới')}
-              </button>
-            </div>
-          </form>
-        </FormModal>
       </AdminPageLayout>
+
+      <FormModal 
+        isOpen={isModalOpen} 
+        onClose={() => setIsModalOpen(false)}
+        title={editingVehicle ? "Cập Nhật Thông Tin Xe" : "Thêm Phương Tiện Mới"}
+        maxWidth="max-w-md"
+      >
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div className="space-y-1.5">
+            <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider">Biển Số Xe</label>
+            <input 
+              required
+              type="text"
+              value={licensePlate}
+              onChange={(e) => setLicensePlate(e.target.value)}
+              className="w-full px-3.5 py-2.5 text-sm bg-slate-950 border border-white/10 rounded-xl focus:border-cyan-400 focus:outline-none text-white transition-colors"
+              placeholder="VD: 51B-891.22"
+            />
+          </div>
+          
+          <div className="space-y-1.5">
+            <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider">Số Chỗ Ngồi (Sức Chứa)</label>
+            <input 
+              required
+              type="number"
+              min="1"
+              max="60"
+              value={capacity}
+              onChange={(e) => setCapacity(e.target.value)}
+              className="w-full px-3.5 py-2.5 text-sm bg-slate-950 border border-white/10 rounded-xl focus:border-cyan-400 focus:outline-none text-white transition-colors"
+              placeholder="VD: 34"
+            />
+          </div>
+
+          <div className="pt-5 mt-4 flex justify-end space-x-3 border-t border-white/10">
+            <button 
+              type="button" 
+              onClick={() => setIsModalOpen(false)}
+              className="px-4 py-2 text-xs font-semibold text-slate-300 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 transition-colors cursor-pointer"
+            >
+              Hủy
+            </button>
+            <button 
+              type="submit" 
+              disabled={isSubmitting}
+              className="px-5 py-2 text-xs font-bold text-slate-950 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-xl hover:from-cyan-400 hover:to-blue-500 transition-colors disabled:opacity-50 cursor-pointer shadow-lg shadow-cyan-500/20"
+            >
+              {isSubmitting ? 'Đang lưu...' : (editingVehicle ? 'Lưu Thay Đổi' : 'Thêm Xe Mới')}
+            </button>
+          </div>
+        </form>
+      </FormModal>
+
+      <VehicleSeatsModal
+        isOpen={Boolean(seatsVehicle)}
+        vehicle={seatsVehicle}
+        onClose={() => setSeatsVehicle(null)}
+        onSeatsUpdated={fetchVehicles}
+      />
 
     </div>
   );

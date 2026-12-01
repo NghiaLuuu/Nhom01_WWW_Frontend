@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { 
   Bus, LayoutDashboard, Ticket, Users, Car, Map, 
-  BarChart3, UserCircle, FileText, ChevronLeft, ChevronRight, LogOut, Activity, Radio 
+  BarChart3, UserCircle, FileText, ChevronLeft, ChevronRight, LogOut, Activity, TicketX
 } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuthStore } from '../../store/useAuthStore';
+import { CancellationService } from '../../services/cancellation.service';
 
 interface SidebarProps {
   isCollapsed: boolean;
@@ -21,19 +22,20 @@ const MENU_GROUPS = [
   {
     title: 'Nghiệp Vụ',
     items: [
-      { name: 'Quản Lý Chuyến Xe', icon: Bus, path: '/admin/trips', roles: ['ROLE_ADMIN', 'TRIP_MANAGE'] },
-      { name: 'Đơn Đặt Vé', icon: Ticket, path: '/admin/tickets', roles: ['ROLE_ADMIN', 'MANAGE_TICKET'] },
-      { name: 'Xe & Tài Xế', icon: Car, path: '/admin/vehicles-drivers', roles: ['ROLE_ADMIN', 'VEHICLE_MANAGE'] },
-      { name: 'Tuyến Đường', icon: Map, path: '/admin/routes', roles: ['ROLE_ADMIN', 'ROUTE_MANAGE'] },
+      { name: 'Quản Lý Chuyến Xe', icon: Bus, path: '/admin/trips', roles: ['ROLE_ADMIN', 'TRIP_MANAGE', 'TRIP_VIEW', 'TRIP_CREATE', 'TRIP_UPDATE', 'TRIP_DELETE'] },
+      { name: 'Đơn Đặt Vé', icon: Ticket, path: '/admin/tickets', roles: ['ROLE_ADMIN', 'MANAGE_TICKET', 'TICKET_MANAGE', 'TICKET_VIEW', 'TICKET_CREATE', 'TICKET_UPDATE', 'TICKET_DELETE'] },
+      { name: 'Yêu cầu hủy vé', icon: TicketX, path: '/admin/cancel-requests', roles: ['ROLE_ADMIN', 'ROLE_STAFF'] },
+      { name: 'Xe & Tài Xế', icon: Car, path: '/admin/vehicles-drivers', roles: ['ROLE_ADMIN', 'VEHICLE_MANAGE', 'VEHICLE_VIEW', 'VEHICLE_CREATE', 'VEHICLE_UPDATE', 'VEHICLE_DELETE'] },
+      { name: 'Tuyến Đường', icon: Map, path: '/admin/routes', roles: ['ROLE_ADMIN', 'ROUTE_MANAGE', 'ROUTE_VIEW', 'ROUTE_CREATE', 'ROUTE_UPDATE', 'ROUTE_DELETE'] },
     ]
   },
   {
     title: 'Hệ Thống',
     items: [
-      { name: 'Giám Sát & Phân Tích Khách', icon: Activity, path: '/admin/tracking', roles: ['ROLE_ADMIN'] },
-      { name: 'Báo Cáo Thống Kê', icon: BarChart3, path: '/admin/reports', roles: ['ROLE_ADMIN', 'VIEW_STATISTICS'] },
-      { name: 'Tài Khoản & Quyền', icon: Users, path: '/admin/users', roles: ['ROLE_ADMIN', 'STAFF_MANAGE', 'CUSTOMER_MANAGE'] },
-      { name: 'Nhật Ký Hệ Thống', icon: FileText, path: '/admin/audit-logs', roles: ['ROLE_ADMIN'] },
+      { name: 'Giám Sát & Phân Tích Khách', icon: Activity, path: '/admin/tracking', roles: ['ROLE_ADMIN', 'TRACKING_VIEW'] },
+      { name: 'Báo Cáo Thống Kê', icon: BarChart3, path: '/admin/reports', roles: ['ROLE_ADMIN', 'VIEW_STATISTICS', 'REPORT_VIEW', 'REPORT_EXPORT'] },
+      { name: 'Tài Khoản & Quyền', icon: Users, path: '/admin/users', roles: ['ROLE_ADMIN', 'STAFF_MANAGE', 'CUSTOMER_MANAGE', 'STAFF_VIEW', 'STAFF_CREATE', 'STAFF_UPDATE', 'STAFF_DELETE', 'CUSTOMER_VIEW', 'CUSTOMER_UPDATE', 'CUSTOMER_DELETE'] },
+      { name: 'Nhật Ký Hệ Thống', icon: FileText, path: '/admin/audit-logs', roles: ['ROLE_ADMIN', 'AUDIT_VIEW'] },
       { name: 'Hồ Sơ Cá Nhân', icon: UserCircle, path: '/admin/profile', roles: ['ROLE_ADMIN', 'ROLE_STAFF'] },
     ]
   }
@@ -44,6 +46,32 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
   const currentPath = location.pathname;
   const { user, logout } = useAuthStore();
   const userRoles = user?.roles || [];
+  const canReviewCancellation = userRoles.includes('ROLE_ADMIN') || userRoles.includes('ROLE_STAFF');
+  const [pendingCancellations, setPendingCancellations] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (!canReviewCancellation) return;
+    let active = true;
+    const refresh = async () => {
+      if (document.hidden) return;
+      try {
+        const res = await CancellationService.list();
+        if (active && res.success && Array.isArray(res.data)) setPendingCancellations(res.data.length);
+      } catch {
+        // Keep the last known count; the queue page provides the retry/error state.
+      }
+    };
+    void refresh();
+    const timer = window.setInterval(refresh, 30_000);
+    window.addEventListener('focus', refresh);
+    window.addEventListener('cancellation-requests-updated', refresh);
+    return () => {
+      active = false;
+      window.clearInterval(timer);
+      window.removeEventListener('focus', refresh);
+      window.removeEventListener('cancellation-requests-updated', refresh);
+    };
+  }, [canReviewCancellation]);
 
   return (
     <aside className={`bg-slate-900 h-screen flex flex-col fixed left-0 top-0 z-20 transition-all duration-300 ${isCollapsed ? 'w-16' : 'w-64'}`}>
@@ -95,6 +123,11 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
                     )}
                     <Icon size={18} className={`shrink-0 ${isCollapsed ? 'mx-auto' : 'mr-3'} ${isActive ? 'text-blue-400' : 'text-slate-400 group-hover:text-white'}`} />
                     {!isCollapsed && <span className="text-sm truncate">{item.name}</span>}
+                    {item.path === '/admin/cancel-requests' && pendingCancellations !== null && pendingCancellations > 0 && (
+                      <span aria-label={`${pendingCancellations} yêu cầu hủy đang chờ`} className={`${isCollapsed ? 'absolute right-0 top-0 text-[9px] px-1' : 'ml-auto text-[10px] px-1.5'} rounded-full bg-amber-500 text-slate-950 font-bold min-w-4 text-center`}>
+                        {pendingCancellations > 99 ? '99+' : pendingCancellations}
+                      </span>
+                    )}
                   </Link>
                 );
               })}

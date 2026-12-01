@@ -1,3 +1,4 @@
+import { useModal } from '../../../context/ModalContext';
 import React, { useState, useEffect, useMemo } from 'react';
 import { type Route, type RouteRequest, RouteService } from '../api/route.service';
 import { DataTable, type Column } from '../../../components/DataTable';
@@ -5,8 +6,16 @@ import { FormModal } from '../../../components/FormModal';
 import { AdminPageLayout } from '../../../components/AdminPageLayout';
 import toast from 'react-hot-toast';
 import { Plus, MapPin, Navigation, Clock, Search, ArrowRight, Route as RouteIcon, TrendingUp, Compass } from 'lucide-react';
+import { useAuthStore } from '../../../store/useAuthStore';
+import { hasAnyPermission } from '../constants/permissions';
 
 export const RouteManagement: React.FC = () => {
+  const { confirm } = useModal();
+  const { user: currentUser } = useAuthStore();
+  const userRoles = currentUser?.roles || [];
+  const canCreateRoute = hasAnyPermission(userRoles, ['ROUTE_CREATE', 'ROUTE_MANAGE']);
+  const canUpdateRoute = hasAnyPermission(userRoles, ['ROUTE_UPDATE', 'ROUTE_MANAGE']);
+  const canDeleteRoute = hasAnyPermission(userRoles, ['ROUTE_DELETE', 'ROUTE_MANAGE']);
   const [routes, setRoutes] = useState<Route[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -28,7 +37,7 @@ export const RouteManagement: React.FC = () => {
     try {
       const res = await RouteService.getAll();
       if (res?.success && Array.isArray(res.data)) {
-        setRoutes(res.data);
+        setRoutes([...res.data].sort((a, b) => b.id - a.id));
       } else {
         setRoutes([]);
       }
@@ -55,26 +64,57 @@ export const RouteManagement: React.FC = () => {
     setIsModalOpen(true);
   };
 
+  const getRouteDistanceKm = (route: Route): number | undefined => {
+    const val = route.distanceKm ?? route.distance;
+    return typeof val === 'number' && !Number.isNaN(val) ? val : undefined;
+  };
+
+  const getRouteDurationHours = (route: Route): number | undefined => {
+    if (typeof route.durationMinutes === 'number' && route.durationMinutes > 0) {
+      return Math.round((route.durationMinutes / 60) * 10) / 10;
+    }
+    if (typeof route.duration === 'number' && route.duration > 0) {
+      return route.duration;
+    }
+    return undefined;
+  };
+
   const handleOpenEdit = (route: Route) => {
     setEditingRoute(route);
     setDepartureLocation(route.departureLocation);
     setArrivalLocation(route.arrivalLocation);
     setBasePrice(route.basePrice.toString());
-    setDistance(route.distance ? route.distance.toString() : '');
-    setDuration(route.duration ? route.duration.toString() : '');
+    const distKm = getRouteDistanceKm(route);
+    const durHours = getRouteDurationHours(route);
+    setDistance(distKm !== undefined ? distKm.toString() : '');
+    setDuration(durHours !== undefined ? durHours.toString() : '');
     setIsModalOpen(true);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const depTrimmed = departureLocation.trim();
+    const arrTrimmed = arrivalLocation.trim();
+    if (depTrimmed.toLowerCase() === arrTrimmed.toLowerCase()) {
+      toast.error('Điểm khởi hành và điểm đến không được trùng nhau.');
+      return;
+    }
+
     setIsSubmitting(true);
     try {
+      const parsedDistance = distance.trim() !== '' ? Number(distance) : undefined;
+      const parsedDurationHours = duration.trim() !== '' ? Number(duration) : undefined;
+      const durationMinutes =
+        parsedDurationHours !== undefined && !Number.isNaN(parsedDurationHours)
+          ? Math.round(parsedDurationHours * 60)
+          : undefined;
+
       const payload: RouteRequest = {
-        departureLocation,
-        arrivalLocation,
+        departureLocation: depTrimmed,
+        arrivalLocation: arrTrimmed,
         basePrice: Number(basePrice),
-        distance: distance ? Number(distance) : undefined,
-        duration: duration ? duration : undefined
+        distanceKm: parsedDistance !== undefined && !Number.isNaN(parsedDistance) ? parsedDistance : undefined,
+        durationMinutes
       };
 
       if (editingRoute) {
@@ -94,9 +134,14 @@ export const RouteManagement: React.FC = () => {
   };
 
   const handleDelete = async (route: Route) => {
-    if (!window.confirm(`Bạn có chắc chắn muốn xóa tuyến đường ${route.departureLocation} - ${route.arrivalLocation}?`)) {
-      return;
-    }
+    const ok = await confirm({
+      title: "Xóa tuyến đường",
+      message: `Bạn có chắc chắn muốn xóa tuyến đường ${route.departureLocation} - ${route.arrivalLocation} không? Hành động này không thể hoàn tác.`,
+      type: "danger",
+      confirmText: "Xóa tuyến đường",
+      cancelText: "Hủy"
+    });
+    if (!ok) return;
     
     try {
       await RouteService.delete(route.id);
@@ -125,8 +170,15 @@ export const RouteManagement: React.FC = () => {
   const stats = useMemo(() => {
     const total = routes.length;
     const avgPrice = total > 0 ? Math.round(routes.reduce((acc, cur) => acc + cur.basePrice, 0) / total) : 0;
-    const avgDistance = total > 0 ? Math.round(routes.reduce((acc, cur) => acc + (cur.distance || 300), 0) / total) : 0;
-    return { total, avgPrice, avgDistance };
+    const distances = routes
+      .map((r) => getRouteDistanceKm(r))
+      .filter((d): d is number => typeof d === 'number' && d > 0);
+    const avgDistance =
+      distances.length > 0
+        ? Math.round(distances.reduce((acc, cur) => acc + cur, 0) / distances.length)
+        : null;
+    const uniqueDepartures = new Set(routes.map((r) => (r.departureLocation || '').trim()).filter(Boolean)).size;
+    return { total, avgPrice, avgDistance, uniqueDepartures };
   }, [routes]);
 
   const columns: Column<Route>[] = [
@@ -159,13 +211,17 @@ export const RouteManagement: React.FC = () => {
     },
     { 
       header: 'Cự Ly & Thời Gian', 
-      accessor: (row) => (
-        <div className="font-mono text-xs text-slate-300 text-right whitespace-nowrap">
-          <span>{row.distance || 350} km</span>
-          <span className="text-slate-500 mx-1">•</span>
-          <span className="text-cyan-300">~{row.duration || 7}h</span>
-        </div>
-      ),
+      accessor: (row) => {
+        const distKm = getRouteDistanceKm(row);
+        const durHours = getRouteDurationHours(row);
+        return (
+          <div className="font-mono text-xs text-slate-300 text-right whitespace-nowrap">
+            <span>{distKm ? `${distKm} km` : '—'}</span>
+            <span className="text-slate-500 mx-1">•</span>
+            <span className="text-cyan-300">{durHours ? `${durHours}h` : '—'}</span>
+          </div>
+        );
+      },
       align: 'right',
       width: '20%'
     },
@@ -211,8 +267,8 @@ export const RouteManagement: React.FC = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <div className="p-4 rounded-2xl bg-slate-900/60 backdrop-blur-xl border border-white/10 shadow-xl flex items-center justify-between">
           <div>
-            <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Tổng Tuyến Vận Hành</div>
-            <div className="text-2xl font-black text-white mt-1">{stats.total} Tuyến</div>
+            <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Tổng Số Tuyến</div>
+            <div className="text-2xl font-black text-white mt-1">{stats.total} tuyến</div>
           </div>
           <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
             <RouteIcon size={20} />
@@ -221,8 +277,8 @@ export const RouteManagement: React.FC = () => {
 
         <div className="p-4 rounded-2xl bg-slate-900/60 backdrop-blur-xl border border-white/10 shadow-xl flex items-center justify-between">
           <div>
-            <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Tuyến Trọng Điểm AI</div>
-            <div className="text-2xl font-black text-cyan-300 mt-1">SG ⇌ PY</div>
+            <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Điểm Khởi Hành</div>
+            <div className="text-2xl font-black text-cyan-300 mt-1">{stats.uniqueDepartures} điểm</div>
           </div>
           <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
             <Compass size={20} />
@@ -232,7 +288,9 @@ export const RouteManagement: React.FC = () => {
         <div className="p-4 rounded-2xl bg-slate-900/60 backdrop-blur-xl border border-white/10 shadow-xl flex items-center justify-between">
           <div>
             <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Cự Ly Trung Bình</div>
-            <div className="text-2xl font-black text-amber-300 mt-1">{stats.avgDistance} km</div>
+            <div className="text-2xl font-black text-amber-300 mt-1">
+              {stats.avgDistance !== null ? `${stats.avgDistance} km` : 'Chưa cập nhật'}
+            </div>
           </div>
           <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
             <Clock size={20} />
@@ -253,13 +311,13 @@ export const RouteManagement: React.FC = () => {
       </div>
 
       {/* Main Table Layout */}
-      <AdminPageLayout actionButton={actionButton} filters={toolbarFilters}>
+      <AdminPageLayout actionButton={canCreateRoute ? actionButton : undefined} filters={toolbarFilters}>
         <DataTable 
           data={filteredRoutes} 
           columns={columns} 
           isLoading={isLoading}
-          onEdit={handleOpenEdit}
-          onDelete={handleDelete}
+          onEdit={canUpdateRoute ? handleOpenEdit : undefined}
+          onDelete={canDeleteRoute ? handleDelete : undefined}
           keyExtractor={(row) => row.id}
         />
 
@@ -310,7 +368,9 @@ export const RouteManagement: React.FC = () => {
               <div className="space-y-1.5">
                 <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider">Thời Gian (giờ)</label>
                 <input 
-                  type="text"
+                  type="number"
+                  min="0.5"
+                  step="0.5"
                   value={duration}
                   onChange={(e) => setDuration(e.target.value)}
                   className="w-full px-3.5 py-2.5 text-sm bg-slate-950 border border-white/10 rounded-xl focus:border-cyan-400 focus:outline-none text-white transition-colors"

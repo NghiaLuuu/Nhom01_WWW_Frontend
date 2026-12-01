@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { Bus, User, ChevronDown, PhoneCall, Sparkles } from 'lucide-react';
+import { Bus, User, ChevronDown, PhoneCall, Sparkles, Ticket } from 'lucide-react';
 import { useAuthStore } from '../../store/useAuthStore';
 
 export const Header: React.FC = () => {
@@ -76,7 +76,19 @@ export const Header: React.FC = () => {
               Tra cứu & Đặt vé
             </Link>
 
-            {/* 5. Hỗ trợ & Liên hệ Dropdown (Giữ nguyên) */}
+            {/* 5. Vé của tôi (khi đã đăng nhập) */}
+            {isAuthenticated && (
+              <Link 
+                to="/bookings" 
+                className={`px-3 py-2 rounded-lg text-sm font-medium transition-all ${
+                  isActive('/bookings') ? 'text-white bg-white/10 shadow-sm font-bold' : 'text-slate-300 hover:text-white hover:bg-white/5'
+                }`}
+              >
+                Vé của tôi
+              </Link>
+            )}
+
+            {/* 6. Hỗ trợ & Liên hệ Dropdown */}
             <div 
               className="relative"
               onMouseEnter={() => setSupportDropdownOpen(true)}
@@ -129,6 +141,15 @@ export const Header: React.FC = () => {
                 <span className="text-xs text-slate-300 hidden sm:inline">
                   Chào, <span className="text-white font-bold">{user?.fullName || user?.email}</span>
                 </span>
+
+                <button 
+                  onClick={() => navigate('/bookings')}
+                  className="px-3 py-1.5 text-xs font-medium text-cyan-300 hover:text-white hover:bg-white/10 rounded-lg transition-colors cursor-pointer flex items-center gap-1"
+                  title="Danh sách vé đã đặt"
+                >
+                  <Ticket size={14} />
+                  <span>Vé của tôi</span>
+                </button>
 
                 <button 
                   onClick={() => navigate('/profile')}
