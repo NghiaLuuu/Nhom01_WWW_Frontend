@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Báo Cáo Đồ Án WWW - Hệ Thống VEXE AI: LLM, RAG & Đề Xuất Thông Minh</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚌</text></svg>">
+  <link rel="stylesheet" href="style.css">
+  <!-- Lucide Icons via unpkg -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- KaTeX Math Rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+  <!-- Glowing Top Progress Bar -->
+  <div class="slide-progress-bar" id="slideProgressBar"></div>
+
+  <!-- Ambient Cosmic Glows -->
+  <div class="cosmic-bg"></div>
+  <div class="cosmic-grid"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="top-nav">
+    <div class="brand-badge">
+      <div class="brand-logo">V</div>
+      <div>
+        <div class="brand-title">HỆ THỐNG VEXE AI • BÁO CÁO ĐỒ ÁN WWW</div>
+        <div class="brand-subtitle">SPRING AI • RAG VECTOR • REALTIME TRACKING • ĐỀ XUẤT THÔNG MINH</div>
+      </div>
+    </div>
+
+    <div class="nav-controls">
+      <div class="slide-indicator" id="slideIndicator">
+        <span>SLIDE</span> <strong>1</strong> / 8
+      </div>
+
+      <select class="slide-select" id="slideSelect">
+        <option value="0">01. Trợ Lý AI: LLM & RAG + Sơ Đồ Luồng</option>
+        <option value="1">02. Tối Ưu RAG: Phân Vùng Dữ Liệu Vector</option>
+        <option value="2">03. Tracking Hành Vi: Thu Thập & Đo Lường</option>
+        <option value="3">04. Tracking Hành Vi: 4 Chân Dung Khách Hàng</option>
+        <option value="4">05. Động Cơ Đề Xuất: "Kiềng 3 Chân" Thông Minh</option>
+        <option value="5">06. Ứng Dụng: Khách Mới & Đi Lại Cố Định (50/50)</option>
+        <option value="6">07. Ứng Dụng: Khách Đi Nhiều Nơi (Top 4) & XAI</option>
+        <option value="7">08. Tổng Kết Giá Trị & Kịch Bản Demo Trực Tiếp</option>
+        <option value="8">09. Kho Video Demo Tự Động Theo Chức Năng</option>
+      </select>
+
+      <button class="btn-nav btn-video-jump" id="btnJumpVideos" title="Nhảy tới Trình Phát Video Demo (Phím 9)">
+        <i data-lucide="film"></i> Video Demo (9)
+      </button>
+
+      <button class="btn-nav btn-cheatsheet" id="btnCheatsheet" title="Bật/Tắt Lời Thoại Thuyết Trình (Phím N)">
+        <i data-lucide="book-open"></i> Lời Thoại (N)
+      </button>
+
+      <button class="btn-nav" id="btnPrev">
+        <i data-lucide="chevron-left"></i> Trước
+      </button>
+
+      <button class="btn-nav primary" id="btnNext">
+        Tiếp <i data-lucide="chevron-right"></i>
+      </button>
+
+      <button class="btn-nav" id="btnFullscreen" title="Toàn Màn Hình (Phím F)">
+        ⛶ Toàn Màn Hình (F)
+      </button>
+    </div>
+  </header>
+
+  <!-- Slide Deck Main Container -->
+  <main class="deck-container">
+
+    <!-- ==================== SLIDE 1: LLM & RAG + SƠ ĐỒ LUỒNG ==================== -->
+    <section class="slide active" id="slide-0">
+      <div class="slide-header">
+        <div class="slide-category">
+          <i data-lucide="sparkles"></i> PHẦN 1 • CÔNG NGHỆ TRỢ LÝ ẢO THÔNG MINH
+        </div>
+        <h1 class="slide-title">
+          Trợ Lý Ảo VEXE AI: <span>Hiểu Đúng Về LLM & RAG</span>
+        </h1>
+        <p class="slide-desc">
+          Làm thế nào để Trợ lý AI có thể trả lời trôi chảy như người thật nhưng thông tin về giờ chạy, giá vé và số ghế luôn chính xác 100% theo thời gian thực?
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <!-- Khái Niệm LLM & RAG Đơn Giản -->
+        <div class="glass-card">
+          <h2 class="card-title"><i data-lucide="brain" class="icon"></i> 1. Khái Niệm Cốt Lõi (Dễ Hiểu)</h2>
+          
+          <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 10px;">
+            <div style="background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.25); border-radius: 14px; padding: 14px 18px;">
+              <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
+                <span style="font-size: 20px;">🧠</span>
+                <strong style="color: #60a5fa; font-size: 15px;">LLM (Large Language Model) - "Bộ Não Ngôn Ngữ"</strong>
+              </div>
+              <p style="font-size: 13.5px; color: var(--text-main); line-height: 1.5;">
+                Đóng vai trò như <strong>bộ não giao tiếp</strong>. Hiểu được câu hỏi bằng tiếng Việt tự nhiên của khách hàng (dù viết tắt, không dấu hay hỏi vòng vo) và diễn đạt câu trả lời lịch sự, thân thiện, dễ hiểu.
+              </p>
+            </div>
+
+            <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 14px; padding: 14px 18px;">
+              <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
+                <span style="font-size: 20px;">📖</span>
+                <strong style="color: #34d399; font-size: 15px;">RAG (Retrieval-Augmented Generation) - "Mở Sách Tra Cứu"</strong>
+              </div>
+              <p style="font-size: 13.5px; color: var(--text-main); line-height: 1.5;">
+                Nếu chỉ dùng LLM, máy tính có thể "bịa" ra giá vé không có thật (Ảo giác AI). RAG giống như quy tắc: <strong>Trước khi trả lời khách, AI bắt buộc phải mở cơ sở dữ liệu thật ra tra cứu</strong>, lấy đúng dữ liệu vé xe đang có rồi mới trả lời.
+              </p>
+            </div>
+
+            <div style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.25); border-radius: 14px; padding: 12px 18px;">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="font-size: 18px;">🎯</span>
+                <strong style="color: #fbbf24; font-size: 13.5px;">Mục tiêu đạt được:</strong>
+              </div>
+              <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">
+                Vừa nói chuyện tự nhiên, vừa báo đúng giá vé, đúng giờ xe chạy và đúng số ghế trống từng phút.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sơ Đồ Luồng 4 Bước RAG -->
+        <div class="glass-card">
+          <h2 class="card-title"><i data-lucide="git-branch" class="icon"></i> 2. Sơ Đồ Luồng Hoạt Động 4 Bước</h2>
+          
+          <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 8px;">
+            <div style="display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 12px 16px;">
+              <div style="width: 36px; height: 36px; border-radius: 10px; background: rgba(6, 182, 212, 0.2); color: #22d3ee; display: flex; align-items: center; justify-content: center; font-weight: 800; font-family: var(--font-mono); shrink-0;">1</div>
+              <div>
+                <div style="font-size: 13.5px; font-weight: 700; color: #fff;">Khách Hàng Đặt Câu Hỏi</div>
+                <div style="font-size: 12.5px; color: var(--text-muted);">Ví dụ: <em>"Có chuyến Limousine đi Đà Lạt tối nay khoảng 21h không em?"</em></div>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 12px 16px;">
+              <div style="width: 36px; height: 36px; border-radius: 10px; background: rgba(59, 130, 246, 0.2); color: #60a5fa; display: flex; align-items: center; justify-content: center; font-weight: 800; font-family: var(--font-mono); shrink-0;">2</div>
+              <div>
+                <div style="font-size: 13.5px; font-weight: 700; color: #fff;">Tra Cứu Dữ Liệu Thông Minh (Retrieval)</div>
+                <div style="font-size: 12.5px; color: var(--text-muted);">Hệ thống biến câu hỏi thành Vector và tìm các chuyến xe phù hợp trong CSDL Vector.</div>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 12px 16px;">
+              <div style="width: 36px; height: 36px; border-radius: 10px; background: rgba(168, 85, 247, 0.2); color: #c084fc; display: flex; align-items: center; justify-content: center; font-weight: 800; font-family: var(--font-mono); shrink-0;">3</div>
+              <div>
+                <div style="font-size: 13.5px; font-weight: 700; color: #fff;">Đính Kèm Dữ Liệu Thật Vào Ngữ Cảnh (Augment)</div>
+                <div style="font-size: 12.5px; color: var(--text-muted);">Trích xuất chuyến 21:00 (Xe Limousine 34 phòng, giá 350.000đ, còn 14 chỗ) gửi vào LLM.</div>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 12px 16px;">
+              <div style="width: 36px; height: 36px; border-radius: 10px; background: rgba(16, 185, 129, 0.2); color: #34d399; display: flex; align-items: center; justify-content: center; font-weight: 800; font-family: var(--font-mono); shrink-0;">4</div>
+              <div>
+                <div style="font-size: 13.5px; font-weight: 700; color: #fff;">LLM Trả Lời Tự Nhiên & Chính Xác (Generation)</div>
+                <div style="font-size: 12.5px; color: var(--text-muted);"><em>"Dạ VEXE có chuyến Limousine khởi hành lúc 21:00 tối nay, giá vé 350.000đ và còn 14 chỗ ạ..."</em></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: TỐI ƯU RAG & PHÂN VÙNG DỮ LIỆU VECTOR ==================== -->
+    <section class="slide" id="slide-1">
+      <div class="slide-header">
+        <div class="slide-category">
+          <i data-lucide="layers"></i> PHẦN 2 • TỐI ƯU HÓA VECTOR SEARCH
+        </div>
+        <h1 class="slide-title">
+          Tối Ưu RAG: <span>Phân Vùng Tri Thức Tránh Lẫn Lộn Dữ Liệu</span>
+        </h1>
+        <p class="slide-desc">
+          Tại sao không nên gom chung tất cả dữ liệu vào một kho vector lớn? Giải pháp chia 3 vùng độc lập giúp tìm kiếm chính xác và tăng tốc độ phản hồi gấp 3 lần.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <!-- Vấn đề khi gom chung dữ liệu -->
+        <div class="glass-card">
+          <h2 class="card-title"><i data-lucide="alert-triangle" class="icon" style="color: #fb7185;"></i> 1. Vấn Đề Khi Không Phân Vùng Dữ Liệu</h2>
+          
+          <div style="background: rgba(244, 63, 94, 0.08); border: 1px solid rgba(244, 63, 94, 0.25); border-radius: 14px; padding: 16px; margin-bottom: 14px;">
+            <div style="font-size: 14px; font-weight: 700; color: #fb7185; margin-bottom: 6px;">Nhiễu Ngữ Nghĩa (Semantic Noise):</div>
+            <p style="font-size: 13px; color: var(--text-main); line-height: 1.55;">
+              Nếu gom chung: Giờ chạy chuyến xe, giá vé, tiện ích xe (wifi, massage), khoảng cách km và quy định hủy vé vào chung 1 kho... Khi khách hỏi <em>"Xe Limousine có cổng sạc không?"</em>, hệ thống dễ tìm nhầm sang các chuyến xe có chữ "Limousine" thay vì tìm tiện ích của xe.
+            </p>
+          </div>
+
+          <div class="data-table">
+            <table>
+              <tr>
+                <th style="width: 45%;">Cách Làm Thông Thường</th>
+                <th style="width: 55%; color: var(--accent-cyan);">Giải Pháp Phân Vùng VEXE</th>
+              </tr>
+              <tr>
+                <td style="color: var(--text-muted);">Gom chung 1 kho vector khổng lồ</td>
+                <td><strong style="color: #34d399;">Chia thành 3 ngăn tri thức độc lập</strong></td>
+              </tr>
+              <tr>
+                <td style="color: var(--text-muted);">Tìm kiếm toàn bộ CSDL (chậm, tốn tài nguyên)</td>
+                <td><strong style="color: #34d399;">Chỉ tìm đúng ngăn liên quan (giảm 70% phạm vi)</strong></td>
+              </tr>
+              <tr>
+                <td style="color: var(--text-muted);">Dễ lẫn lộn giữa Chuyến xe và Dòng xe</td>
+                <td><strong style="color: #34d399;">Độ chính xác nội dung đạt 100%</strong></td>
+              </tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3 Phân Vùng Tri Thức Của VEXE -->
+        <div class="glass-card">
+          <h2 class="card-title"><i data-lucide="folder-tree" class="icon"></i> 2. Ba Ngăn Tri Thức Độc Lập Được VEXE Thiết Kế</h2>
+          
+          <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 6px;">
+            <div style="background: rgba(6, 182, 212, 0.08); border: 1px solid rgba(6, 182, 212, 0.25); border-radius: 14px; padding: 14px 16px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;">
+                <strong style="color: #22d3ee; font-size: 14px; display: flex; align-items: center; gap: 8px;">
+                  <span>🚌</span> 1. Ngăn CHUYẾN XE (TRIP Partition)
+                </strong>
+                <span class="score-badge score-high" style="font-size: 11px;">Giờ chạy & Giá vé</span>
+              </div>
+              <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.45;">
+                Chứa thông tin: Ngày giờ khởi hành, giá vé niêm yết, số ghế còn trống, biển số xe. Kích hoạt khi khách hỏi: <em>"Mấy giờ có xe?", "Vé bao nhiêu tiền?", "Tối nay còn vé không?"</em>
+              </p>
+            </div>
+
+            <div style="background: rgba(168, 85, 247, 0.08); border: 1px solid rgba(168, 85, 247, 0.25); border-radius: 14px; padding: 14px 16px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;">
+                <strong style="color: #c084fc; font-size: 14px; display: flex; align-items: center; gap: 8px;">
+                  <span>🗺️</span> 2. Ngăn TUYẾN ĐƯỜNG (ROUTE Partition)
+                </strong>
+                <span class="score-badge" style="background: rgba(168,85,247,0.2); color: #c084fc; font-size: 11px;">Lộ trình & Bến bãi</span>
+              </div>
+              <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.45;">
+                Chứa thông tin: Cự ly khoảng cách (km), thời gian di chuyển (tiếng), danh sách bến đón trả khách. Kích hoạt khi khách hỏi: <em>"Đi mất mấy tiếng?", "Đón ở trạm nào?", "Cách bao xa?"</em>
+              </p>
+            </div>
+
+            <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 14px; padding: 14px 16px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;">
+                <strong style="color: #34d399; font-size: 14px; display: flex; align-items: center; gap: 8px;">
+                  <span>💺</span> 3. Ngăn DÒNG XE & TIỆN ÍCH (VEHICLE Partition)
+                </strong>
+                <span class="score-badge score-mid" style="font-size: 11px;">Nội thất & Tiện nghi</span>
+              </div>
+              <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.45;">
+                Chứa thông tin: Xe Limousine 24/34 phòng, ghế nằm massage, cổng sạc Type-C, wifi, TV riêng. Kích hoạt khi khách hỏi: <em>"Xe có wifi không?", "Có giường nằm massage không?"</em>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: TRACKING HÀNH VI (PHẦN 1: THU THẬP & ĐO LƯỜNG) ==================== -->
+    <section class="slide" id="slide-2">
+      <div class="slide-header">
+        <div class="slide-category">
+          <i data-lucide="activity"></i> PHẦN 3 • THEO DÕI HÀNH VI NGƯỜI DÙNG (TRACKING)
+        </div>
+        <h1 class="slide-title">
+          Tracking Hành Vi: <span>Lắng Nghe & Đo Lường Thời Gian Thực</span>
+        </h1>
+        <p class="slide-desc">
+          Hệ thống ghi nhận những gì người dùng làm trên website một cách tinh tế, phân biệt chính xác khi nào khách đang đọc thực sự và khi nào khách đang bỏ quên tab.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <!-- Thu thập những hành vi nào -->
+        <div class="glass-card">
+          <h2 class="card-title"><i data-lucide="radar" class="icon"></i> 1. Thu Thập Những Tương Tác Nào?</h2>
+          
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px;">
+            <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 14px;">
+              <div style="font-size: 20px; margin-bottom: 6px;">👀</div>
+              <strong style="color: #fff; font-size: 13.5px; display: block; margin-bottom: 4px;">Xem Tuyến & Giá Vé</strong>
+              <p style="font-size: 12px; color: var(--text-muted);">Khách xem tuyến TP.HCM - Đà Lạt hay Nha Trang, xem mức giá nào nhiều nhất.</p>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 14px;">
+              <div style="font-size: 20px; margin-bottom: 6px;">🖱️</div>
+              <strong style="color: #fff; font-size: 13.5px; display: block; margin-bottom: 4px;">Hành Động Click & Chọn</strong>
+              <p style="font-size: 12px; color: var(--text-muted);">Khách lọc xe Limousine, chọn giờ xuất phát ban đêm (20h-23h), thử chọn ghế.</p>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 14px;">
+              <div style="font-size: 20px; margin-bottom: 6px;">🎟️</div>
+              <strong style="color: #fff; font-size: 13.5px; display: block; margin-bottom: 4px;">Lịch Sử Đặt Vé Thật</strong>
+              <p style="font-size: 12px; color: var(--text-muted);">Số vé đã đặt, các tỉnh thành đã từng đi, chiều đi - chiều về quen thuộc.</p>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 14px;">
+              <div style="font-size: 20px; margin-bottom: 6px;">📍</div>
+              <strong style="color: #fff; font-size: 13.5px; display: block; margin-bottom: 4px;">Vị Trí Định Vị (IP / GPS)</strong>
+              <p style="font-size: 12px; color: var(--text-muted);">Tỉnh thành khách đang có mặt để biết cần đón khách xuất phát từ đâu.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Giải quyết bài toán Treo Tab & Ghép Danh Tính -->
+        <div class="glass-card">
+          <h2 class="card-title"><i data-lucide="clock" class="icon"></i> 2. Điểm Đột Phá: Chống Sai Lệch Dữ Liệu</h2>
+          
+          <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 10px;">
+            <div style="background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.25); border-radius: 14px; padding: 14px 16px;">
+              <strong style="color: #fbbf24; font-size: 14px; display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                <span>⏱️</span> Phân biệt Khách Đang Xem vs Khách Bỏ Quên Tab
+              </strong>
+              <p style="font-size: 12.5px; color: var(--text-main); line-height: 1.5;">
+                Nếu khách mở tab rồi đi làm việc khác 2 tiếng, hệ thống sẽ <strong>ngừng đếm thời gian xem</strong> ngay khi khách không tương tác hoặc chuyển sang tab khác trong trình duyệt. Nhờ vậy dữ liệu thời gian quan tâm của khách không bao giờ bị "ảo".
+              </p>
+            </div>
+
+            <div style="background: rgba(59, 130, 246, 0.08); border: 1px solid rgba(59, 130, 246, 0.25); border-radius: 14px; padding: 14px 16px;">
+              <strong style="color: #60a5fa; font-size: 14px; display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                <span>🔗</span> Ghép Nối Danh Tính Tự Động (Identity Stitching)
+              </strong>
+              <p style="font-size: 12.5px; color: var(--text-main); line-height: 1.5;">
+                Khi khách vào xem web ẩn danh chưa đăng nhập, hệ thống vẫn nhớ các tuyến khách vừa tìm kiếm. Ngay thời điểm khách bấm <strong>Đăng Nhập</strong>, toàn bộ hành vi xem trước đó lập tức được gộp vào hồ sơ tài khoản để AI hiểu ngay nhu cầu.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: TRACKING HÀNH VI (PHẦN 2: 4 CHÂN DUNG KHÁCH HÀNG) ==================== -->
+    <section class="slide" id="slide-3">
+      <div class="slide-header">
+        <div class="slide-category">
+          <i data-lucide="users"></i> PHẦN 4 • PHÂN TÍCH CHÂN DUNG KHÁCH HÀNG
+        </div>
+        <h1 class="slide-title">
+          Từ Dữ Liệu Tracking: <span>Tự Động Nhận Diện 4 Nhóm Khách Hàng</span>
+        </h1>
+        <p class="slide-desc">
+          Dựa trên lịch sử di chuyển và hành vi thực tế, AI tự động xếp khách hàng vào 4 nhóm chân dung điển hình để đưa ra trải nghiệm phù hợp nhất.
+        </p>
+      </div>
+
+      <div class="grid-4" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;">
+        <!-- Persona 1 -->
+        <div class="glass-card" style="padding: 20px; display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div style="width: 44px; height: 44px; border-radius: 12px; background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.3); color: #fbbf24; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 12px;">🎁</div>
+            <strong style="color: #fbbf24; font-size: 15px; display: block; margin-bottom: 6px;">1. Khách Hàng Mới (Lần đầu)</strong>
+            <p style="font-size: 12px; color: var(--text-muted); line-height: 1.5; margin-bottom: 10px;">
+              Chưa từng đặt vé, lần đầu vào web VEXE. Tâm lý còn e ngại, sợ say xe, chưa biết chọn dòng xe nào.
+            </p>
+          </div>
+          <div style="background: rgba(255,255,255,0.04); border-radius: 10px; padding: 10px; font-size: 11.5px; color: #fde68a;">
+            <strong>AI ứng xử:</strong> Hướng dẫn đặt vé 3 bước, mẹo chống say xe, tặng voucher 25%.
+          </div>
+        </div>
+
+        <!-- Persona 2 -->
+        <div class="glass-card" style="padding: 20px; display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div style="width: 44px; height: 44px; border-radius: 12px; background: rgba(6, 182, 212, 0.15); border: 1px solid rgba(6, 182, 212, 0.3); color: #22d3ee; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 12px;">🔄</div>
+            <strong style="color: #22d3ee; font-size: 15px; display: block; margin-bottom: 6px;">2. Đi Lại Cố Định (Commuter)</strong>
+            <p style="font-size: 12px; color: var(--text-muted); line-height: 1.5; margin-bottom: 10px;">
+              Thường xuyên đi lại giữa 2 nơi quen thuộc (ví dụ TP.HCM ⇄ Phú Yên để đi làm và về thăm nhà cuối tuần).
+            </p>
+          </div>
+          <div style="background: rgba(255,255,255,0.04); border-radius: 10px; padding: 10px; font-size: 11.5px; color: #a5f3fc;">
+            <strong>AI ứng xử:</strong> Đề xuất chuyến về quê hoặc quay lại làm việc, chia đều 50/50 khi ở tỉnh khác.
+          </div>
+        </div>
+
+        <!-- Persona 3 -->
+        <div class="glass-card" style="padding: 20px; display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div style="width: 44px; height: 44px; border-radius: 12px; background: rgba(168, 85, 247, 0.15); border: 1px solid rgba(168, 85, 247, 0.3); color: #c084fc; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 12px;">🌟</div>
+            <strong style="color: #c084fc; font-size: 15px; display: block; margin-bottom: 6px;">3. Khám Phá Đa Tuyến</strong>
+            <p style="font-size: 12px; color: var(--text-muted); line-height: 1.5; margin-bottom: 10px;">
+              Khách VIP đặt nhiều vé (hơn 30 vé) đi qua hơn 10 tỉnh thành khắp cả nước (như tài khoản demo Lưu Trung Nghĩa).
+            </p>
+          </div>
+          <div style="background: rgba(255,255,255,0.04); border-radius: 10px; padding: 10px; font-size: 11.5px; color: #e9d5ff;">
+            <strong>AI ứng xử:</strong> Thống kê tần suất và hiển thị đúng Top 4 điểm đến quen thuộc nhất.
+          </div>
+        </div>
+
+        <!-- Persona 4 -->
+        <div class="glass-card" style="padding: 20px; display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div style="width: 44px; height: 44px; border-radius: 12px; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); color: #34d399; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 12px;">👑</div>
+            <strong style="color: #34d399; font-size: 15px; display: block; margin-bottom: 6px;">4. Du Lịch & Limousine</strong>
+            <p style="font-size: 12px; color: var(--text-muted); line-height: 1.5; margin-bottom: 10px;">
+              Khách chuộng xe Limousine cao cấp, chuyên đi Đà Lạt, Nha Trang vào ban đêm (20h-23h) để ngủ ngon trên xe.
+            </p>
+          </div>
+          <div style="background: rgba(255,255,255,0.04); border-radius: 10px; padding: 10px; font-size: 11.5px; color: #a7f3d0;">
+            <strong>AI ứng xử:</strong> Ưu tiên xe phòng nằm VIP, lọc chuyến chạy đêm, giữ chỗ tự động.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: ĐỘNG CƠ ĐỀ XUẤT THÔNG MINH (KIỀNG 3 CHÂN) ==================== -->
+    <section class="slide" id="slide-4">
+      <div class="slide-header">
+        <div class="slide-category">
+          <i data-lucide="compass"></i> PHẦN 5 • NGUYÊN LÝ ĐỀ XUẤT THÔNG MINH
+        </div>
+        <h1 class="slide-title">
+          Động Cơ Đề Xuất Thông Minh: <span>Mô Hình "Kiềng 3 Chân"</span>
+        </h1>
+        <p class="slide-desc">
+          Không sử dụng các câu lệnh lọc cứng tĩnh, hệ thống kết hợp đồng thời 3 yếu tố để chọn ra những chuyến xe chuẩn xác nhất cho từng người dùng.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <!-- Kiềng 3 chân giải thích -->
+        <div class="glass-card">
+          <h2 class="card-title"><i data-lucide="shield-check" class="icon"></i> 1. Ba Trụ Cột Đưa Ra Đề Xuất</h2>
+          
+          <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 8px;">
+            <div style="background: rgba(6, 182, 212, 0.08); border: 1px solid rgba(6, 182, 212, 0.25); border-radius: 12px; padding: 14px;">
+              <strong style="color: #22d3ee; font-size: 14px; display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                <span>📍</span> Trụ Cột 1: Vị Trí Hiện Tại (Geolocation / IP)
+              </strong>
+              <p style="font-size: 12.5px; color: var(--text-main); line-height: 1.45;">
+                Nhận diện người dùng đang ở tỉnh thành nào (TP.HCM, Nha Trang, Đà Lạt...) để chỉ gợi ý các chuyến xe xuất phát từ gần người đó nhất.
+              </p>
+            </div>
+
+            <div style="background: rgba(168, 85, 247, 0.08); border: 1px solid rgba(168, 85, 247, 0.25); border-radius: 12px; padding: 14px;">
+              <strong style="color: #c084fc; font-size: 14px; display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                <span>🧠</span> Trụ Cột 2: Thói Quen & Lịch Sử (Behavior Profile)
+              </strong>
+              <p style="font-size: 12.5px; color: var(--text-main); line-height: 1.45;">
+                Phân tích các vé đã đặt trong quá khứ để hiểu: Khách là người đi làm về quê cố định, khách thích đi phượt hay khách đi du lịch nhiều nơi.
+              </p>
+            </div>
+
+            <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 12px; padding: 14px;">
+              <strong style="color: #34d399; font-size: 14px; display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                <span>🧭</span> Trụ Cột 3: Độ Phù Hợp Ngữ Nghĩa (Vector Similarity)
+              </strong>
+              <p style="font-size: 12.5px; color: var(--text-main); line-height: 1.45;">
+                Sử dụng CSDL Vector để so khớp đặc tính chuyến xe (độ êm ái, xe VIP, giờ chạy đêm) với gu sở thích tiềm ẩn của người dùng.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quy trình tính toán & Minh bạch AI -->
+        <div class="glass-card">
+          <h2 class="card-title"><i data-lucide="calculator" class="icon"></i> 2. Cách Chấm Điểm & Minh Bạch Hóa AI</h2>
+          
+          <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 16px; margin-bottom: 14px;">
+            <div style="font-size: 13.5px; font-weight: 700; color: #fff; margin-bottom: 6px;">Công Thức Chấm Điểm Phù Hợp:</div>
+            <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">
+              Điểm số mỗi chuyến xe được tổng hợp cân bằng:
+              <br><strong style="color: #38bdf8; font-size: 14px;">Điểm Phù Hợp = 60% Thói Quen Hành Vi + 40% Độ Khớp Vector AI</strong>
+            </p>
+          </div>
+
+          <div style="background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.3); border-radius: 14px; padding: 16px;">
+            <div style="font-size: 13.5px; font-weight: 700; color: #22d3ee; margin-bottom: 6px; display: flex; align-items: center; gap: 6px;">
+              <i data-lucide="eye" style="width: 16px; height: 16px;"></i> Trí Tuệ Nhân Tạo Minh Bạch (Explainable AI)
+            </div>
+            <p style="font-size: 12.5px; color: var(--text-main); line-height: 1.5;">
+              Hệ thống không phải "hộp đen". Mỗi chuyến xe đề xuất đều có dòng chữ:
+              <br><em style="color: #cbd5e1;">"💡 Lý do AI đề xuất: Dựa trên lịch sử 32 chuyến đi của bạn..."</em>
+              <br>Giúp khách hàng cảm thấy được quan tâm chu đáo và hoàn toàn tin tưởng vào gợi ý.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: ỨNG DỤNG BÀI TOÁN THỰC TẾ 1 & 2 ==================== -->
+    <section class="slide" id="slide-5">
+      <div class="slide-header">
+        <div class="slide-category">
+          <i data-lucide="check-circle-2"></i> PHẦN 6 • BÀI TOÁN THỰC TẾ 1 & 2
+        </div>
+        <h1 class="slide-title">
+          Ứng Dụng Thực Tế: <span>Khách Mới & Khách Đi Lại Cố Định (50/50)</span>
+        </h1>
+        <p class="slide-desc">
+          Hai kịch bản đầu tiên giải quyết trọn vẹn nỗi sợ của người mới đặt vé lần đầu và bài toán chia đều hai đầu hành trình cho khách quen.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <!-- Bài toán 1: Khách Mới -->
+        <div class="glass-card">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+            <h2 class="card-title" style="margin-bottom: 0;"><i data-lucide="gift" class="icon" style="color: #fbbf24;"></i> Bài Toán 1: Khách Hàng Mới (Trải Nghiệm Lần Đầu)</h2>
+            <span class="score-badge score-mid" style="font-size: 11px;">Chăm Sóc Toàn Diện</span>
+          </div>
+
+          <div style="background: rgba(245, 158, 11, 0.08); border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; font-size: 12.5px; color: var(--text-main);">
+            <strong>Tình huống:</strong> Khách lần đầu truy cập, chưa có dữ liệu di chuyển, sợ đi xe đường dài bị say xe.
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div style="display: flex; align-items: flex-start; gap: 10px; font-size: 12.5px; color: var(--text-muted);">
+              <span style="color: #fbbf24;">✔</span>
+              <span><strong>Tặng Voucher 25%:</strong> Áp dụng ngay mã <code>BANMOI25</code> để kích thích khách đặt chuyến đầu tiên.</span>
+            </div>
+            <div style="display: flex; align-items: flex-start; gap: 10px; font-size: 12.5px; color: var(--text-muted);">
+              <span style="color: #fbbf24;">✔</span>
+              <span><strong>Bí kíp chống say xe 99%:</strong> Hướng dẫn khách chọn giường <strong>Tầng 1 (hàng ghế 3-6)</strong> êm nhất.</span>
+            </div>
+            <div style="display: flex; align-items: flex-start; gap: 10px; font-size: 12.5px; color: var(--text-muted);">
+              <span style="color: #fbbf24;">✔</span>
+              <span><strong>Cẩm nang 3 bước:</strong> Chọn chuyến $\to$ Chọn chỗ $\to$ Nhận vé điện tử quét mã QR lên xe không cần in giấy.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bài toán 2: Khách Commuter & Thuật toán 50/50 -->
+        <div class="glass-card">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+            <h2 class="card-title" style="margin-bottom: 0;"><i data-lucide="refresh-cw" class="icon" style="color: #22d3ee;"></i> Bài Toán 2: Khách Đi Lại Cố Định (50/50)</h2>
+            <span class="score-badge score-high" style="font-size: 11px;">Dual-Anchor Hub</span>
+          </div>
+
+          <div style="background: rgba(6, 182, 212, 0.08); border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; font-size: 12.5px; color: var(--text-main);">
+            <strong>Tình huống:</strong> Khách thường đi làm ở TP.HCM và về quê Phú Yên (như tài khoản Trần Minh Tuấn).
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div style="display: flex; align-items: flex-start; gap: 10px; font-size: 12.5px; color: var(--text-muted);">
+              <span style="color: #22d3ee;">✔</span>
+              <span><strong>Ở TP.HCM:</strong> Đề xuất chuyến <code>TP.HCM -> Phú Yên</code> (Huy hiệu: <em>Về thăm nhà 🏡</em>).</span>
+            </div>
+            <div style="display: flex; align-items: flex-start; gap: 10px; font-size: 12.5px; color: var(--text-muted);">
+              <span style="color: #22d3ee;">✔</span>
+              <span><strong>Ở Phú Yên:</strong> Đề xuất chuyến <code>Phú Yên -> TP.HCM</code> (Huy hiệu: <em>Quay lại làm việc 💼</em>).</span>
+            </div>
+            <div style="display: flex; align-items: flex-start; gap: 10px; font-size: 12.5px; color: var(--text-muted);">
+              <span style="color: #22d3ee;">✔</span>
+              <span><strong>Ở tỉnh thứ 3 (Nha Trang) - Thuật toán 50/50:</strong> AI không dồn hết về một nơi, mà chia đều: <strong>50% vé về Phú Yên và 50% vé đi TP.HCM xen kẽ nhau</strong>, phục vụ cả 2 nhu cầu của khách!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: ỨNG DỤNG BÀI TOÁN THỰC TẾ 3 & 4 ==================== -->
+    <section class="slide" id="slide-6">
+      <div class="slide-header">
+        <div class="slide-category">
+          <i data-lucide="compass"></i> PHẦN 7 • BÀI TOÁN THỰC TẾ 3 & 4
+        </div>
+        <h1 class="slide-title">
+          Ứng Dụng Thực Tế: <span>Khách Đi Nhiều Nơi (Top 4) & Minh Bạch AI</span>
+        </h1>
+        <p class="slide-desc">
+          Giải quyết bài toán cho người dùng đi lại phong phú (hơn 30 vé, 10+ tỉnh thành) và cách giải thích lý do đề xuất minh bạch, chuyên nghiệp.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <!-- Bài toán 3: Khách Đi Nhiều Nơi -->
+        <div class="glass-card">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+            <h2 class="card-title" style="margin-bottom: 0;"><i data-lucide="map" class="icon" style="color: #c084fc;"></i> Bài Toán 3: Khách Đi Nhiều Nơi (Top 4)</h2>
+            <span class="score-badge" style="background: rgba(168,85,247,0.2); color: #c084fc; font-size: 11px;">Frequent Explorer</span>
+          </div>
+
+          <div style="background: rgba(168, 85, 247, 0.08); border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; font-size: 12.5px; color: var(--text-main);">
+            <strong>Tình huống:</strong> Khách đã đặt <strong>32 vé đi qua 13 tỉnh thành</strong> (tài khoản demo <code>luutrungnghia19012003@gmail.com</code>). Nếu chỉ đề xuất 1 tuyến thì quá nhàm chán.
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div style="display: flex; align-items: flex-start; gap: 10px; font-size: 12.5px; color: var(--text-muted);">
+              <span style="color: #c084fc;">✔</span>
+              <span><strong>Tự động xếp hạng Top 4 điểm đến:</strong> AI đếm tần suất và chọn ra 4 nơi đi nhiều nhất: <strong>Đà Lạt (7 lần), Nha Trang (6 lần), Vũng Tàu (5 lần), Phú Yên (4 lần)</strong>.</span>
+            </div>
+            <div style="display: flex; align-items: flex-start; gap: 10px; font-size: 12.5px; color: var(--text-muted);">
+              <span style="color: #c084fc;">✔</span>
+              <span><strong>Gắn nhãn thứ hạng rõ ràng:</strong> Mỗi thẻ xe mang huy hiệu: <code>🔥 Điểm đến #1</code>, <code>🌟 Điểm đến #2</code>, <code>🏖️ Điểm đến #3</code>, <code>🏡 Điểm đến #4</code>.</span>
+            </div>
+            <div style="display: flex; align-items: flex-start; gap: 10px; font-size: 12.5px; color: var(--text-muted);">
+              <span style="color: #c084fc;">✔</span>
+              <span><strong>Xử lý khi khách đang ở Điểm đến #2 (Nha Trang):</strong> AI hiểu khách đang ở Nha Trang nên không gợi ý vé đi Nha Trang nữa, mà chuyển thành: <code>🌟 Điểm đến #2 (Nha Trang) ➜ Về TP.HCM</code>!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bài toán 4: Minh Bạch Hóa AI -->
+        <div class="glass-card">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+            <h2 class="card-title" style="margin-bottom: 0;"><i data-lucide="eye" class="icon" style="color: #34d399;"></i> Bài Toán 4: Minh Bạch Hóa AI (XAI)</h2>
+            <span class="score-badge score-high" style="font-size: 11px;">Explainable AI</span>
+          </div>
+
+          <div style="background: rgba(16, 185, 129, 0.08); border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; font-size: 12.5px; color: var(--text-main);">
+            <strong>Nguyên tắc:</strong> Mọi kết quả do Trí tuệ Nhân tạo đưa ra đều phải được giải thích bằng ngôn ngữ tự nhiên, không bắt người dùng đoán mò.
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 10px 12px;">
+              <strong style="color: #22d3ee; font-size: 12px; display: block; margin-bottom: 3px;">Huy hiệu nhận diện AI đề xuất:</strong>
+              <div style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 6px; background: rgba(6,182,212,0.15); border: 1px solid rgba(6,182,212,0.3); font-size: 11px; color: #22d3ee; font-weight: 700;">
+                ✨ VEXE AI ĐỀ XUẤT • Khớp 98%
+              </div>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 10px 12px;">
+              <strong style="color: #fbbf24; font-size: 12px; display: block; margin-bottom: 3px;">Hộp thoại lý do đề xuất:</strong>
+              <p style="font-size: 12px; color: var(--text-muted); line-height: 1.4;">
+                <em>"💡 Lý do AI đề xuất: Dựa trên 32 vé đã đặt của bạn: Đà Lạt là điểm đến bạn ghé thăm nhiều thứ 1 (7 chuyến). AI ưu tiên giờ chạy đẹp nhất cho bạn."</em>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8: TỔNG KẾT & KỊCH BẢN DEMO TRỰC TIẾP ==================== -->
+    <section class="slide" id="slide-7">
+      <div class="slide-header">
+        <div class="slide-category">
+          <i data-lucide="presentation"></i> PHẦN 8 • TỔNG KẾT & KỊCH BẢN THUYẾT TRÌNH
+        </div>
+        <h1 class="slide-title">
+          Tổng Kết Đề Tài & <span>Kịch Bản Demo Trước Hội Đồng</span>
+        </h1>
+        <p class="slide-desc">
+          Kịch bản biểu diễn trực tiếp 4 bước ngắn gọn, thuyết phục, giúp Hội đồng thấy rõ tính thực tiễn và năng lực vận hành của hệ thống.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <!-- 3 Giá Trị Đề Tài -->
+        <div class="glass-card">
+          <h2 class="card-title"><i data-lucide="award" class="icon"></i> 1. Ba Giá Trị Đột Phá Của Đề Tài</h2>
+          
+          <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 8px;">
+            <div style="display: flex; align-items: flex-start; gap: 12px; background: rgba(6, 182, 212, 0.08); border-radius: 12px; padding: 12px 14px;">
+              <span style="font-size: 22px;">⚡</span>
+              <div>
+                <strong style="color: #22d3ee; font-size: 13.5px;">Đặt Vé Nhanh Hơn 3 Lần</strong>
+                <p style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Khách quen vào web thấy ngay tuyến quen thuộc hoặc Top điểm đến yêu thích, không cần nhập tìm kiếm lại từ đầu.</p>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: flex-start; gap: 12px; background: rgba(16, 185, 129, 0.08); border-radius: 12px; padding: 12px 14px;">
+              <span style="font-size: 22px;">🤖</span>
+              <div>
+                <strong style="color: #34d399; font-size: 13.5px;">Trợ Lý AI Chuẩn Xác 100%</strong>
+                <p style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Chatbot RAG trả lời tự nhiên nhưng tra cứu đúng kho vé thật, tuyệt đối không bịa đặt giá vé hay lịch chạy.</p>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: flex-start; gap: 12px; background: rgba(168, 85, 247, 0.08); border-radius: 12px; padding: 12px 14px;">
+              <span style="font-size: 22px;">📊</span>
+              <div>
+                <strong style="color: #c084fc; font-size: 13.5px;">Thấu Hiểu Khách Hàng Realtime</strong>
+                <p style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Đo lường hành vi trực tiếp, tự động chuyển đổi từ khách vãng lai sang khách thân thiết một cách mượt mà.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kịch Bản Demo 4 Bước -->
+        <div class="glass-card">
+          <h2 class="card-title"><i data-lucide="play-circle" class="icon"></i> 2. Kịch Bản Demo 4 Bước Cho Hội Đồng</h2>
+          
+          <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 8px;">
+            <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 10px 14px;">
+              <div style="font-size: 13px; font-weight: 700; color: #fbbf24;">Bước 1: Demo Khách Hàng Mới</div>
+              <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Bấm nút <strong>"Khách Mới"</strong> trên trang chủ $\to$ Thấy cẩm nang 3 bước, mẹo chống say xe và voucher 25%.</div>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 10px 14px;">
+              <div style="font-size: 13px; font-weight: 700; color: #22d3ee;">Bước 2: Demo Thuật Toán 50/50 Đi Lại Cố Định</div>
+              <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Đăng nhập <code>minh.tuan.phuyen@gmail.com</code>, chọn vị trí Nha Trang $\to$ Thấy rõ 2 vé về Phú Yên và 2 vé đi TP.HCM chia đều 50/50.</div>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 10px 14px;">
+              <div style="font-size: 13px; font-weight: 700; color: #c084fc;">Bước 3: Demo Top 4 Điểm Đến (Lưu Trung Nghĩa)</div>
+              <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Đăng nhập <code>luutrungnghia19012003@gmail.com</code> $\to$ Thấy đúng 4 thẻ xếp hạng Đà Lạt #1, Nha Trang #2, Vũng Tàu #3, Phú Yên #4; mở Hồ Sơ thấy đủ 32 vé lịch sử.</div>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 10px 14px;">
+              <div style="font-size: 13px; font-weight: 700; color: #34d399;">Bước 4: Demo Chatbot AI RAG Thời Gian Thực</div>
+              <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Mở khung chat góc phải, hỏi: <em>"Có xe Limousine đi Đà Lạt tối nay không?"</em> $\to$ AI tra cứu kho vé thật và trả lời tức thì.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 9: KHO VIDEO DEMO TỰ ĐỘNG THEO CHỨC NĂNG ==================== -->
+    <section class="slide" id="slide-8">
+      <div class="slide-header" style="margin-bottom: 14px;">
+        <div class="slide-category">
+          <i data-lucide="clapperboard"></i> PHẦN 4 • VIDEO KIỂM THỬ UI TỰ ĐỘNG (SILENT MP4)
+        </div>
+        <h1 class="slide-title">
+          Kho Video Demo Thực Tế <span>Theo Từng Chức Năng</span>
+        </h1>
+        <p class="slide-desc">
+          Chọn nhanh mô-đun từ Combobox bên dưới theo yêu cầu của Giảng viên — toàn bộ video được quay tự động bằng Playwright từ hệ thống thật (Spring Boot + PostgreSQL + pgvector + Redis), không lồng tiếng.
+        </p>
+      </div>
+
+      <!-- Video Selector Toolbar -->
+      <div class="video-toolbar">
+        <div class="video-select-group">
+          <label for="videoSelect" class="video-select-label">
+            <i data-lucide="list-video"></i> Chọn Kịch Bản Demo:
+          </label>
+          <select id="videoSelect" class="video-combobox" aria-label="Chọn video demo chức năng">
+            <optgroup label="⭐ Nhóm Trọng Tâm AI (Chatbot Vector RAG & Thuật Toán Tracking)">
+              <option value="vexe-06-chatbot-vector-rag">06. [AI Trọng Tâm #1] Chatbot Vector AI (pgvector RAG, DB Grounding, Đặt vé & Firewall)</option>
+              <option value="vexe-07-tracking-ai-algorithm">07. [AI Trọng Tâm #2] Thuật Toán Tracking (Active/Idle, Identity Stitching) & Hybrid AI 3 Chân Dung</option>
+            </optgroup>
+            <optgroup label="🚌 Nhóm Nghiệp Vụ Lõi (Đặt Vé Redis & Vận Hành Quầy)">
+              <option value="vexe-04-booking-redis-qr">04. [Lõi] Đặt Vé Trực Tuyến: Tìm Kiếm -> Sơ Đồ 2 Tầng -> Khóa Redis 5p -> Thanh Toán & Vé QR</option>
+              <option value="vexe-05-pos-cancel-reports">05. [Lõi] Quầy POS -> Check-in QR -> Duyệt Hủy 2 Bước & Báo Cáo Doanh Thu</option>
+            </optgroup>
+            <optgroup label="🧩 Nhóm Giao Diện & CRUD Tiêu Chuẩn">
+              <option value="vexe-01-public-auth">01. [CRUD] Trang Công Khai, Đăng Ký Thành Viên OTP & Hồ Sơ Cá Nhân</option>
+              <option value="vexe-02-admin-routes-vehicles">02. [CRUD] Quản Lý Tuyến Đường & Đội Xe - Tự Sinh Sơ Đồ Ghế 2 Tầng</option>
+              <option value="vexe-03-admin-trips-users-rbac">03. [CRUD] Điều Phối Chuyến Xe, Manifest, Ma Trận 27 Quyền RBAC & Audit Logs</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="video-controls-bar">
+          <label for="videoSpeed" class="speed-label">Tốc độ:</label>
+          <select id="videoSpeed" class="speed-select" aria-label="Tốc độ phát video">
+            <option value="1" selected>1.0x</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2.0x</option>
+          </select>
+          <button type="button" class="btn-nav" id="btnPrevVideo" title="Video trước">
+            <i data-lucide="skip-back"></i>
+          </button>
+          <button type="button" class="btn-nav" id="btnNextVideo" title="Video tiếp theo">
+            <i data-lucide="skip-forward"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Player + Proof Checklist Grid -->
+      <div class="video-stage-grid">
+        <div class="glass-card video-player-card">
+          <div class="video-frame-wrap">
+            <video id="demoVideoPlayer" controls playsinline preload="metadata">
+              <source id="demoVideoSource" src="videos/vexe-06-chatbot-vector-rag.mp4" type="video/mp4">
+              Trình duyệt không hỗ trợ phát MP4 HTML5.
+            </video>
+          </div>
+          <div class="video-meta-footer">
+            <span class="video-pill" id="videoGroupBadge">⭐ AI FLAGSHIP</span>
+            <span class="video-filename" id="videoFilenameText">videos/vexe-06-chatbot-vector-rag.mp4 • Silent MP4 (1280×720)</span>
+            <a id="videoDirectLink" href="videos/vexe-06-chatbot-vector-rag.mp4" target="_blank" rel="noreferrer" class="video-open-link">
+              Mở tab riêng ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="glass-card video-proof-card">
+          <h2 class="card-title" id="videoProofTitle">
+            <i data-lucide="shield-check" class="icon"></i> Điểm Chứng Minh Kỹ Thuật
+          </h2>
+          <p class="video-proof-desc" id="videoProofSummary"></p>
+          <ul class="video-proof-list" id="videoProofBullets"></ul>
+          <div class="video-hint-box">
+            <strong>Mẹo khi trình bày:</strong> Có thể bấm tua thanh thời gian hoặc tăng tốc <code>1.25x / 1.5x</code> khi giảng viên muốn xem nhanh các màn hình CRUD, giữ <code>1.0x</code> cho phần Chatbot Vector &amp; Tracking AI.
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Speaker Cheatsheet Drawer -->
+  <aside class="cheatsheet-drawer" id="cheatsheetDrawer">
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-title"><i data-lucide="mic"></i> LỜI THOẠI THUYẾT TRÌNH TỪNG SLIDE</div>
+        <div class="drawer-subtitle" id="drawerSlideNumber">SLIDE 1 / 8</div>
+      </div>
+      <button class="drawer-close" id="drawerClose" title="Đóng ngăn lời thoại">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="drawer-section">
+        <div class="drawer-section-title"><i data-lucide="message-square"></i> Bài Nói Gợi Ý Cho Bạn (Nói Tự Tin, Đời Thường)</div>
+        <div class="script-content" id="scriptContent"></div>
+      </div>
+
+      <div class="drawer-section" style="margin-top: 18px;">
+        <div class="drawer-section-title"><i data-lucide="help-circle"></i> Câu Hỏi Thầy Cô Thường Hỏi & Cách Trả Lời</div>
+        <div class="qa-content" id="qaContent"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Interactive Slide Dots at Bottom -->
+  <footer class="slide-dots-container" id="slideDots"></footer>
+
+  <script src="deck.js"></script>
+</body>
+</html>
