@@ -6,7 +6,7 @@ import { DataTable, type Column } from '../../../components/DataTable';
 import { FormModal } from '../../../components/FormModal';
 import { AdminPageLayout } from '../../../components/AdminPageLayout';
 import toast from 'react-hot-toast';
-import { Plus, Bus, Clock, Search, Filter, CheckCircle2, PlayCircle, XCircle } from 'lucide-react';
+import { Plus, Bus, Clock, Search, Filter, CheckCircle2, PlayCircle, XCircle, ChevronDown, MapPin, Tag, Calendar, Activity } from 'lucide-react';
 
 export const TripManagement: React.FC = () => {
   const [trips, setTrips] = useState<Trip[]>([]);
@@ -85,10 +85,14 @@ export const TripManagement: React.FC = () => {
 
     setIsSubmitting(true);
     try {
+      const formattedDepartureTime = departureTime 
+        ? (departureTime.includes('T') && departureTime.length === 16 ? departureTime + ':00' : departureTime)
+        : '';
+
       const payload: TripRequest = {
         routeId: Number(routeId),
         vehicleId: Number(vehicleId),
-        departureTime: new Date(departureTime).toISOString(),
+        departureTime: formattedDepartureTime,
         price: Number(price),
         status
       };
@@ -336,22 +340,29 @@ export const TripManagement: React.FC = () => {
           onDelete={handleDelete}
           keyExtractor={(row) => row.id}
         />
+      </AdminPageLayout>
 
-        <FormModal 
-          isOpen={isModalOpen} 
-          onClose={() => setIsModalOpen(false)}
-          title={editingTrip ? "Cập Nhật Chuyến Xe" : "Thêm Chuyến Xe Mới"}
-          maxWidth="max-w-xl"
-        >
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="space-y-1.5 md:col-span-2">
-                <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider">Tuyến Đường</label>
+      <FormModal 
+        isOpen={isModalOpen} 
+        onClose={() => setIsModalOpen(false)}
+        title={editingTrip ? "Cập Nhật Chuyến Xe" : "Thêm Chuyến Xe Mới"}
+        maxWidth="max-w-xl"
+      >
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            
+            {/* Tuyến Đường */}
+            <div className="space-y-1.5 md:col-span-2">
+              <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
+                <MapPin size={14} className="text-cyan-400" />
+                <span>Tuyến Đường Vận Hành</span>
+              </label>
+              <div className="relative">
                 <select
                   required
                   value={routeId}
                   onChange={(e) => setRouteId(Number(e.target.value))}
-                  className="w-full px-3.5 py-2.5 text-sm bg-slate-950 border border-white/10 rounded-xl focus:border-cyan-400 focus:outline-none text-white transition-colors cursor-pointer"
+                  className="w-full appearance-none pl-3.5 pr-10 py-2.5 text-sm bg-slate-950/90 hover:bg-slate-900 border border-white/10 hover:border-white/20 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/20 rounded-xl text-white transition-all cursor-pointer outline-none shadow-inner"
                 >
                   <option value="" disabled className="bg-slate-950 text-slate-400">-- Chọn tuyến đường --</option>
                   {routes.map(r => (
@@ -360,86 +371,110 @@ export const TripManagement: React.FC = () => {
                     </option>
                   ))}
                 </select>
+                <ChevronDown size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
               </div>
-              
-              <div className="space-y-1.5 md:col-span-2">
-                <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider">Xe Phân Công</label>
+            </div>
+            
+            {/* Xe Phân Công */}
+            <div className="space-y-1.5 md:col-span-2">
+              <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
+                <Bus size={14} className="text-blue-400" />
+                <span>Xe Phân Công</span>
+              </label>
+              <div className="relative">
                 <select
                   required
                   value={vehicleId}
                   onChange={(e) => setVehicleId(Number(e.target.value))}
-                  className="w-full px-3.5 py-2.5 text-sm bg-slate-950 border border-white/10 rounded-xl focus:border-cyan-400 focus:outline-none text-white transition-colors cursor-pointer"
+                  className="w-full appearance-none pl-3.5 pr-10 py-2.5 text-sm bg-slate-950/90 hover:bg-slate-900 border border-white/10 hover:border-white/20 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/20 rounded-xl text-white transition-all cursor-pointer outline-none shadow-inner"
                 >
-                  <option value="" disabled className="bg-slate-950 text-slate-400">-- Chọn xe --</option>
+                  <option value="" disabled className="bg-slate-950 text-slate-400">-- Chọn xe vận hành --</option>
                   {vehicles.map(v => (
                     <option key={v.id} value={v.id} className="bg-slate-950 text-white">
-                      {v.licensePlate} ({v.capacity} chỗ - VIP Limousine)
+                      {v.licensePlate} · {v.capacity} chỗ ({v.capacity <= 24 ? 'VIP Cabin' : v.capacity <= 34 ? 'VIP Limousine' : 'Giường Nằm'})
                     </option>
                   ))}
                 </select>
+                <ChevronDown size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
               </div>
+            </div>
 
-              <div className="space-y-1.5">
-                <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider">Thời Gian Khởi Hành</label>
-                <input 
-                  required
-                  type="datetime-local"
-                  value={departureTime}
-                  onChange={(e) => setDepartureTime(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-sm bg-slate-950 border border-white/10 rounded-xl focus:border-cyan-400 focus:outline-none text-white transition-colors"
-                />
-              </div>
+            {/* Thời Gian Khởi Hành */}
+            <div className="space-y-1.5">
+              <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
+                <Calendar size={14} className="text-emerald-400" />
+                <span>Thời Gian Khởi Hành</span>
+              </label>
+              <input 
+                required
+                type="datetime-local"
+                value={departureTime}
+                onChange={(e) => setDepartureTime(e.target.value)}
+                className="w-full px-3.5 py-2.5 text-sm bg-slate-950/90 hover:bg-slate-900 border border-white/10 hover:border-white/20 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/20 rounded-xl text-white transition-all outline-none shadow-inner"
+              />
+            </div>
 
-              <div className="space-y-1.5">
-                <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider">Giá Vé Thực Tế (VNĐ)</label>
-                <input 
-                  required
-                  type="number"
-                  min="0"
-                  value={price}
-                  onChange={(e) => setPrice(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-sm bg-slate-950 border border-white/10 rounded-xl focus:border-cyan-400 focus:outline-none text-white transition-colors"
-                  placeholder="VD: 250000"
-                />
-              </div>
+            {/* Giá Vé Thực Tế */}
+            <div className="space-y-1.5">
+              <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
+                <Tag size={14} className="text-amber-400" />
+                <span>Giá Vé Thực Tế (VNĐ)</span>
+              </label>
+              <input 
+                required
+                type="number"
+                min="0"
+                step="1000"
+                value={price}
+                onChange={(e) => setPrice(e.target.value)}
+                className="w-full px-3.5 py-2.5 text-sm bg-slate-950/90 hover:bg-slate-900 border border-white/10 hover:border-white/20 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/20 rounded-xl text-white transition-all outline-none shadow-inner"
+                placeholder="VD: 250000"
+              />
+            </div>
 
-              {editingTrip && (
-                <div className="space-y-1.5 md:col-span-2">
-                  <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider">Trạng Thái Chuyến Xe</label>
+            {/* Trạng Thái Vận Hành (nếu đang chỉnh sửa) */}
+            {editingTrip && (
+              <div className="space-y-1.5 md:col-span-2">
+                <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
+                  <Activity size={14} className="text-purple-400" />
+                  <span>Trạng Thái Vận Hành</span>
+                </label>
+                <div className="relative">
                   <select
                     required
                     value={status}
                     onChange={(e) => setStatus(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-sm bg-slate-950 border border-white/10 rounded-xl focus:border-cyan-400 focus:outline-none text-white transition-colors cursor-pointer"
+                    className="w-full appearance-none pl-3.5 pr-10 py-2.5 text-sm bg-slate-950/90 hover:bg-slate-900 border border-white/10 hover:border-white/20 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/20 rounded-xl text-white transition-all cursor-pointer outline-none shadow-inner"
                   >
-                    <option value="PENDING" className="bg-slate-950 text-amber-300">Chờ khởi hành</option>
-                    <option value="RUNNING" className="bg-slate-950 text-cyan-300">Đang chạy</option>
-                    <option value="COMPLETED" className="bg-slate-950 text-emerald-300">Đã hoàn tất</option>
-                    <option value="CANCELLED" className="bg-slate-950 text-rose-300">Đã hủy</option>
+                    <option value="PENDING" className="bg-slate-950 text-amber-300">🟡 Chờ khởi hành (PENDING)</option>
+                    <option value="RUNNING" className="bg-slate-950 text-cyan-300">🔵 Đang chạy trên tuyến (RUNNING)</option>
+                    <option value="COMPLETED" className="bg-slate-950 text-emerald-300">🟢 Đã hoàn tất (COMPLETED)</option>
+                    <option value="CANCELLED" className="bg-slate-950 text-rose-300">🔴 Đã hủy chuyến (CANCELLED)</option>
                   </select>
+                  <ChevronDown size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                 </div>
-              )}
-            </div>
+              </div>
+            )}
+          </div>
 
-            <div className="pt-5 mt-4 flex justify-end space-x-3 border-t border-white/10">
-              <button 
-                type="button" 
-                onClick={() => setIsModalOpen(false)}
-                className="px-4 py-2 text-xs font-semibold text-slate-300 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 transition-colors cursor-pointer"
-              >
-                Hủy
-              </button>
-              <button 
-                type="submit" 
-                disabled={isSubmitting}
-                className="px-5 py-2 text-xs font-bold text-slate-950 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-xl hover:from-cyan-400 hover:to-blue-500 transition-colors disabled:opacity-50 cursor-pointer shadow-lg shadow-cyan-500/20"
-              >
-                {isSubmitting ? 'Đang lưu...' : (editingTrip ? 'Lưu Thay Đổi' : 'Thêm Chuyến Xe')}
-              </button>
-            </div>
-          </form>
-        </FormModal>
-      </AdminPageLayout>
+          <div className="pt-5 mt-4 flex justify-end space-x-3 border-t border-white/10">
+            <button 
+              type="button" 
+              onClick={() => setIsModalOpen(false)}
+              className="px-4 py-2 text-xs font-semibold text-slate-300 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 transition-colors cursor-pointer"
+            >
+              Hủy
+            </button>
+            <button 
+              type="submit" 
+              disabled={isSubmitting}
+              className="px-5 py-2 text-xs font-bold text-slate-950 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-xl hover:from-cyan-400 hover:to-blue-500 transition-colors disabled:opacity-50 cursor-pointer shadow-lg shadow-cyan-500/20"
+            >
+              {isSubmitting ? 'Đang lưu...' : (editingTrip ? 'Lưu Thay Đổi' : 'Thêm Chuyến Xe')}
+            </button>
+          </div>
+        </form>
+      </FormModal>
 
     </div>
   );
