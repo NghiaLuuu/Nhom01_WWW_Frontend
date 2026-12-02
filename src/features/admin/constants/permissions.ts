@@ -38,7 +38,7 @@ export const PERMISSION_MODULES: PermissionModuleGroup[] = [
   },
   {
     id: 'vehicles',
-    moduleName: 'Xe & Tài xế',
+    moduleName: 'Quản lý xe',
     description: 'Biển số xe, sức chứa & sơ đồ ghế',
     actions: {
       view: { code: 'VEHICLE_VIEW', label: 'Xem' },

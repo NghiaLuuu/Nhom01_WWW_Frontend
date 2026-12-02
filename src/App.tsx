@@ -115,7 +115,8 @@ function App() {
             <Route path="cancel-requests" element={<CancellationRequestManagement />} />
 
             <Route path="routes" element={<RouteManagement />} />
-            <Route path="vehicles-drivers" element={<VehicleManagement />} />
+            <Route path="vehicles" element={<VehicleManagement />} />
+            <Route path="vehicles-drivers" element={<Navigate to="/admin/vehicles" replace />} />
             <Route path="audit-logs" element={<AuditLogManagement />} />
             <Route path="reports" element={<ReportManagement />} />
             <Route path="profile" element={<AdminProfilePage />} />

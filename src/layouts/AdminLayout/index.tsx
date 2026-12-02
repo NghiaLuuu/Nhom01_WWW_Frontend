@@ -14,7 +14,7 @@ export const AdminLayout: React.FC = () => {
     "/admin/cancel-requests": "Yêu cầu hủy vé",
     "/admin/users": "Tài khoản & quyền",
     "/admin/profile": "Hồ sơ cá nhân",
-    "/admin/vehicles-drivers": "Quản lý xe & tài xế",
+    "/admin/vehicles": "Quản lý xe",
     "/admin/routes": "Quản lý tuyến đường",
     "/admin/reports": "Báo cáo & thống kê",
     "/admin/audit-logs": "Nhật ký hệ thống",

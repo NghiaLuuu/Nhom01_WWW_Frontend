@@ -252,7 +252,7 @@ export const AdminDashboard: React.FC = () => {
         title: 'Xe & Sơ Đồ Ghế',
         desc: 'Quản lý danh sách xe, biển số và cấu hình ghế ngồi',
         icon: Car,
-        path: '/admin/vehicles-drivers',
+        path: '/admin/vehicles',
         iconColor: 'text-sky-400',
         badge: `${vehicles.length} xe`,
       },

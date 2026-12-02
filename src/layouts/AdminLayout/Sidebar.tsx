@@ -25,7 +25,7 @@ const MENU_GROUPS = [
       { name: 'Quản Lý Chuyến Xe', icon: Bus, path: '/admin/trips', roles: ['ROLE_ADMIN', 'TRIP_MANAGE', 'TRIP_VIEW', 'TRIP_CREATE', 'TRIP_UPDATE', 'TRIP_DELETE'] },
       { name: 'Đơn Đặt Vé', icon: Ticket, path: '/admin/tickets', roles: ['ROLE_ADMIN', 'MANAGE_TICKET', 'TICKET_MANAGE', 'TICKET_VIEW', 'TICKET_CREATE', 'TICKET_UPDATE', 'TICKET_DELETE'] },
       { name: 'Yêu cầu hủy vé', icon: TicketX, path: '/admin/cancel-requests', roles: ['ROLE_ADMIN', 'ROLE_STAFF'] },
-      { name: 'Xe & Tài Xế', icon: Car, path: '/admin/vehicles-drivers', roles: ['ROLE_ADMIN', 'VEHICLE_MANAGE', 'VEHICLE_VIEW', 'VEHICLE_CREATE', 'VEHICLE_UPDATE', 'VEHICLE_DELETE'] },
+      { name: 'Quản Lý Xe', icon: Car, path: '/admin/vehicles', roles: ['ROLE_ADMIN', 'VEHICLE_MANAGE', 'VEHICLE_VIEW', 'VEHICLE_CREATE', 'VEHICLE_UPDATE', 'VEHICLE_DELETE'] },
       { name: 'Tuyến Đường', icon: Map, path: '/admin/routes', roles: ['ROLE_ADMIN', 'ROUTE_MANAGE', 'ROUTE_VIEW', 'ROUTE_CREATE', 'ROUTE_UPDATE', 'ROUTE_DELETE'] },
     ]
   },
