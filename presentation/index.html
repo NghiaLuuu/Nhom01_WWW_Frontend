@@ -878,23 +878,27 @@
             <!-- LAYER 1 -->
             <rect x="28" y="42" width="370" height="556" rx="18" fill="#FFFFFF" stroke="#337096" stroke-width="2.2" />
             <rect x="28" y="42" width="370" height="54" rx="18" fill="#337096" />
-            <text x="213" y="75" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="800">1. GIAO DIỆN (FRONTEND)</text>
+            <text x="213" y="75" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="800">1. TRIỂN KHAI &amp; FRONTEND</text>
 
-            <rect x="54" y="122" width="318" height="118" rx="12" fill="#EDF2FF" stroke="#B0C5FF" stroke-width="1.6" />
-            <text x="213" y="156" text-anchor="middle" fill="#05066D" font-size="17" font-weight="800">React 19 · TypeScript · Vite (:5173)</text>
-            <text x="213" y="186" text-anchor="middle" fill="#334155" font-size="14.5">Cổng Hành khách &amp; Quản trị</text>
-            <text x="213" y="214" text-anchor="middle" fill="#337096" font-size="13.5" font-weight="700">Gọi REST API bảo mật JWT</text>
+            <rect x="54" y="114" width="318" height="104" rx="12" fill="#E9F7EF" stroke="#157347" stroke-width="1.8" />
+            <text x="213" y="144" text-anchor="middle" fill="#157347" font-size="16" font-weight="800">https://nghialuu1901.io.vn</text>
+            <text x="213" y="170" text-anchor="middle" fill="#334155" font-size="13.5">Cloudflare Tunnel (vexe_public_tunnel)</text>
+            <text x="213" y="196" text-anchor="middle" fill="#157347" font-size="13" font-weight="700">HTTPS → Nginx vexe_web (:1111)</text>
 
-            <rect x="54" y="264" width="318" height="122" rx="12" fill="#FFF8DB" stroke="#F4D06F" stroke-width="1.8" />
-            <text x="213" y="298" text-anchor="middle" fill="#7A4F01" font-size="16.5" font-weight="800">Bộ Tracking Hành Vi</text>
-            <text x="213" y="328" text-anchor="middle" fill="#334155" font-size="14">Ghi nhận xem trang, bấm nút, thời gian đọc</text>
-            <text x="213" y="356" text-anchor="middle" fill="#334155" font-size="14">Cập nhật mỗi 8 giây (Đang xem / Treo tab)</text>
+            <rect x="54" y="234" width="318" height="106" rx="12" fill="#EDF2FF" stroke="#B0C5FF" stroke-width="1.6" />
+            <text x="213" y="264" text-anchor="middle" fill="#05066D" font-size="16.5" font-weight="800">React 19 · TypeScript · Nginx</text>
+            <text x="213" y="290" text-anchor="middle" fill="#334155" font-size="13.5">Cổng Hành khách &amp; Quản trị</text>
+            <text x="213" y="316" text-anchor="middle" fill="#337096" font-size="13" font-weight="700">Reverse Proxy /api/ → backend:8080</text>
 
-            <rect x="54" y="410" width="318" height="156" rx="12" fill="#F3F6FC" stroke="#D7E1F1" stroke-width="1.6" />
-            <text x="213" y="444" text-anchor="middle" fill="#05066D" font-size="16.5" font-weight="800">Trải Nghiệm Khách Hàng</text>
-            <text x="213" y="474" text-anchor="middle" fill="#334155" font-size="14">• Thẻ gợi ý chuyến xe cá nhân hóa</text>
-            <text x="213" y="502" text-anchor="middle" fill="#334155" font-size="14">• Khung chat AI đặt &amp; hủy vé</text>
-            <text x="213" y="530" text-anchor="middle" fill="#334155" font-size="14">• Hiển thị &amp; in vé điện tử QR</text>
+            <rect x="54" y="356" width="318" height="104" rx="12" fill="#FFF8DB" stroke="#F4D06F" stroke-width="1.8" />
+            <text x="213" y="386" text-anchor="middle" fill="#7A4F01" font-size="16" font-weight="800">Bộ Tracking Hành Vi</text>
+            <text x="213" y="412" text-anchor="middle" fill="#334155" font-size="13.5">Xem trang, bấm nút, thời gian đọc</text>
+            <text x="213" y="438" text-anchor="middle" fill="#334155" font-size="13.5">Cập nhật mỗi 8s (Đang xem / Treo tab)</text>
+
+            <rect x="54" y="476" width="318" height="102" rx="12" fill="#F3F6FC" stroke="#D7E1F1" stroke-width="1.6" />
+            <text x="213" y="504" text-anchor="middle" fill="#05066D" font-size="15.5" font-weight="800">Trải Nghiệm Khách Hàng</text>
+            <text x="213" y="530" text-anchor="middle" fill="#334155" font-size="13.5">• Gợi ý chuyến · Chat AI · Vé điện tử QR</text>
+            <text x="213" y="556" text-anchor="middle" fill="#337096" font-size="13" font-weight="700">Slide trực tuyến: /presentation/</text>
 
             <line x1="398" y1="320" x2="466" y2="320" stroke="#05066D" stroke-width="2.6" marker-end="url(#arrSolid)" />
             <text x="432" y="302" text-anchor="middle" fill="#05066D" font-size="13" font-weight="800">REST</text>
@@ -1474,7 +1478,7 @@
             <ul class="check-list">
               <li><span class="ic-dot bad">1</span><span><strong>Hoàn tiền chưa tự động:</strong> Hủy vé đã tự tính phí, nhưng bước chuyển tiền hoàn vẫn cần nhân viên xử lý thủ công.</span></li>
               <li><span class="ic-dot bad">2</span><span><strong>Độ trễ phản hồi AI:</strong> Thời gian trả lời Chatbot phụ thuộc kết nối tới API OpenAI.</span></li>
-              <li><span class="ic-dot bad">3</span><span><strong>Môi trường triển khai:</strong> Hiện chạy trên máy cục bộ / Docker, chưa đưa lên máy chủ Cloud chính thức.</span></li>
+              <li><span class="ic-dot bad">3</span><span><strong>Hạ tầng mở rộng tải lớn:</strong> Hệ thống đã chạy public tại <strong>nghialuu1901.io.vn</strong> qua Docker + Cloudflare Tunnel trên máy chủ đơn, chưa có cân bằng tải nhiều máy chủ.</span></li>
             </ul>
           </div>
 
@@ -1501,8 +1505,8 @@
         <h1>CẢM ƠN THẦY/CÔ<br />VÀ CÁC BẠN ĐÃ LẮNG NGHE!</h1>
         <p>Nhóm 01 sẵn sàng trả lời câu hỏi và <strong>Demo trực tiếp hệ thống VEXE</strong>.</p>
         <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
-          <span class="tag navy" style="font-size: 17px; padding: 10px 20px;">Web: localhost:5173</span>
-          <span class="tag steel" style="font-size: 17px; padding: 10px 20px;">API: localhost:8080</span>
+          <a href="https://nghialuu1901.io.vn" target="_blank" rel="noreferrer" class="tag navy" style="font-size: 18px; padding: 10px 22px; text-decoration: none;">🌐 https://nghialuu1901.io.vn</a>
+          <span class="tag steel" style="font-size: 17px; padding: 10px 20px;">Docker Compose · Cloudflare Tunnel</span>
           <button id="btn-jump-videos-hero" type="button" class="hud-btn primary" style="font-size: 17px; padding: 10px 22px; border-radius: 999px;">Mở Phụ Lục Video Demo (Phím V) →</button>
         </div>
       </div>
