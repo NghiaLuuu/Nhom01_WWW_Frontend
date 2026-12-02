@@ -825,59 +825,27 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- SLIDE 11: SƠ ĐỒ LỚP / MÔ HÌNH DỮ LIỆU (Gọn, bỏ annotation lạ!)       -->
+    <!-- SLIDE 12: SƠ ĐỒ LỚP (CLASS DIAGRAM — Ảnh chính thức class_diagram)  -->
     <!-- =================================================================== -->
-    <section class="slide" data-sec="3.3 Sơ đồ · 2/5" data-title="Sơ Đồ Lớp & Mô Hình Dữ Liệu"
-      data-notes="<b>Thời lượng ~35 giây:</b> Cơ sở dữ liệu gồm 19 bảng chính chia 4 nhóm rõ ràng: Người dùng &amp; Phân quyền, Vận tải (Tuyến - Xe - Ghế - Chuyến), Đặt vé - Vé - Thanh toán - Hủy vé, và nhóm AI - Tracking hành vi để gợi ý chuyến xe.">
+    <section class="slide" data-sec="3.3 Sơ đồ · 2/5" data-title="Sơ Đồ Lớp (Class Diagram)"
+      data-notes="<b>Thời lượng ~40 giây:</b> Đây là Sơ đồ lớp (Class Diagram) đầy đủ gồm 19 thực thể chính trong hệ thống, chia làm 4 cụm quan hệ rõ ràng: (1) BaseUser kế thừa sang Customer và Staff gắn Role/Permission; (2) Route – Trip – Vehicle – Seat; (3) Booking – Ticket – Payment – CancelRequest – CancellationFinancialRecord; và (4) UserSession – PageView – UserAction – UserRecommendation – ChatConversation – AuditLog. Bấm vào ảnh để phóng to toàn màn hình cho thầy/cô xem chi tiết thuộc tính và phương thức.">
       <div class="slide-head">
         <div class="head-row">
           <p class="kicker"><span class="dot"></span>3.3 Sơ đồ thiết kế · 2 / 5</p>
-          <span class="slide-tag">19 Bảng dữ liệu · 4 Nhóm nghiệp vụ</span>
+          <span class="slide-tag">19 Thực thể · Click ảnh để phóng to toàn màn hình</span>
         </div>
-        <h2>Sơ Đồ Lớp &amp; Mô Hình Dữ Liệu</h2>
+        <h2>Sơ Đồ Lớp (Class Diagram)</h2>
       </div>
 
       <div class="body">
-        <div class="grid-2">
-          <div class="card top-navy">
-            <span class="card-kicker">Nhóm 01 · Tài khoản &amp; Phân quyền</span>
-            <h3>BaseUser · Customer · Staff · Role · Permission</h3>
-            <ul class="check-list">
-              <li><span class="ic-dot">•</span><span><strong>Customer</strong> &amp; <strong>Staff</strong> kế thừa thông tin chung từ <strong>BaseUser</strong>.</span></li>
-              <li><span class="ic-dot">•</span><span><strong>Staff</strong> gắn với <strong>Role</strong> (N–N <strong>Permission</strong> — 27 quyền).</span></li>
-              <li><span class="ic-dot">•</span><span><strong>RefreshToken</strong> quản lý phiên đăng nhập an toàn.</span></li>
-            </ul>
+        <div class="shot-card" style="flex: 1; min-height: 0;">
+          <div class="shot-body" style="background: #FFFFFF; padding: 14px;">
+            <img src="./assets/diagrams/class_diagram.png" alt="Sơ đồ lớp (Class Diagram) hệ thống VEXE" />
           </div>
-
-          <div class="card top-steel">
-            <span class="card-kicker">Nhóm 02 · Quản lý Vận tải</span>
-            <h3>Route · Vehicle · Seat · Trip</h3>
-            <ul class="check-list">
-              <li><span class="ic-dot">•</span><span><strong>Route</strong> lưu điểm đi, điểm đến, quãng đường và giá gốc.</span></li>
-              <li><span class="ic-dot">•</span><span><strong>Vehicle</strong> (1–N <strong>Seat</strong>) tự động sinh sơ đồ ghế 2 tầng.</span></li>
-              <li><span class="ic-dot">•</span><span><strong>Trip</strong> nối <strong>Route</strong> và <strong>Vehicle</strong> theo giờ xuất bến.</span></li>
-            </ul>
-          </div>
-
-          <div class="card top-indigo">
-            <span class="card-kicker">Nhóm 03 · Đặt vé &amp; Thanh toán</span>
-            <h3>Booking · Ticket · Payment · CancelRequest</h3>
-            <ul class="check-list">
-              <li><span class="ic-dot">•</span><span><strong>Booking</strong> (1–N <strong>Ticket</strong>): mỗi ghế tương ứng 1 vé có mã QR riêng.</span></li>
-              <li><span class="ic-dot">•</span><span><strong>Payment</strong> (1–1 <strong>Booking</strong>) lưu mã giao dịch &amp; trạng thái thanh toán.</span></li>
-              <li><span class="ic-dot">•</span><span><strong>CancelRequest</strong> lưu yêu cầu hủy vé, phí hủy &amp; tiền hoàn.</span></li>
-            </ul>
-          </div>
-
-          <div class="card top-gold">
-            <span class="card-kicker">Nhóm 04 · Trải nghiệm UX, AI &amp; Nhật ký</span>
-            <h3>UserSession · PageView · UserAction · Chatbot</h3>
-            <ul class="check-list">
-              <li><span class="ic-dot warn">★</span><span><strong>UserSession → PageView / UserAction</strong> lưu hành vi duyệt web để gợi ý chuyến.</span></li>
-              <li><span class="ic-dot">•</span><span><strong>UserRecommendation</strong> &amp; <strong>vector_store</strong> phục vụ gợi ý &amp; RAG.</span></li>
-              <li><span class="ic-dot">•</span><span><strong>ChatConversation</strong> (lịch sử chat) &amp; <strong>AuditLog</strong> (nhật ký quản trị).</span></li>
-            </ul>
-          </div>
+        </div>
+        <div class="diagram-legend">
+          <span><strong>4 Cụm thực thể chính:</strong> Tài khoản &amp; Phân quyền · Tuyến/Xe/Ghế/Chuyến · Đặt vé/Vé/Thanh toán/Hủy vé · Tracking/Gợi ý/Chatbot/AuditLog.</span>
+          <span class="tag navy">Click ảnh để phóng to 100%</span>
         </div>
       </div>
     </section>
@@ -910,7 +878,7 @@
             <text x="213" y="75" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="800">1. GIAO DIỆN (FRONTEND)</text>
 
             <rect x="54" y="122" width="318" height="118" rx="12" fill="#EDF2FF" stroke="#B0C5FF" stroke-width="1.6" />
-            <text x="213" y="156" text-anchor="middle" fill="#05066D" font-size="17" font-weight="800">React · TypeScript</text>
+            <text x="213" y="156" text-anchor="middle" fill="#05066D" font-size="17" font-weight="800">React 19 · TypeScript · Vite (:5173)</text>
             <text x="213" y="186" text-anchor="middle" fill="#334155" font-size="14.5">Cổng Hành khách &amp; Quản trị</text>
             <text x="213" y="214" text-anchor="middle" fill="#337096" font-size="13.5" font-weight="700">Gọi REST API bảo mật JWT</text>
 
@@ -932,35 +900,35 @@
             <!-- LAYER 2 -->
             <rect x="476" y="42" width="600" height="556" rx="18" fill="#FFFFFF" stroke="#05066D" stroke-width="2.5" />
             <rect x="476" y="42" width="600" height="54" rx="18" fill="#05066D" />
-            <text x="776" y="75" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="800">2. XỬ LÝ NGHIỆP VỤ (SPRING BOOT)</text>
+            <text x="776" y="75" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="800">2. BACKEND (SPRING BOOT 4.1.1 · :8080)</text>
 
             <rect x="504" y="116" width="544" height="64" rx="10" fill="#B0C5FF" stroke="#05066D" stroke-width="1.6" />
-            <text x="776" y="146" text-anchor="middle" fill="#05066D" font-size="16.5" font-weight="800">Lớp Bảo Mật · Đăng nhập JWT &amp; Phân quyền 27 quyền</text>
-            <text x="776" y="168" text-anchor="middle" fill="#1B2A52" font-size="13.5">Chặn khách vãng lai truy cập Chatbot · Kiểm soát quyền từng API</text>
+            <text x="776" y="146" text-anchor="middle" fill="#05066D" font-size="16.5" font-weight="800">Tầng Bảo Mật &amp; REST API · JWT &amp; 27 quyền</text>
+            <text x="776" y="168" text-anchor="middle" fill="#1B2A52" font-size="13.5">Modular Monolith 16 gói · Chặn khách vãng lai tại Chatbot</text>
 
             <rect x="504" y="200" width="260" height="174" rx="12" fill="#F3F6FC" stroke="#337096" stroke-width="1.6" />
-            <text x="634" y="232" text-anchor="middle" fill="#05066D" font-size="16" font-weight="800">Đặt Vé &amp; Vận Tải</text>
-            <text x="634" y="264" text-anchor="middle" fill="#334155" font-size="14">Tuyến · Xe · Ghế · Chuyến</text>
-            <text x="634" y="294" text-anchor="middle" fill="#334155" font-size="14">Đặt vé · Giữ ghế Redis 5p</text>
-            <text x="634" y="326" text-anchor="middle" fill="#157347" font-size="13.5" font-weight="700">Thanh toán · Vé QR · Email</text>
+            <text x="634" y="232" text-anchor="middle" fill="#05066D" font-size="16" font-weight="800">Nhóm Vận Tải</text>
+            <text x="634" y="264" text-anchor="middle" fill="#334155" font-size="14">vehicle · route · trip · seat</text>
+            <text x="634" y="294" text-anchor="middle" fill="#334155" font-size="14">Quản lý tuyến, đội xe 2 tầng</text>
+            <text x="634" y="326" text-anchor="middle" fill="#337096" font-size="13.5" font-weight="700">Lịch chạy &amp; kiểm tra ghế trống</text>
 
             <rect x="788" y="200" width="260" height="174" rx="12" fill="#EDF2FF" stroke="#05066D" stroke-width="1.6" />
-            <text x="918" y="232" text-anchor="middle" fill="#05066D" font-size="16" font-weight="800">Trợ Lý AI Chatbot</text>
-            <text x="918" y="264" text-anchor="middle" fill="#334155" font-size="14">Phân loại câu hỏi người dùng</text>
-            <text x="918" y="294" text-anchor="middle" fill="#334155" font-size="14">Tìm chuyến RAG &amp; Đặt/Hủy vé</text>
-            <text x="918" y="326" text-anchor="middle" fill="#B42318" font-size="13.5" font-weight="700">Tường lửa &amp; Chặn hỏi vé lạ</text>
+            <text x="918" y="232" text-anchor="middle" fill="#05066D" font-size="16" font-weight="800">Nhóm Đặt Vé &amp; Thanh Toán</text>
+            <text x="918" y="264" text-anchor="middle" fill="#334155" font-size="14">booking · ticket · payment</text>
+            <text x="918" y="294" text-anchor="middle" fill="#334155" font-size="14">cancelrequest · Giữ ghế 5p</text>
+            <text x="918" y="326" text-anchor="middle" fill="#157347" font-size="13.5" font-weight="700">VNPay · Vé QR · Gửi Email</text>
 
             <rect x="504" y="396" width="260" height="176" rx="12" fill="#FFF8DB" stroke="#B78103" stroke-width="1.8" />
-            <text x="634" y="428" text-anchor="middle" fill="#7A4F01" font-size="16" font-weight="800">Tracking &amp; Gợi Ý UX</text>
-            <text x="634" y="460" text-anchor="middle" fill="#334155" font-size="14">Gộp lịch sử Vãng lai → Thành viên</text>
-            <text x="634" y="490" text-anchor="middle" fill="#334155" font-size="14">Phân 6 nhóm theo thói quen đi lại</text>
-            <text x="634" y="522" text-anchor="middle" fill="#7A4F01" font-size="13.5" font-weight="700">60% Thói quen + 40% Phù hợp</text>
+            <text x="634" y="428" text-anchor="middle" fill="#7A4F01" font-size="16" font-weight="800">Nhóm AI, Tracking &amp; Báo Cáo</text>
+            <text x="634" y="460" text-anchor="middle" fill="#334155" font-size="14">chatbot · aivector · tracking</text>
+            <text x="634" y="490" text-anchor="middle" fill="#334155" font-size="14">recommendation · report</text>
+            <text x="634" y="522" text-anchor="middle" fill="#7A4F01" font-size="13.5" font-weight="700">Gợi ý 60/40 · Xuất Excel/PDF</text>
 
             <rect x="788" y="396" width="260" height="176" rx="12" fill="#F3F6FC" stroke="#45467E" stroke-width="1.6" />
-            <text x="918" y="428" text-anchor="middle" fill="#05066D" font-size="16" font-weight="800">Quản Trị &amp; Báo Cáo</text>
-            <text x="918" y="460" text-anchor="middle" fill="#334155" font-size="14">Quầy bán vé POS &amp; Check-in</text>
-            <text x="918" y="490" text-anchor="middle" fill="#334155" font-size="14">Duyệt hủy vé · Nhật ký hệ thống</text>
-            <text x="918" y="522" text-anchor="middle" fill="#337096" font-size="13.5" font-weight="700">Báo cáo doanh thu Excel/PDF</text>
+            <text x="918" y="428" text-anchor="middle" fill="#05066D" font-size="16" font-weight="800">Nhóm Người Dùng &amp; Quyền</text>
+            <text x="918" y="460" text-anchor="middle" fill="#334155" font-size="14">auth · user · role · audit</text>
+            <text x="918" y="490" text-anchor="middle" fill="#334155" font-size="14">Đăng ký OTP · 27 quyền</text>
+            <text x="918" y="522" text-anchor="middle" fill="#337096" font-size="13.5" font-weight="700">Lưu vết thao tác quản trị</text>
 
             <line x1="1076" y1="220" x2="1152" y2="170" stroke="#05066D" stroke-width="2.4" marker-end="url(#arrSolid)" />
             <line x1="1076" y1="330" x2="1152" y2="330" stroke="#05066D" stroke-width="2.4" marker-end="url(#arrSolid)" />
@@ -969,17 +937,17 @@
             <!-- LAYER 3 -->
             <rect x="1162" y="42" width="470" height="556" rx="18" fill="#FFFFFF" stroke="#45467E" stroke-width="2.2" />
             <rect x="1162" y="42" width="470" height="54" rx="18" fill="#45467E" />
-            <text x="1397" y="75" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="800">3. DỮ LIỆU &amp; DỊCH VỤ NGOÀI</text>
+            <text x="1397" y="75" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="800">3. DOCKER (busbooking-network) &amp; NGOÀI</text>
 
             <rect x="1190" y="120" width="414" height="136" rx="12" fill="#EDF2FF" stroke="#05066D" stroke-width="1.8" />
-            <text x="1397" y="152" text-anchor="middle" fill="#05066D" font-size="17" font-weight="800">Docker: PostgreSQL + pgvector</text>
+            <text x="1397" y="152" text-anchor="middle" fill="#05066D" font-size="17" font-weight="800">postgres_db_local (pgvector :6666)</text>
             <text x="1397" y="182" text-anchor="middle" fill="#334155" font-size="14.5">19 bảng dữ liệu nghiệp vụ &amp; hành vi</text>
-            <text x="1397" y="212" text-anchor="middle" fill="#337096" font-size="14" font-weight="700">Kho Vector chỉ chứa Tuyến / Chuyến / Xe</text>
+            <text x="1397" y="212" text-anchor="middle" fill="#337096" font-size="14" font-weight="700">Volume postgres_data · Kho Vector Tuyến/Chuyến</text>
 
             <rect x="1190" y="276" width="414" height="114" rx="12" fill="#FFF8DB" stroke="#F4D06F" stroke-width="1.8" />
-            <text x="1397" y="308" text-anchor="middle" fill="#7A4F01" font-size="17" font-weight="800">Docker: Redis</text>
-            <text x="1397" y="338" text-anchor="middle" fill="#334155" font-size="14.5">Khóa giữ ghế 5 phút chống đặt trùng</text>
-            <text x="1397" y="366" text-anchor="middle" fill="#334155" font-size="14">Lưu đệm kết quả gợi ý chuyến xe</text>
+            <text x="1397" y="308" text-anchor="middle" fill="#7A4F01" font-size="17" font-weight="800">redis_local (redis:7-alpine :6379)</text>
+            <text x="1397" y="338" text-anchor="middle" fill="#334155" font-size="14.5">Khóa ghế tạm 300s · OTP · Cache gợi ý</text>
+            <text x="1397" y="366" text-anchor="middle" fill="#334155" font-size="14">Chống bán trùng ghế &amp; tăng tốc phản hồi</text>
 
             <rect x="1190" y="410" width="414" height="162" rx="12" fill="#E9F7EF" stroke="#157347" stroke-width="1.8" />
             <text x="1397" y="442" text-anchor="middle" fill="#157347" font-size="17" font-weight="800">Dịch vụ tích hợp bên ngoài</text>
