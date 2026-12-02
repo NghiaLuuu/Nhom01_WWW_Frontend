@@ -27,8 +27,32 @@ const ACTION_STYLES: Record<string, string> = {
 const ACTION_LABELS: Record<string, string> = {
   CREATE: 'Thêm mới',
   UPDATE: 'Cập nhật',
-  DELETE: 'Xóa bỏ',
+  DELETE: 'Xóa',
   LOGIN: 'Đăng nhập',
+};
+
+const ENTITY_LABELS: Record<string, string> = {
+  Trip: 'Chuyến xe',
+  Booking: 'Đơn đặt vé',
+  Route: 'Tuyến đường',
+  UserSession: 'Phiên người dùng',
+  Vehicle: 'Xe khách',
+  Staff: 'Nhân viên',
+  Customer: 'Khách hàng',
+  User: 'Người dùng',
+  Role: 'Vai trò & Quyền',
+  Ticket: 'Vé xe',
+  Seat: 'Ghế ngồi',
+  CancelRequest: 'Yêu cầu hủy vé',
+  CancellationRequest: 'Yêu cầu hủy vé',
+  Payment: 'Thanh toán',
+  Auth: 'Xác thực',
+  AuditLog: 'Nhật ký hệ thống',
+};
+
+const getEntityLabel = (name?: string | null) => {
+  if (!name) return 'Hệ thống';
+  return ENTITY_LABELS[name] || name;
 };
 
 const PAGE_SIZE_OPTIONS = [10, 20, 50];
@@ -297,13 +321,14 @@ export const AuditLogManagement: React.FC = () => {
             {/* Entity Filter */}
             <div className="relative">
               <select
+                aria-label="Lọc theo đối tượng"
                 value={selectedEntity}
                 onChange={(e) => handleEntityChange(e.target.value)}
                 className="py-1.5 px-3 text-xs bg-slate-900 border border-slate-700 rounded-xl text-slate-100 focus:border-blue-500 focus:outline-none transition-colors appearance-none cursor-pointer"
               >
-                <option value="">Tất cả thực thể</option>
+                <option value="">Tất cả đối tượng</option>
                 {entityNames.map((name) => (
-                  <option key={name} value={name}>{name}</option>
+                  <option key={name} value={name}>{getEntityLabel(name)}</option>
                 ))}
               </select>
             </div>
@@ -311,15 +336,16 @@ export const AuditLogManagement: React.FC = () => {
             {/* Action Filter */}
             <div className="relative">
               <select
+                aria-label="Lọc theo hành động"
                 value={selectedAction}
                 onChange={(e) => handleActionChange(e.target.value)}
                 className="py-1.5 px-3 text-xs bg-slate-900 border border-slate-700 rounded-xl text-slate-100 focus:border-blue-500 focus:outline-none transition-colors appearance-none cursor-pointer"
               >
                 <option value="">Tất cả hành động</option>
-                <option value="CREATE">Thêm mới (CREATE)</option>
-                <option value="UPDATE">Cập nhật (UPDATE)</option>
-                <option value="DELETE">Xóa (DELETE)</option>
-                <option value="LOGIN">Đăng nhập (LOGIN)</option>
+                <option value="CREATE">Thêm mới</option>
+                <option value="UPDATE">Cập nhật</option>
+                <option value="DELETE">Xóa</option>
+                <option value="LOGIN">Đăng nhập</option>
               </select>
             </div>
 
@@ -446,20 +472,20 @@ export const AuditLogManagement: React.FC = () => {
                             {log.userEmail || <span className="italic text-slate-400">Hệ thống</span>}
                           </div>
                           <div className="text-[10px] text-slate-400 font-mono truncate">
-                            {log.userId ? `ID: ${log.userId.slice(0, 8)}` : 'CRON_SCHEDULER'}
+                            {log.userId ? `ID: ${log.userId.slice(0, 8)}` : 'Tự động hệ thống'}
                           </div>
                         </div>
                       </td>
 
                       {/* Cột 3: Hành Động & Đối Tượng */}
                       <td className="px-2 sm:px-3 py-2.5">
-                        <div className="min-w-0 max-w-[150px]">
+                        <div className="min-w-0 max-w-[165px]">
                           <div className="flex items-center gap-1">
                             <span className={`px-1.5 py-0.2 rounded text-[10px] font-semibold uppercase tracking-wider whitespace-nowrap ${ACTION_STYLES[log.action] || 'bg-slate-700 text-slate-300'}`}>
                               {ACTION_LABELS[log.action] || log.action}
                             </span>
-                            <span className="text-xs font-semibold text-blue-400 font-mono truncate">
-                              {log.entityName}
+                            <span className="text-xs font-semibold text-blue-400 truncate" title={log.entityName || undefined}>
+                              {getEntityLabel(log.entityName)}
                             </span>
                           </div>
                           <div className="text-[10px] text-slate-400 font-mono truncate mt-0.5">
@@ -502,14 +528,14 @@ export const AuditLogManagement: React.FC = () => {
                               <div>
                                 <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
                                   <span className="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
-                                  <span>Dữ liệu trước thay đổi (Old Values)</span>
+                                  <span>Dữ liệu trước thay đổi</span>
                                 </div>
                                 {renderJsonPreview(log.oldValues, false)}
                               </div>
                               <div>
                                 <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
                                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                                  <span>Dữ liệu mới ghi nhận (New Values)</span>
+                                  <span>Dữ liệu mới ghi nhận</span>
                                 </div>
                                 {renderJsonPreview(log.newValues, true)}
                               </div>

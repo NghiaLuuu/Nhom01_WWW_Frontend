@@ -34,6 +34,17 @@ import {
   RotateCcw,
 } from 'lucide-react';
 
+const ROLE_LABELS: Record<string, string> = {
+  ROLE_ADMIN: 'Quản trị viên',
+  ROLE_STAFF: 'Nhân viên',
+  ROLE_CUSTOMER: 'Khách hàng',
+};
+
+const formatRoleLabel = (roleName?: string): string => {
+  if (!roleName) return 'Nhân viên';
+  return ROLE_LABELS[roleName] || roleName.replace(/^ROLE_/, '').replace(/_/g, ' ');
+};
+
 export const UserManagement: React.FC = () => {
   const { confirm } = useModal();
   const { user: currentUser } = useAuthStore();
@@ -444,7 +455,7 @@ export const UserManagement: React.FC = () => {
           >
             <option value="ALL">Tất cả vai trò</option>
             {staffRoles.map((r) => (
-              <option key={r.id} value={r.name}>{r.name}</option>
+              <option key={r.id} value={r.name}>{formatRoleLabel(r.name)}</option>
             ))}
           </select>
         </div>
@@ -642,7 +653,7 @@ export const UserManagement: React.FC = () => {
                 >
                   {staffRoles.map(r => (
                     <option key={r.id} value={r.id} className="bg-slate-900 text-white">
-                      {r.name === 'ROLE_ADMIN' ? 'Quản Trị Viên (ROLE_ADMIN)' : 'Nhân Viên Điều Phối (ROLE_STAFF)'}
+                      {r.name === 'ROLE_ADMIN' ? 'Quản trị viên' : r.name === 'ROLE_STAFF' ? 'Nhân viên điều phối' : formatRoleLabel(r.name)}
                     </option>
                   ))}
                 </select>

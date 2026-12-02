@@ -636,9 +636,9 @@ export const UserTrackingHub: React.FC = () => {
                   className="bg-slate-950 border border-blue-500/30 text-blue-400 font-semibold text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 cursor-pointer"
                 >
                   <option value="ALL">🌐 Tất cả trạng thái ({processedVisitors.length})</option>
-                  <option value="ONLINE">🟢 Đang trực tuyến (Active &lt; 2p) ({presenceCounts.online})</option>
-                  <option value="IDLE">🟡 Treo tab / Chờ (2 - 5p) ({presenceCounts.idle})</option>
-                  <option value="OFFLINE">⚪ Đã rời trang / Off hoàn toàn (&gt; 5p) ({presenceCounts.offline})</option>
+                  <option value="ONLINE">🟢 Đang trực tuyến (&lt; 2 phút) ({presenceCounts.online})</option>
+                  <option value="IDLE">🟡 Treo tab / Chờ (2 - 5 phút) ({presenceCounts.idle})</option>
+                  <option value="OFFLINE">⚪ Đã rời trang (&gt; 5 phút) ({presenceCounts.offline})</option>
                 </select>
               </div>
 

@@ -69,7 +69,7 @@ export const AdminProfilePage: React.FC = () => {
   const displayEmail = profileData?.email || user?.email || '';
   const rawRoleName = profileData?.role?.name || (user as any)?.role?.name || (user as any)?.roles?.[0] || 'ROLE_STAFF';
   const isAdminRole = rawRoleName === 'ROLE_ADMIN' || (user?.roles || []).includes('ROLE_ADMIN');
-  const displayRole = isAdminRole ? 'ADMIN' : rawRoleName.replace('ROLE_', '');
+  const displayRole = isAdminRole ? 'Quản trị viên' : rawRoleName === 'ROLE_STAFF' ? 'Nhân viên' : rawRoleName.replace('ROLE_', '');
   const displayStation = profileData?.workStation || (user as any)?.workStation || 'Chưa cập nhật';
   const displayStaffCode = profileData?.staffCode || (user as any)?.staffCode || '—';
   const displayStatus = profileData?.status || 'ACTIVE';
