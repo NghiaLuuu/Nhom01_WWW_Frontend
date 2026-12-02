@@ -119,7 +119,7 @@
               <li>Use Case, Class, Kiến trúc</li>
               <li>Luồng AI &amp; Tracking gợi ý</li>
             </ul>
-            <div class="toc-foot">Slide 05 – 14</div>
+            <div class="toc-foot">Slide 05 – 15</div>
           </div>
 
           <div class="toc-card featured">
@@ -130,7 +130,7 @@
               <li>AI Chatbot thông minh</li>
               <li>Tracking, Gợi ý &amp; Quản trị</li>
             </ul>
-            <div class="toc-foot">Slide 15 – 20</div>
+            <div class="toc-foot">Slide 16 – 21</div>
           </div>
 
           <div class="toc-card">
@@ -141,7 +141,7 @@
               <li>Hạn chế</li>
               <li>Hướng phát triển</li>
             </ul>
-            <div class="toc-foot">Slide 21 – 24</div>
+            <div class="toc-foot">Slide 22 – 25</div>
           </div>
         </div>
       </div>
@@ -195,7 +195,7 @@
             </div>
             <ul class="check-list">
               <li><span class="ic-dot warn">★</span><span><strong>Tracking hành vi người dùng</strong> (xem trang, dừng đọc, ghép phiên vãng lai) để hiểu sở thích từng khách.</span></li>
-              <li><span class="ic-dot warn">★</span><span><strong>Gợi ý chuyến xe cá nhân hóa</strong> theo chân dung khách &amp; hỗ trợ <strong>Chatbot AI</strong> đặt/hủy vé ngay trong chat.</span></li>
+              <li><span class="ic-dot warn">★</span><span><strong>Gợi ý chuyến xe cá nhân hóa</strong> theo thói quen đi lại &amp; hỗ trợ <strong>Chatbot AI</strong> đặt/hủy vé ngay trong chat.</span></li>
             </ul>
           </div>
 
@@ -411,10 +411,13 @@
             <ul class="check-list">
               <li><span class="ic-dot">1</span><span>Tìm kiếm chuyến xe, lọc theo giờ chạy, giá và loại xe.</span></li>
               <li><span class="ic-dot">2</span><span>Xem chi tiết chuyến, sơ đồ ghế 2 tầng &amp; <strong>gợi ý chuyến AI</strong>.</span></li>
-              <li><span class="ic-dot">3</span><span>Tra cứu vé theo mã vé, xem giới thiệu &amp; FAQ.</span></li>
+              <li><span class="ic-dot">3</span><span>Tra cứu vé theo mã vé, xem giới thiệu &amp; câu hỏi thường gặp.</span></li>
               <li><span class="ic-dot">4</span><span>Đăng ký tài khoản &amp; Quên mật khẩu (xác thực OTP Email).</span></li>
               <li><span class="ic-dot bad">✕</span><span><strong>Không truy cập Chatbot AI</strong> (yêu cầu đăng nhập).</span></li>
             </ul>
+            <div class="callout steel" style="margin-top: auto; padding: 12px 16px; font-size: 16px;">
+              <strong>Đã thực hiện &amp; kiểm thử:</strong> Test trực tiếp tìm chuyến, đăng ký nhận OTP Email thật và kiểm chứng chặn Chatbot trả mã <strong>401</strong> (18/18 ca kiểm thử đạt).
+            </div>
           </div>
 
           <div class="card top-navy">
@@ -426,18 +429,21 @@
               <li><span class="ic-dot ok">✓</span><span>Thanh toán VNPay, nhận <strong>vé QR</strong> &amp; <strong>Email xác nhận</strong>.</span></li>
               <li><span class="ic-dot ok">✓</span><span>Xem lịch sử vé, đổi ghế &amp; gửi yêu cầu hủy vé.</span></li>
               <li><span class="ic-dot ok">✓</span><span>Dùng <strong>Trợ lý AI Chatbot</strong> tư vấn, đặt &amp; hủy vé.</span></li>
-              <li><span class="ic-dot ok">✓</span><span>Nhận <strong>gợi ý chuyến cá nhân hóa</strong> theo lịch sử đi lại.</span></li>
+              <li><span class="ic-dot ok">✓</span><span>Nhận <strong>gợi ý chuyến cá nhân hóa</strong> theo thói quen đi lại.</span></li>
             </ul>
+            <div class="callout" style="margin-top: auto; padding: 12px 16px; font-size: 16px;">
+              <strong>Đã thực hiện &amp; kiểm thử:</strong> Test đặt vé hoàn chỉnh, gửi Email thật kèm ảnh QR về Gmail, test hủy vé &amp; chặn hỏi thông tin vé tài khoản khác trên Chatbot.
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- SLIDE 07: 3.1 YÊU CẦU CHỨC NĂNG (2/2) — NHÂN VIÊN & ADMIN (Gọn chữ!) -->
+    <!-- SLIDE 07: 3.1 YÊU CẦU CHỨC NĂNG (2/2) — NHÂN VIÊN & ADMIN            -->
     <!-- =================================================================== -->
     <section class="slide" data-sec="3.1 Yêu cầu chức năng (2/2)" data-title="3.1 Yêu Cầu Chức Năng — Nhân Viên & Quản Trị Viên"
-      data-notes="<b>Thời lượng ~35 giây:</b> Nhóm nội bộ nhà xe gồm Nhân viên (bán vé quầy POS, soát vé QR, quản lý danh mục vận hành, xử lý hủy vé) và Quản trị viên (phân quyền 27 quyền RBAC, quản lý nhân sự, theo dõi hành vi khách realtime, đồng bộ Vector AI và xem báo cáo doanh thu).">
+      data-notes="<b>Thời lượng ~35 giây:</b> Nhóm nội bộ nhà xe gồm Nhân viên (bán vé quầy, soát vé QR, quản lý danh mục vận hành, xử lý hủy vé) và Quản trị viên (phân quyền 27 quyền, quản lý nhân sự, theo dõi khách đang truy cập, đồng bộ dữ liệu AI và xem báo cáo doanh thu). Tất cả đều đã chạy kiểm thử thực tế.">
       <div class="slide-head">
         <div class="head-row">
           <p class="kicker"><span class="dot"></span>3.1 Yêu cầu chức năng · 2 / 2</p>
@@ -453,11 +459,14 @@
             <h3>Nhân viên (Staff)</h3>
             <ul class="check-list">
               <li><span class="ic-dot">1</span><span>Bán vé trực tiếp tại quầy (POS) thanh toán tiền mặt.</span></li>
-              <li><span class="ic-dot">2</span><span>Soát vé lên xe bằng mã QR (Check-in) &amp; xử lý vắng mặt.</span></li>
-              <li><span class="ic-dot">3</span><span>Xem danh sách hành khách từng chuyến (Manifest).</span></li>
+              <li><span class="ic-dot">2</span><span>Soát vé lên xe bằng mã QR &amp; xử lý khách vắng mặt.</span></li>
+              <li><span class="ic-dot">3</span><span>Xem danh sách hành khách từng chuyến xe.</span></li>
               <li><span class="ic-dot">4</span><span>Quản lý tuyến đường, đội xe &amp; lịch chạy theo quyền.</span></li>
               <li><span class="ic-dot">5</span><span>Tiếp nhận &amp; duyệt / từ chối yêu cầu hủy vé.</span></li>
             </ul>
+            <div class="callout steel" style="margin-top: auto; padding: 12px 16px; font-size: 16px;">
+              <strong>Đã thực hiện &amp; kiểm thử:</strong> Test xuất vé tại quầy cập nhật sơ đồ ghế ngay, kiểm thử 16 ca soát vé QR &amp; quy trình duyệt hủy vé 2 bước.
+            </div>
           </div>
 
           <div class="card top-navy">
@@ -465,27 +474,30 @@
             <h3>Quản trị viên (Admin)</h3>
             <p style="font-size: 17px; color: var(--steel); font-weight: 700;">Kế thừa quyền Nhân viên và bổ sung:</p>
             <ul class="check-list">
-              <li><span class="ic-dot ok">✓</span><span>Quản lý tài khoản nhân viên, khách hàng &amp; <strong>27 quyền RBAC</strong>.</span></li>
-              <li><span class="ic-dot ok">✓</span><span><strong>Theo dõi hành vi khách realtime</strong> (Live Visitors &amp; Hành trình A–Z).</span></li>
-              <li><span class="ic-dot ok">✓</span><span>Đồng bộ dữ liệu tuyến/chuyến vào kho Vector AI.</span></li>
+              <li><span class="ic-dot ok">✓</span><span>Quản lý tài khoản nhân viên, khách hàng &amp; <strong>27 quyền chi tiết</strong>.</span></li>
+              <li><span class="ic-dot ok">✓</span><span><strong>Theo dõi khách đang truy cập</strong> &amp; hành trình duyệt web A–Z.</span></li>
+              <li><span class="ic-dot ok">✓</span><span>Đồng bộ dữ liệu tuyến/chuyến mới vào kho tìm kiếm AI.</span></li>
               <li><span class="ic-dot ok">✓</span><span>Thống kê doanh thu (xuất Excel / PDF) &amp; Nhật ký thao tác.</span></li>
             </ul>
+            <div class="callout" style="margin-top: auto; padding: 12px 16px; font-size: 16px;">
+              <strong>Đã thực hiện &amp; kiểm thử:</strong> Test thêm/sửa/xóa tuyến &amp; xe tự sinh ghế 2 tầng, test 27 quyền phân cấp, kiểm tra Tracking thực tế &amp; xuất file Excel/PDF thành công.
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- SLIDE 08: 3.2 YÊU CẦU PHI CHỨC NĂNG (Gọn gàng, dễ nhớ!)              -->
+    <!-- SLIDE 08: 3.2 YÊU CẦU PHI CHỨC NĂNG (1/2) — TIÊU CHÍ CHẤT LƯỢNG      -->
     <!-- =================================================================== -->
-    <section class="slide" data-sec="3.2 Yêu cầu phi chức năng" data-title="3.2 Yêu Cầu Phi Chức Năng"
-      data-notes="<b>Thời lượng ~35 giây:</b> Về phi chức năng, hệ thống đảm bảo 6 yếu tố: giao diện dễ dùng trên mọi trình duyệt, giữ chỗ chống trùng ghế, bảo mật tài khoản và dữ liệu khách hàng, phản hồi nhanh nhờ cache, ổn định có dự phòng khi AI bận, và dễ mở rộng nhờ chia module rõ ràng.">
+    <section class="slide" data-sec="3.2 Yêu cầu phi chức năng (1/2)" data-title="3.2 Yêu Cầu Phi Chức Năng — 6 Tiêu Chí Chất Lượng"
+      data-notes="<b>Thời lượng ~30 giây:</b> Về yêu cầu phi chức năng, hệ thống đặt 6 tiêu chí rõ ràng: Trải nghiệm đa trình duyệt, Chống bán trùng ghế, Bảo mật dữ liệu khách, Tốc độ phản hồi nhanh, Ổn định có dự phòng khi AI bận và Dễ bảo trì. Ở slide kế tiếp em sẽ trình bày bảng kết quả đo kiểm thực tế từng tiêu chí bằng công cụ.">
       <div class="slide-head">
         <div class="head-row">
-          <p class="kicker"><span class="dot"></span>3.2 Yêu cầu phi chức năng</p>
+          <p class="kicker"><span class="dot"></span>3.2 Yêu cầu phi chức năng · 1 / 2</p>
           <span class="slide-tag">6 Tiêu chí chất lượng</span>
         </div>
-        <h2>3.2 Yêu Cầu Phi Chức Năng</h2>
+        <h2>3.2 Yêu Cầu Phi Chức Năng — Các Tiêu Chí Đặt Ra</h2>
       </div>
 
       <div class="body">
@@ -526,6 +538,94 @@
             <p>Chia 16 module độc lập theo chức năng, kèm bộ <strong>289 test tự động</strong> kiểm chứng toàn hệ thống.</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 09 (MỚI ★): 3.2 YÊU CẦU PHI CHỨC NĂNG (2/2) — ĐO KIỂM THỰC TẾ  -->
+    <!-- =================================================================== -->
+    <section class="slide" data-sec="3.2 Yêu cầu phi chức năng (2/2)" data-title="3.2 Kết Quả Đo Kiểm Thực Tế Bằng Công Cụ"
+      data-notes="<b>Thời lượng ~45 giây:</b> Thay vì chỉ nêu lý thuyết, nhóm đã đo kiểm thực tế toàn bộ 6 tiêu chí trên máy thật bằng công cụ: Đo tải HTTP 20 luồng song song đạt 100% thành công (40/40), tìm tuyến trung bình 9.8ms, tìm chuyến 50.2ms, gợi ý AI nhờ Redis Cache chỉ còn 8.3ms; Kiểm thử bảo mật xác nhận chặn khách vãng lai 401 và khách thường gọi Admin 403; Playwright kiểm chứng giao diện 0 lỗi console; và JUnit 5 đạt 289/289 bài test PASS.">
+      <div class="slide-head">
+        <div class="head-row">
+          <p class="kicker"><span class="dot"></span>3.2 Yêu cầu phi chức năng · 2 / 2</p>
+          <span class="slide-tag">Số liệu đo thực tế trên hệ thống</span>
+        </div>
+        <h2>3.2 Kết Quả Đo Kiểm Thực Tế Bằng Công Cụ</h2>
+      </div>
+
+      <div class="body">
+        <div class="metric-strip">
+          <div class="metric-cell">
+            <div class="metric-k">Tốc độ Gợi ý (Redis)</div>
+            <div class="metric-v">8.3 ms</div>
+            <div class="metric-s">Tìm tuyến 9.8 ms · Tìm chuyến 50.2 ms</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-k">Tải 20 luồng song song</div>
+            <div class="metric-v ok">100%</div>
+            <div class="metric-s">40/40 request thành công · 0 lỗi</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-k">Kiểm thử bảo mật</div>
+            <div class="metric-v steel">401 / 403</div>
+            <div class="metric-s">Chặn vãng lai &amp; tra cứu vé người khác</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-k">Kiểm thử tự động</div>
+            <div class="metric-v ok">289 / 289</div>
+            <div class="metric-s">JUnit 5 PASS · Build FE 3.86s</div>
+          </div>
+        </div>
+
+        <table class="nfr-table">
+          <thead>
+            <tr>
+              <th style="width: 21%;">Tiêu chí</th>
+              <th style="width: 27%;">Công cụ đã dùng để đo</th>
+              <th style="width: 40%;">Kết quả đo thực tế trên hệ thống</th>
+              <th style="width: 12%;">Đánh giá</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-crit">01. Trải nghiệm UI</td>
+              <td class="td-tool">Playwright &amp; Chrome DevTools</td>
+              <td>Kiểm tra Desktop &amp; Mobile: <strong>0 lỗi console</strong>, quy trình đặt vé gọn 3 bước.</td>
+              <td><span class="nfr-badge">ĐẠT</span></td>
+            </tr>
+            <tr>
+              <td class="td-crit">02. Chống trùng ghế</td>
+              <td class="td-tool">Test 20 yêu cầu cùng lúc + JUnit Redis</td>
+              <td><strong>40/40</strong> yêu cầu song song ổn định; 2 khách chọn cùng 1 ghế bị chặn trùng 100%.</td>
+              <td><span class="nfr-badge">ĐẠT</span></td>
+            </tr>
+            <tr>
+              <td class="td-crit">03. Bảo mật dữ liệu</td>
+              <td class="td-tool">JUnit + Spring Security Test</td>
+              <td>Khách chưa đăng nhập gọi Chatbot/Admin trả <strong>401</strong> (&lt;15ms); hỏi vé người khác bị chặn ngay.</td>
+              <td><span class="nfr-badge">ĐẠT</span></td>
+            </tr>
+            <tr>
+              <td class="td-crit">04. Tốc độ phản hồi</td>
+              <td class="td-tool">Đo tốc độ API (Node) &amp; DevTools</td>
+              <td>Tuyến: <strong>9.8 ms</strong> · Tìm chuyến: <strong>50.2 ms</strong> · Gợi ý Redis Cache: <strong>8.3 ms</strong> (20 luồng: 18.4 ms).</td>
+              <td><span class="nfr-badge">ĐẠT</span></td>
+            </tr>
+            <tr>
+              <td class="td-crit">05. Dự phòng khi AI lỗi</td>
+              <td class="td-tool">JUnit giả lập mất kết nối AI</td>
+              <td>Giả lập mất kết nối OpenAI → tự chuyển sang CSDL PostgreSQL thật, <strong>0 lỗi 500</strong>.</td>
+              <td><span class="nfr-badge">ĐẠT</span></td>
+            </tr>
+            <tr>
+              <td class="td-crit">06. Bảo trì &amp; Build</td>
+              <td class="td-tool">Maven Surefire &amp; Vite / TypeScript</td>
+              <td><strong>289/289</strong> test Backend PASS (0 lỗi); build Frontend sạch trong <strong>3.86 giây</strong>.</td>
+              <td><span class="nfr-badge">ĐẠT</span></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
@@ -661,22 +761,22 @@
 
             <!-- Right Use Cases -->
             <ellipse cx="1210" cy="96" rx="140" ry="26" fill="#FFFFFF" stroke="#45467E" stroke-width="1.8" />
-            <text x="1210" y="101" text-anchor="middle" fill="#05066D" font-size="14" font-weight="700">Bán vé quầy (POS) &amp; Manifest</text>
+            <text x="1210" y="101" text-anchor="middle" fill="#05066D" font-size="14" font-weight="700">Bán vé quầy &amp; DS hành khách</text>
 
             <ellipse cx="1210" cy="172" rx="140" ry="26" fill="#FFFFFF" stroke="#45467E" stroke-width="1.8" />
-            <text x="1210" y="177" text-anchor="middle" fill="#05066D" font-size="14" font-weight="700">Soát vé lên xe (Check-in QR)</text>
+            <text x="1210" y="177" text-anchor="middle" fill="#05066D" font-size="14" font-weight="700">Soát vé lên xe (Quét QR)</text>
 
             <ellipse cx="1210" cy="248" rx="140" ry="26" fill="#FFFFFF" stroke="#45467E" stroke-width="1.8" />
             <text x="1210" y="253" text-anchor="middle" fill="#05066D" font-size="14" font-weight="700">QL Tuyến, Đội xe, Chuyến &amp; Hủy</text>
 
             <ellipse cx="1210" cy="368" rx="140" ry="26" fill="#EDF2FF" stroke="#05066D" stroke-width="2" />
-            <text x="1210" y="373" text-anchor="middle" fill="#05066D" font-size="14" font-weight="800">QL Nhân sự &amp; 27 quyền RBAC</text>
+            <text x="1210" y="373" text-anchor="middle" fill="#05066D" font-size="14" font-weight="800">QL Nhân sự &amp; 27 quyền</text>
 
             <ellipse cx="1210" cy="444" rx="140" ry="26" fill="#FFF8DB" stroke="#B78103" stroke-width="2" />
-            <text x="1210" y="449" text-anchor="middle" fill="#7A4F01" font-size="14" font-weight="800">Tracking Live &amp; Hành trình A–Z</text>
+            <text x="1210" y="449" text-anchor="middle" fill="#7A4F01" font-size="14" font-weight="800">Theo dõi khách &amp; Hành trình A–Z</text>
 
             <ellipse cx="1210" cy="520" rx="140" ry="26" fill="#EDF2FF" stroke="#05066D" stroke-width="2" />
-            <text x="1210" y="525" text-anchor="middle" fill="#05066D" font-size="14" font-weight="800">Đồng bộ Vector AI (pgvector)</text>
+            <text x="1210" y="525" text-anchor="middle" fill="#05066D" font-size="14" font-weight="800">Đồng bộ dữ liệu tìm kiếm AI</text>
 
             <ellipse cx="1210" cy="594" rx="140" ry="26" fill="#EDF2FF" stroke="#05066D" stroke-width="2" />
             <text x="1210" y="599" text-anchor="middle" fill="#05066D" font-size="14" font-weight="800">Báo cáo doanh thu &amp; Nhật ký</text>
@@ -816,8 +916,8 @@
 
             <rect x="54" y="264" width="318" height="122" rx="12" fill="#FFF8DB" stroke="#F4D06F" stroke-width="1.8" />
             <text x="213" y="298" text-anchor="middle" fill="#7A4F01" font-size="16.5" font-weight="800">Bộ Tracking Hành Vi</text>
-            <text x="213" y="328" text-anchor="middle" fill="#334155" font-size="14">Ghi nhận xem trang, click, thời gian đọc</text>
-            <text x="213" y="356" text-anchor="middle" fill="#334155" font-size="14">Gửi nhịp tim mỗi 8 giây (Active / Idle)</text>
+            <text x="213" y="328" text-anchor="middle" fill="#334155" font-size="14">Ghi nhận xem trang, bấm nút, thời gian đọc</text>
+            <text x="213" y="356" text-anchor="middle" fill="#334155" font-size="14">Cập nhật mỗi 8 giây (Đang xem / Treo tab)</text>
 
             <rect x="54" y="410" width="318" height="156" rx="12" fill="#F3F6FC" stroke="#D7E1F1" stroke-width="1.6" />
             <text x="213" y="444" text-anchor="middle" fill="#05066D" font-size="16.5" font-weight="800">Trải Nghiệm Khách Hàng</text>
@@ -852,9 +952,9 @@
 
             <rect x="504" y="396" width="260" height="176" rx="12" fill="#FFF8DB" stroke="#B78103" stroke-width="1.8" />
             <text x="634" y="428" text-anchor="middle" fill="#7A4F01" font-size="16" font-weight="800">Tracking &amp; Gợi Ý UX</text>
-            <text x="634" y="460" text-anchor="middle" fill="#334155" font-size="14">Gộp phiên Vãng lai → User</text>
-            <text x="634" y="490" text-anchor="middle" fill="#334155" font-size="14">Phân loại 6 chân dung khách</text>
-            <text x="634" y="522" text-anchor="middle" fill="#7A4F01" font-size="13.5" font-weight="700">Chấm điểm lai 60% / 40%</text>
+            <text x="634" y="460" text-anchor="middle" fill="#334155" font-size="14">Gộp lịch sử Vãng lai → Thành viên</text>
+            <text x="634" y="490" text-anchor="middle" fill="#334155" font-size="14">Phân 6 nhóm theo thói quen đi lại</text>
+            <text x="634" y="522" text-anchor="middle" fill="#7A4F01" font-size="13.5" font-weight="700">60% Thói quen + 40% Phù hợp</text>
 
             <rect x="788" y="396" width="260" height="176" rx="12" fill="#F3F6FC" stroke="#45467E" stroke-width="1.6" />
             <text x="918" y="428" text-anchor="middle" fill="#05066D" font-size="16" font-weight="800">Quản Trị &amp; Báo Cáo</text>
@@ -980,10 +1080,10 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- SLIDE 14 (MỚI ★): SƠ ĐỒ LUỒNG TRACKING & GỢI Ý CÁ NHÂN HÓA (UX!)     -->
+    <!-- SLIDE 15 (MỚI ★): SƠ ĐỒ LUỒNG TRACKING & GỢI Ý CÁ NHÂN HÓA (UX!)     -->
     <!-- =================================================================== -->
     <section class="slide" data-sec="3.3 Sơ đồ · 5/5" data-title="Sơ Đồ Luồng Tracking Hành Vi & Gợi Ý Chuyến Xe Cá Nhân Hóa"
-      data-notes="<b>Thời lượng ~50 giây (Điểm nhấn đầu tư nhất về trải nghiệm người dùng!):</b> Đây là điểm nổi bật về trải nghiệm người dùng của VEXE: hệ thống có bộ thu thập hành vi chạy nhẹ nhàng trên trình duyệt, cứ 8 giây gửi nhịp tim để phân biệt khách đang xem thật hay treo tab. Khi khách vãng lai đăng nhập, toàn bộ lịch sử xem trước đó được tự động gộp vào tài khoản. Từ đó hệ thống phân loại 6 chân dung khách hàng và tính điểm lai (60% thói quen thực tế + 40% tương đồng ngữ nghĩa) để đề xuất đúng chuyến xe khách cần ngay trên Trang chủ và Trang tìm kiếm.">
+      data-notes="<b>Thời lượng ~50 giây (Điểm nhấn đầu tư nhất về trải nghiệm người dùng!):</b> Đây là điểm nổi bật về trải nghiệm người dùng của VEXE: hệ thống có bộ thu thập hành vi chạy nhẹ nhàng trên trình duyệt, cứ 8 giây tự cập nhật trạng thái để phân biệt khách đang xem thật hay để treo tab. Khi khách vãng lai đăng nhập, toàn bộ lịch sử xem trước đó được tự động gộp vào tài khoản. Từ đó hệ thống phân 6 nhóm khách theo thói quen đi lại và tính điểm đề xuất (60% thói quen thực tế + 40% độ phù hợp tuyến) để gợi ý đúng chuyến xe khách cần ngay trên Trang chủ và Trang tìm kiếm.">
       <div class="slide-head">
         <div class="head-row">
           <p class="kicker"><span class="dot"></span>3.3 Sơ đồ thiết kế · 5 / 5 · Điểm nhấn Trải nghiệm Người dùng</p>
@@ -1008,11 +1108,11 @@
 
             <rect x="48" y="134" width="308" height="78" rx="12" fill="#F3F6FC" stroke="#D7E1F1" stroke-width="1.5" />
             <text x="202" y="164" text-anchor="middle" fill="#05066D" font-size="15.5" font-weight="800">Định danh tự động</text>
-            <text x="202" y="192" text-anchor="middle" fill="#334155" font-size="13.5">Tạo mã ẩn danh &amp; nhận biết nguồn vào</text>
+            <text x="202" y="192" text-anchor="middle" fill="#334155" font-size="13.5">Tạo mã tạm &amp; nhận biết nguồn khách vào</text>
 
             <rect x="48" y="232" width="308" height="86" rx="12" fill="#FFF8DB" stroke="#F4D06F" stroke-width="1.5" />
             <text x="202" y="262" text-anchor="middle" fill="#7A4F01" font-size="15.5" font-weight="800">Tách Xem thật vs Treo tab</text>
-            <text x="202" y="290" text-anchor="middle" fill="#334155" font-size="13.5">Nhịp tim 8 giây · Không thao tác 5p → Idle</text>
+            <text x="202" y="290" text-anchor="middle" fill="#334155" font-size="13.5">Cập nhật mỗi 8s · Không bấm 5p → Treo tab</text>
 
             <rect x="48" y="338" width="308" height="86" rx="12" fill="#EDF2FF" stroke="#B0C5FF" stroke-width="1.5" />
             <text x="202" y="368" text-anchor="middle" fill="#05066D" font-size="15.5" font-weight="800">Ghi nhận tương tác thật</text>
@@ -1023,7 +1123,7 @@
             <!-- STEP 2 -->
             <rect x="442" y="54" width="356" height="396" rx="18" fill="#FFFFFF" stroke="#45467E" stroke-width="2.2" />
             <rect x="442" y="54" width="356" height="58" rx="18" fill="#45467E" />
-            <text x="620" y="90" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="800">BƯỚC 2 · GỘP DANH TÍNH</text>
+            <text x="620" y="90" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="800">BƯỚC 2 · GỘP LỊCH SỬ XEM</text>
 
             <rect x="466" y="144" width="308" height="118" rx="12" fill="#EDF2FF" stroke="#B0C5FF" stroke-width="1.6" />
             <text x="620" y="178" text-anchor="middle" fill="#05066D" font-size="16" font-weight="800">Nối Vãng lai → Thành viên</text>
@@ -1034,49 +1134,49 @@
             <text x="620" y="320" text-anchor="middle" fill="#05066D" font-size="16" font-weight="800">Gom hành trình A → Z</text>
             <text x="620" y="350" text-anchor="middle" fill="#334155" font-size="14">Phân tích chuỗi hành động:</text>
             <text x="620" y="378" text-anchor="middle" fill="#157347" font-size="14" font-weight="700">Đã đặt · Bỏ dở · Đang tìm kiếm</text>
-            <text x="620" y="404" text-anchor="middle" fill="#337096" font-size="13.5">Hiển thị trực tiếp cho Admin</text>
+            <text x="620" y="404" text-anchor="middle" fill="#337096" font-size="13.5">Hiển thị trực tiếp cho Quản trị viên</text>
 
             <line x1="798" y1="252" x2="850" y2="252" stroke="#05066D" stroke-width="2.6" marker-end="url(#arrTrack)" />
 
             <!-- STEP 3 -->
             <rect x="860" y="54" width="356" height="396" rx="18" fill="#FFFFFF" stroke="#05066D" stroke-width="2.2" />
             <rect x="860" y="54" width="356" height="58" rx="18" fill="#05066D" />
-            <text x="1038" y="90" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="800">BƯỚC 3 · PHÂN LOẠI CHÂN DUNG</text>
+            <text x="1038" y="90" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="800">BƯỚC 3 · PHÂN NHÓM KHÁCH</text>
 
             <rect x="884" y="134" width="308" height="156" rx="12" fill="#B0C5FF" opacity="0.32" stroke="#05066D" stroke-width="1.6" />
-            <text x="1038" y="166" text-anchor="middle" fill="#05066D" font-size="16" font-weight="800">6 Nhóm Chân Dung Khách</text>
-            <text x="1038" y="196" text-anchor="middle" fill="#1A202C" font-size="14">• Khách mới (tuyến phổ biến)</text>
-            <text x="1038" y="224" text-anchor="middle" fill="#1A202C" font-size="14">• Đi làm / về quê định kỳ</text>
-            <text x="1038" y="252" text-anchor="middle" fill="#1A202C" font-size="14">• Khách thích khám phá nhiều nơi</text>
-            <text x="1038" y="278" text-anchor="middle" fill="#337096" font-size="13.5" font-weight="700">• Săn giá · VIP · Sắp đặt lại</text>
+            <text x="1038" y="166" text-anchor="middle" fill="#05066D" font-size="16" font-weight="800">6 Nhóm Theo Thói Quen</text>
+            <text x="1038" y="196" text-anchor="middle" fill="#1A202C" font-size="14">• Khách mới (gợi ý tuyến phổ biến)</text>
+            <text x="1038" y="224" text-anchor="middle" fill="#1A202C" font-size="14">• Khách đi làm / về quê định kỳ</text>
+            <text x="1038" y="252" text-anchor="middle" fill="#1A202C" font-size="14">• Khách thích khám phá nhiều tuyến</text>
+            <text x="1038" y="278" text-anchor="middle" fill="#337096" font-size="13.5" font-weight="700">• Săn giá · Thích xe VIP · Quay lại</text>
 
             <rect x="884" y="310" width="308" height="114" rx="12" fill="#FFF8DB" stroke="#B78103" stroke-width="1.8" />
-            <text x="1038" y="344" text-anchor="middle" fill="#7A4F01" font-size="16" font-weight="800">Công Thức Chấm Điểm Lai</text>
-            <text x="1038" y="376" text-anchor="middle" fill="#05066D" font-size="17" font-weight="800">60% Thói quen + 40% Vector</text>
-            <text x="1038" y="404" text-anchor="middle" fill="#334155" font-size="13.5">Kết hợp hành vi thật &amp; ngữ nghĩa tuyến</text>
+            <text x="1038" y="344" text-anchor="middle" fill="#7A4F01" font-size="16" font-weight="800">Cách Tính Điểm Đề Xuất</text>
+            <text x="1038" y="376" text-anchor="middle" fill="#05066D" font-size="16.5" font-weight="800">60% Thói quen + 40% Độ phù hợp</text>
+            <text x="1038" y="404" text-anchor="middle" fill="#334155" font-size="13.5">Kết hợp lịch sử thật &amp; tìm kiếm vector</text>
 
             <line x1="1216" y1="252" x2="1268" y2="252" stroke="#05066D" stroke-width="2.6" marker-end="url(#arrTrack)" />
 
             <!-- STEP 4 -->
             <rect x="1278" y="54" width="356" height="396" rx="18" fill="#FFFFFF" stroke="#157347" stroke-width="2.2" />
             <rect x="1278" y="54" width="356" height="58" rx="18" fill="#157347" />
-            <text x="1456" y="90" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="800">BƯỚC 4 · ĐỀ XUẤT REALTIME</text>
+            <text x="1456" y="90" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="800">BƯỚC 4 · GỢI Ý TỨC THÌ</text>
 
             <rect x="1302" y="138" width="308" height="126" rx="12" fill="#E9F7EF" stroke="#157347" stroke-width="1.6" />
             <text x="1456" y="172" text-anchor="middle" fill="#157347" font-size="16.5" font-weight="800">Thẻ Gợi Ý Cho Hành Khách</text>
             <text x="1456" y="202" text-anchor="middle" fill="#334155" font-size="14">Hiện ngay chuyến phù hợp nhất</text>
-            <text x="1456" y="230" text-anchor="middle" fill="#334155" font-size="14">kèm lý do đề xuất minh bạch</text>
+            <text x="1456" y="230" text-anchor="middle" fill="#334155" font-size="14">kèm lý do đề xuất rõ ràng</text>
 
             <rect x="1302" y="286" width="308" height="134" rx="12" fill="#EDF2FF" stroke="#05066D" stroke-width="1.6" />
-            <text x="1456" y="320" text-anchor="middle" fill="#05066D" font-size="16.5" font-weight="800">Cập Nhật Tức Thì</text>
+            <text x="1456" y="320" text-anchor="middle" fill="#05066D" font-size="16.5" font-weight="800">Làm Mới Tự Động</text>
             <text x="1456" y="350" text-anchor="middle" fill="#334155" font-size="14">Mỗi khi khách tìm kiếm hoặc đặt</text>
-            <text x="1456" y="378" text-anchor="middle" fill="#334155" font-size="14">vé mới, bộ đệm Redis tự làm mới</text>
-            <text x="1456" y="404" text-anchor="middle" fill="#337096" font-size="13.5" font-weight="700">Giúp rút ngắn thao tác tìm chuyến</text>
+            <text x="1456" y="378" text-anchor="middle" fill="#334155" font-size="14">vé mới, bộ nhớ đệm tự cập nhật</text>
+            <text x="1456" y="404" text-anchor="middle" fill="#337096" font-size="13.5" font-weight="700">Rút ngắn thao tác tìm chuyến</text>
           </svg>
         </div>
 
         <div class="callout gold">
-          <strong>Giá trị thực tiễn:</strong> Khách vào web thấy ngay đúng chuyến mình hay đi hoặc vừa quan tâm (không phải tìm lại từ đầu), đồng thời nhà xe nắm rõ khách đang online và tỷ lệ chuyển đổi thực tế.
+          <strong>Giá trị thực tiễn:</strong> Khách vào web thấy ngay đúng chuyến mình hay đi hoặc vừa xem (không phải tìm lại từ đầu), đồng thời nhà xe nắm rõ ai đang xem web và tỷ lệ đặt vé thực tế.
         </div>
       </div>
     </section>
@@ -1200,7 +1300,7 @@
           <div class="shot-card">
             <div class="shot-bar">
               <div class="shot-dots"><i></i><i></i><i></i></div>
-              <span>Khách đang trực tuyến (Phân biệt ONLINE / IDLE / OFFLINE)</span>
+              <span>Khách đang truy cập (Phân biệt Đang xem / Treo tab / Đã thoát)</span>
             </div>
             <div class="shot-body">
               <img src="./assets/shots/09-tracking-live.png" alt="Màn hình Admin Tracking khách trực tuyến" />
@@ -1256,7 +1356,7 @@
             <div class="shot-body">
               <img src="./assets/shots/12-recommendation-cards.png" alt="Gợi ý chuyến xe AI cá nhân hóa" />
             </div>
-            <div class="shot-caption">Đề xuất đúng chuyến phù hợp 6 chân dung khách (60% thói quen + 40% vector) kèm lý do.</div>
+            <div class="shot-caption">Đề xuất đúng chuyến theo 6 nhóm thói quen đi lại (60% thói quen + 40% độ phù hợp) kèm lý do.</div>
           </div>
         </div>
       </div>
@@ -1343,13 +1443,13 @@
           </div>
           <div class="metric-cell">
             <div class="metric-k">Trải nghiệm UX</div>
-            <div class="metric-v steel">6 chân dung</div>
-            <div class="metric-s">Tracking realtime &amp; Gợi ý AI</div>
+            <div class="metric-v steel">6 nhóm khách</div>
+            <div class="metric-s">Theo dõi hành vi &amp; Gợi ý AI</div>
           </div>
           <div class="metric-cell">
             <div class="metric-k">Phân quyền &amp; Bảo mật</div>
             <div class="metric-v">27 quyền</div>
-            <div class="metric-s">RBAC + 3 lớp bảo vệ AI</div>
+            <div class="metric-s">Phân quyền chi tiết + 3 lớp AI</div>
           </div>
           <div class="metric-cell">
             <div class="metric-k">Kiểm thử tự động</div>
@@ -1373,7 +1473,7 @@
             <span class="card-kicker" style="color: var(--warn);">Trải nghiệm người dùng &amp; AI</span>
             <h3>Cá nhân hóa bằng Tracking &amp; Trợ lý AI an toàn</h3>
             <ul class="check-list">
-              <li><span class="ic-dot warn">★</span><span><strong>Tracking hành vi</strong> tách Active/Idle, gộp phiên vãng lai &amp; <strong>gợi ý đúng chuyến</strong> theo 6 chân dung khách.</span></li>
+              <li><span class="ic-dot warn">★</span><span><strong>Tracking hành vi</strong> tách Đang xem / Treo tab, gộp lịch sử vãng lai &amp; <strong>gợi ý đúng chuyến</strong> theo 6 nhóm khách.</span></li>
               <li><span class="ic-dot ok">✓</span><span><strong>AI Chatbot (pgvector)</strong> tư vấn từ dữ liệu thật, đặt &amp; hủy vé ngay trong chat.</span></li>
               <li><span class="ic-dot ok">✓</span><span>Bảo vệ dữ liệu chặt: khóa vãng lai và chặn hỏi vé tài khoản khác.</span></li>
             </ul>
@@ -1519,7 +1619,7 @@
     </div>
     <div class="hud-right">
       <button id="btn-prev" class="hud-btn" type="button">←</button>
-      <span id="hn" class="hud-count">1 / 25</span>
+      <span id="hn" class="hud-count">1 / 26</span>
       <button id="btn-next" class="hud-btn" type="button">→</button>
       <button id="btn-videos" class="hud-btn primary" type="button">Video Demo (V)</button>
       <button id="btn-overview" class="hud-btn" type="button">Mục lục (G)</button>
@@ -1533,7 +1633,7 @@
   <!-- Slide Overview Grid (G) -->
   <div id="overview" role="dialog" aria-label="Danh sách slide">
     <div class="ov-top">
-      <h2>Mục Lục 25 Slide — Bấm Để Chuyển Nhanh</h2>
+      <h2>Mục Lục 26 Slide — Bấm Để Chuyển Nhanh</h2>
       <button id="ov-close" class="hud-btn" type="button">Đóng (Esc)</button>
     </div>
     <div id="ov-grid" class="ov-grid"></div>
@@ -1550,7 +1650,7 @@
     <div class="help-box">
       <h3>Phím Tắt Thuyết Trình</h3>
       <p><kbd>→</kbd> <kbd>Space</kbd> Slide tiếp · <kbd>←</kbd> Slide trước · <kbd>Home</kbd> / <kbd>End</kbd></p>
-      <p><kbd>N</kbd> Ghi chú nói từng slide · <kbd>G</kbd> Mục lục 25 slide · <kbd>V</kbd> Kho Video Demo</p>
+      <p><kbd>N</kbd> Ghi chú nói từng slide · <kbd>G</kbd> Mục lục 26 slide · <kbd>V</kbd> Kho Video Demo</p>
       <p><kbd>T</kbd> / <kbd>R</kbd> Đồng hồ · <kbd>F</kbd> Toàn màn hình · <kbd>L</kbd> Sáng/tối</p>
       <p><strong>Click vào bất kỳ ảnh giao diện nào</strong> để phóng to <strong>tràn toàn màn hình</strong> (<kbd>Esc</kbd> hoặc click để đóng).</p>
     </div>

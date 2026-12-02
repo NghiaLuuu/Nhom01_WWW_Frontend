@@ -1035,6 +1035,67 @@ body.is-divider {
   color: var(--text-2);
 }
 
+/* Clean Academic Benchmark Table (Slide 09 — NFR Real Measurement Results) */
+.nfr-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  flex: 1;
+}
+
+.nfr-table thead th {
+  background: var(--navy);
+  color: #FFFFFF;
+  font-size: 17px;
+  font-weight: 800;
+  text-align: left;
+  padding: 16px 22px;
+  letter-spacing: 0.03em;
+}
+
+.nfr-table tbody td {
+  padding: 15px 22px;
+  font-size: 18px;
+  color: var(--text-2);
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.nfr-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.nfr-table tbody tr:nth-child(even) td {
+  background: var(--surface-tint);
+}
+
+.nfr-table .td-crit {
+  font-weight: 800;
+  color: var(--navy);
+  white-space: nowrap;
+}
+
+.nfr-table .td-tool {
+  font-weight: 700;
+  color: var(--steel);
+}
+
+.nfr-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 800;
+  background: var(--ok-soft);
+  color: var(--ok);
+  border: 1px solid #A7DFC2;
+}
+
 /* ==========================================================================
    THANK YOU SLIDE
    ========================================================================== */
