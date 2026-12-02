@@ -7,6 +7,7 @@ import {
   QrCode
 } from 'lucide-react';
 import type { BookingItem, TicketItem } from '../types/booking.types';
+import { getValidQrSrc } from '../api/booking.service';
 
 interface TicketPrintProps {
   booking: BookingItem;
@@ -17,10 +18,7 @@ export const TicketPrint = forwardRef<HTMLDivElement, TicketPrintProps>(({ booki
   const depTime = booking?.trip?.departureTime ? new Date(booking.trip.departureTime) : null;
   const issueDate = booking?.createdAt ? new Date(booking.createdAt) : new Date();
 
-  const qrBase64 = ticket?.qrCode;
-  const qrSrc = qrBase64 
-    ? (qrBase64.startsWith('data:image') ? qrBase64 : `data:image/png;base64,${qrBase64}`) 
-    : null;
+  const qrSrc = getValidQrSrc(ticket?.qrCode);
   const seatName = ticket?.seat?.seatName || ticket?.seatNumber || booking?.seats?.[0] || 'Ghế đặt';
   const ticketCode = ticket?.ticketCode || `VX${booking.id.toString().padStart(6, '0')}`;
   const ticketPrice = ticket?.price ?? booking.totalPrice;

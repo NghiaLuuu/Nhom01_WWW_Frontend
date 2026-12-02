@@ -275,3 +275,40 @@ export const BookingService = {
     return res.data;
   },
 };
+
+/**
+ * Normalizes a ticket QR payload into a valid `<img src>` URI, rejecting plain-text
+ * placeholder tokens (e.g. legacy seeded `QR_VX...` strings) that would cause `ERR_INVALID_URL`.
+ */
+export function getValidQrSrc(qrCode?: string | null): string | null {
+  if (!qrCode) return null;
+  const trimmed = qrCode.trim();
+  if (!trimmed) return null;
+  if (trimmed.startsWith('data:image/')) return trimmed;
+  if (trimmed.length > 100 && /^[A-Za-z0-9+/=]+$/.test(trimmed)) {
+    return `data:image/png;base64,${trimmed}`;
+  }
+  return null;
+}
+
+/**
+ * Ensures every ticket carries a valid base64/data-URI QR image by requesting
+ * `/tickets/{id}/qr` whenever `qrCode` is absent or only holds a legacy placeholder.
+ */
+export async function hydrateTicketsWithQr(tickets: TicketItem[]): Promise<TicketItem[]> {
+  return Promise.all(
+    tickets.map(async (ticket) => {
+      if (getValidQrSrc(ticket.qrCode)) return ticket;
+      try {
+        const qrRes = await BookingService.getTicketQrCode(ticket.id);
+        const qrData = qrRes.success ? qrRes.data : undefined;
+        const qrCode = typeof qrData === 'string'
+          ? qrData
+          : (qrData as unknown as { qrCode?: string })?.qrCode;
+        return getValidQrSrc(qrCode) ? { ...ticket, qrCode } : ticket;
+      } catch {
+        return ticket;
+      }
+    })
+  );
+}

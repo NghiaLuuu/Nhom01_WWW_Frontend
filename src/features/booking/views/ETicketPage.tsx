@@ -8,7 +8,7 @@ import {
   FileDown
 } from 'lucide-react';
 import type { BookingItem, TicketItem } from '../types/booking.types';
-import { BookingService } from '../api/booking.service';
+import { BookingService, getValidQrSrc, hydrateTicketsWithQr } from '../api/booking.service';
 import { TicketPrint } from '../components/TicketPrint';
 import { exportToPDF, generateTicketFileName } from '../../../utils/pdfExport';
 import toast from 'react-hot-toast';
@@ -44,26 +44,7 @@ export const ETicketPage: React.FC = () => {
         try {
           const resTickets = await BookingService.getTicketsByBookingId(Number(id));
           if (resTickets.success && Array.isArray(resTickets.data)) {
-            // The ticket list does not always include the QR image. Load the
-            // official QR for each ticket before allowing it to be printed.
-            const ticketsWithQr = await Promise.all(
-              resTickets.data.map(async (ticket) => {
-                if (ticket.qrCode?.trim()) return ticket;
-
-                try {
-                  const qrRes = await BookingService.getTicketQrCode(ticket.id);
-                  const qrData = qrRes.success ? qrRes.data : undefined;
-                  const qrCode = typeof qrData === 'string'
-                    ? qrData
-                    : (qrData as unknown as { qrCode?: string })?.qrCode;
-
-                  return qrCode ? { ...ticket, qrCode } : ticket;
-                } catch {
-                  return ticket;
-                }
-              })
-            );
-            setTickets(ticketsWithQr);
+            setTickets(await hydrateTicketsWithQr(resTickets.data));
           }
         } catch (e) {
           console.warn('Could not fetch tickets list:', e);
@@ -89,7 +70,7 @@ export const ETicketPage: React.FC = () => {
       return;
     }
 
-    if (ticketsToPrint.length > 0 && ticketsToPrint.some(ticket => !ticket.qrCode?.trim())) {
+    if (ticketsToPrint.length > 0 && ticketsToPrint.some(ticket => !getValidQrSrc(ticket.qrCode))) {
       toast.error('Mã QR chính thức chưa tải xong. Vui lòng thử lại sau ít giây.');
       return;
     }

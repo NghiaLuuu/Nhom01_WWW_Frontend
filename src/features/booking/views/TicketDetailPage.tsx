@@ -27,7 +27,7 @@ import {
   Info
 } from 'lucide-react';
 import type { BookingItem, BookingStatus } from '../types/booking.types';
-import { BookingService } from '../api/booking.service';
+import { BookingService, getValidQrSrc, hydrateTicketsWithQr } from '../api/booking.service';
 import { CancelTicketModal } from '../components/CancelTicketModal';
 import { CancellationNotice } from '../components/CancellationNotice';
 import { getBookingDisplayStatus } from '../utils/cancellation';
@@ -64,11 +64,11 @@ export const TicketDetailPage: React.FC = () => {
         setError('Không tìm thấy thông tin đơn đặt vé này.');
       }
 
-      // Fetch specific tickets with QR code
+      // Fetch specific tickets with valid QR images
       try {
         const resTickets = await BookingService.getTicketsByBookingId(Number(id));
         if (resTickets.success && Array.isArray(resTickets.data)) {
-          setTickets(resTickets.data);
+          setTickets(await hydrateTicketsWithQr(resTickets.data));
         }
       } catch (e) {
         console.warn('Could not fetch tickets list:', e);
@@ -541,9 +541,9 @@ export const TicketDetailPage: React.FC = () => {
             {/* QR Graphic */}
             <div className="bg-white p-3 rounded-2xl shadow-sm border border-blue-100 flex flex-col items-center flex-shrink-0">
               <div className="w-32 h-32 bg-white rounded-xl p-1 flex items-center justify-center">
-                {tickets[0]?.qrCode ? (
+                {getValidQrSrc(tickets[0]?.qrCode) ? (
                   <img 
-                    src={tickets[0].qrCode.startsWith('data:image') ? tickets[0].qrCode : `data:image/png;base64,${tickets[0].qrCode}`} 
+                    src={getValidQrSrc(tickets[0]?.qrCode)!} 
                     alt="Ticket QR Code" 
                     className="w-full h-full object-contain rounded-lg"
                   />

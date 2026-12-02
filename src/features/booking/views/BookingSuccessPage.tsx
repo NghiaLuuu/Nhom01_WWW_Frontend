@@ -15,7 +15,7 @@ import {
   FileText,
   RotateCcw
 } from 'lucide-react';
-import { BookingService } from '../api/booking.service';
+import { BookingService, getValidQrSrc, hydrateTicketsWithQr } from '../api/booking.service';
 import type { BookingItem, TicketItem, PaymentItem } from '../types/booking.types';
 import toast from 'react-hot-toast';
 
@@ -111,26 +111,7 @@ export const BookingSuccessPage: React.FC = () => {
 
         const resTickets = await BookingService.getTicketsByBookingId(bookingId);
         if (resTickets.success && Array.isArray(resTickets.data)) {
-          // The list endpoint can omit the QR image, so hydrate every ticket
-          // from the official QR endpoint before showing it on the success page.
-          const ticketsWithQr = await Promise.all(
-            resTickets.data.map(async (ticket) => {
-              if (ticket.qrCode?.trim()) return ticket;
-
-              try {
-                const qrRes = await BookingService.getTicketQrCode(ticket.id);
-                const qrData = qrRes.success ? qrRes.data : undefined;
-                const qrCode = typeof qrData === 'string'
-                  ? qrData
-                  : (qrData as unknown as { qrCode?: string })?.qrCode;
-
-                return qrCode ? { ...ticket, qrCode } : ticket;
-              } catch {
-                return ticket;
-              }
-            })
-          );
-          setTickets(ticketsWithQr);
+          setTickets(await hydrateTicketsWithQr(resTickets.data));
         }
       } catch (err) {
         console.error('Error loading booking and tickets:', err);
@@ -280,9 +261,9 @@ export const BookingSuccessPage: React.FC = () => {
             {/* Right: Official QR Code, styled consistently with the e-ticket */}
             <div className="flex flex-col items-center justify-center md:border-l border-gray-100 md:pl-8 space-y-3">
               <div className="w-40 bg-white p-2 rounded-xl border-2 border-slate-800 flex flex-col items-center justify-center">
-                {tickets[0]?.qrCode ? (
+                {getValidQrSrc(tickets[0]?.qrCode) ? (
                   <img 
-                    src={tickets[0].qrCode.startsWith('data:image') ? tickets[0].qrCode : `data:image/png;base64,${tickets[0].qrCode}`} 
+                    src={getValidQrSrc(tickets[0]?.qrCode)!} 
                     alt="Ticket QR Code" 
                     className="w-28 h-28 object-contain"
                   />
