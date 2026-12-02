@@ -397,7 +397,7 @@ export const SearchPage: React.FC = () => {
             <div className="space-y-2.5 pt-3 border-t border-slate-700">
               <div className="text-xs font-bold text-slate-300 uppercase flex items-center gap-1.5">
                 <Clock size={13} className="text-cyan-400" />
-                <span>Giờ xuất bến</span>
+                <span>Giờ khởi hành dự kiến</span>
               </div>
 
               <div className="grid grid-cols-2 gap-1.5 text-xs">

@@ -513,7 +513,7 @@ export const BookingHistoryPage: React.FC = () => {
                     {/* Departure & Seat Details */}
                     <div className="grid grid-cols-2 gap-3 text-xs">
                       <div className="bg-gray-50 rounded-xl p-3 border border-gray-100">
-                        <span className="text-gray-400 block mb-0.5">Khởi hành</span>
+                        <span className="text-gray-400 block mb-0.5">Khởi hành dự kiến</span>
                         <div className="font-bold text-gray-900">
                           {depTime ? depTime.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) : '--:--'}
                         </div>
@@ -587,7 +587,7 @@ export const BookingHistoryPage: React.FC = () => {
                   <tr className="bg-gray-50/80 border-b border-gray-100 text-xs font-bold text-gray-500 uppercase tracking-wider">
                     <th className="py-4 px-6">Mã đơn</th>
                     <th className="py-4 px-6">Tuyến xe</th>
-                    <th className="py-4 px-6">Thời gian khởi hành</th>
+                    <th className="py-4 px-6">Khởi hành dự kiến</th>
                     <th className="py-4 px-6">Ghế & Xe</th>
                     <th className="py-4 px-6">Tổng tiền</th>
                     <th className="py-4 px-6">Trạng thái</th>

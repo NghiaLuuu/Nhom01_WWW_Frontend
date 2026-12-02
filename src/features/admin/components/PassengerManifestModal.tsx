@@ -141,7 +141,7 @@ export const PassengerManifestModal: React.FC<PassengerManifestModalProps> = ({
           </div>
           {tripSummary?.time && (
             <span className="font-bold text-[11px] bg-blue-100 text-blue-800 px-2 py-0.5 rounded-md">
-              Giờ xuất bến: {tripSummary.time}
+              Giờ khởi hành dự kiến: {tripSummary.time}
             </span>
           )}
         </div>

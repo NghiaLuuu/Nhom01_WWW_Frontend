@@ -816,7 +816,7 @@ export const ChatbotWidget: React.FC = () => {
                           </div>
                           <div className="space-y-1 text-[11px] text-gray-700">
                             <div><strong>Tuyến:</strong> {msg.draft.routeName}</div>
-                            <div><strong>Khởi hành:</strong> {msg.draft.departureTimeFormatted}</div>
+                            <div><strong>Khởi hành dự kiến:</strong> {msg.draft.departureTimeFormatted}</div>
                             <div><strong>Loại xe:</strong> {msg.draft.vehicleType}</div>
                             <div><strong>Ghế đã chọn:</strong> <span className="font-bold text-blue-700">{msg.draft.seatNames?.join(', ')}</span></div>
                             <div className="text-sm font-bold text-red-600 mt-1">Tổng tiền: {msg.draft.totalPriceFormatted}</div>
@@ -1415,7 +1415,7 @@ const MyBookingsCard: React.FC<{
                 </div>
                 <div className="flex items-center gap-1 text-[11px] text-gray-600">
                   <Clock size={11} className="text-gray-400 shrink-0" />
-                  <span>Khởi hành: <strong>{b.departureTimeFormatted}</strong></span>
+                  <span>Khởi hành dự kiến: <strong>{b.departureTimeFormatted}</strong></span>
                 </div>
                 <div className="text-[11px] text-gray-600">
                   <span>Ghế: </span>
@@ -1561,7 +1561,7 @@ const CancellationPreviewCard: React.FC<{
         <div className="mt-2.5 bg-white p-2.5 rounded-xl border border-rose-200 space-y-1 text-[11px] text-gray-800">
           <div className="font-bold text-gray-900 text-xs">{preview.routeName}</div>
           <div className="text-gray-500">Mã đơn: <span className="font-mono font-semibold">{preview.bookingCode || `#${preview.bookingId}`}</span></div>
-          <div className="text-gray-500">Khởi hành: <span className="font-medium text-gray-800">{preview.departureTimeFormatted}</span></div>
+          <div className="text-gray-500">Khởi hành dự kiến: <span className="font-medium text-gray-800">{preview.departureTimeFormatted}</span></div>
           <div className="text-gray-700">
             Ghế yêu cầu hủy: <span className="font-bold text-red-600">{preview.seatNamesToCancel?.join(', ')}</span> ({preview.ticketCountToCancel} vé {preview.isPartialCancellation ? '- Hủy một phần' : '- Toàn bộ đơn'})
           </div>
@@ -1794,7 +1794,7 @@ const TicketSuccessCard: React.FC<{ ticket: TicketSuccessItem }> = ({ ticket }) 
         <div className="mt-2.5 bg-white p-2.5 rounded-xl border border-emerald-200 text-[11px] space-y-1">
           <div className="font-bold text-gray-900 text-xs">{ticket.routeName}</div>
           <div className="text-gray-500 flex items-center gap-1">
-            <Clock size={11} /> Khởi hành: <span className="font-medium text-gray-800">{ticket.departureTimeFormatted}</span>
+            <Clock size={11} /> Khởi hành dự kiến: <span className="font-medium text-gray-800">{ticket.departureTimeFormatted}</span>
           </div>
           <div className="text-gray-500">
             Mã đơn: <span className="font-mono font-semibold text-emerald-700">{ticket.bookingCode}</span>

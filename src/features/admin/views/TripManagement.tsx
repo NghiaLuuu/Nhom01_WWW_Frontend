@@ -216,7 +216,7 @@ export const TripManagement: React.FC = () => {
       width: '16%'
     },
     {
-      header: 'Khởi Hành',
+      header: 'Khởi Hành Dự Kiến',
       accessor: (row) => (
         <div className="text-xs space-y-0.5">
           <div className="flex items-center gap-1 text-slate-200 font-medium">
@@ -425,7 +425,7 @@ export const TripManagement: React.FC = () => {
             <div className="space-y-1.5">
               <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
                 <Calendar size={14} className="text-emerald-400" />
-                <span>Thời Gian Khởi Hành</span>
+                <span>Thời Gian Khởi Hành Dự Kiến</span>
               </label>
               <VietnameseDateInput
                 required

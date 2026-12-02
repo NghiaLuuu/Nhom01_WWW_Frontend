@@ -45,7 +45,7 @@ export async function exportReportExcel(data: ReportExportData) {
   if (rows.length !== report.transactions.totalItems) throw new Error('Dữ liệu xuất chưa đầy đủ. Vui lòng thử lại.');
 
   const orders = workbook.addWorksheet('Don ve');
-  orders.addRow(['Mã đơn', 'Mã vé', 'Ngày tạo (VN)', 'Nhóm thời gian', 'Khách hàng', 'Số điện thoại', 'Tuyến xe', 'Khởi hành (VN)', 'Trạng thái', 'Thanh toán', 'Giá trị đơn (VND)', 'Thu ghi nhận (VND)', 'Demo (VND)', 'Vé phát hành chưa hủy', 'Phí hủy mô phỏng (VND)', 'Hoàn mô phỏng (VND)', 'ID tuyến']);
+  orders.addRow(['Mã đơn', 'Mã vé', 'Ngày tạo (VN)', 'Nhóm thời gian', 'Khách hàng', 'Số điện thoại', 'Tuyến xe', 'Khởi hành dự kiến (VN)', 'Trạng thái', 'Thanh toán', 'Giá trị đơn (VND)', 'Thu ghi nhận (VND)', 'Demo (VND)', 'Vé phát hành chưa hủy', 'Phí hủy mô phỏng (VND)', 'Hoàn mô phỏng (VND)', 'ID tuyến']);
   rows.forEach(row => orders.addRow([
     row.id, row.bookingCode, reportTime(row.createdAt), row.period, row.customerName, row.customerPhone || '',
     row.routeName, reportTime(row.departureTime), bookingStatusNames[row.status] || row.status,
@@ -207,7 +207,7 @@ export async function exportReportPdf(data: ReportExportData) {
     ]);
     await tablePages('Theo thời gian', ['Mốc thời gian', 'Thu ghi nhận', 'Thanh toán demo', 'Số đơn'], report.trend.map(row => [reportDate(row.period), reportMoney(row.recordedCollections), reportMoney(row.demoCollections), row.bookings]));
     await tablePages('Theo tuyến xe', ['Tuyến xe', 'Thu ghi nhận', 'Demo', 'Đơn / Vé'], report.routes.map(row => [row.routeName, reportMoney(row.recordedCollections), reportMoney(row.demoCollections), `${row.bookings} / ${row.issuedTickets}`]));
-    await tablePages('Chi tiết đơn đặt vé', ['Đơn / Ngày tạo', 'Khách hàng', 'Tuyến / Khởi hành', 'Trạng thái', 'Giá trị đơn', 'Thu ghi nhận', 'Demo'], report.transactions.items.map(row => [
+    await tablePages('Chi tiết đơn đặt vé', ['Đơn / Ngày tạo', 'Khách hàng', 'Tuyến / Khởi hành dự kiến', 'Trạng thái', 'Giá trị đơn', 'Thu ghi nhận', 'Demo'], report.transactions.items.map(row => [
       `#${row.id}\n${reportTime(row.createdAt)}`, `${row.customerName}\n${row.customerPhone || ''}`,
       `${row.routeName}\n${reportTime(row.departureTime)}`, bookingStatusNames[row.status] || row.status,
       reportMoney(row.totalPrice), reportMoney(row.recordedCollections), reportMoney(row.demoCollections),

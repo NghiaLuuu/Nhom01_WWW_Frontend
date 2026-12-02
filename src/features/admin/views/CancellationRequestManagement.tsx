@@ -315,7 +315,7 @@ export function CancellationRequestManagement() {
               <dd className="mt-1">{current.booking.trip.route.departureLocation} → {current.booking.trip.route.arrivalLocation}</dd>
             </div>
             <div>
-              <dt className="text-xs text-slate-400">Khởi hành</dt>
+              <dt className="text-xs text-slate-400">Khởi hành dự kiến</dt>
               <dd className="mt-1">{formatTime(current.booking.trip.departureTime)}</dd>
             </div>
             <div>

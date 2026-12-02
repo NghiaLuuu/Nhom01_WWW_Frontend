@@ -252,7 +252,7 @@ export const BookingSuccessPage: React.FC = () => {
                   <div className="flex items-center space-x-2">
                     <Clock size={13} className="text-blue-600 shrink-0" />
                     <span>
-                      Khởi hành: <strong>{departureDate ? departureDate.toLocaleString('vi-VN') : 'N/A'}</strong>
+                      Khởi hành dự kiến: <strong>{departureDate ? departureDate.toLocaleString('vi-VN') : 'N/A'}</strong>
                     </span>
                   </div>
                   <div className="flex items-center space-x-2">

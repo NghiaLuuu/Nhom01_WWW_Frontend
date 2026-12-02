@@ -147,7 +147,7 @@ export const CancelTicketModal: React.FC<CancelTicketModalProps> = ({
               <span className="flex items-center space-x-1">
                 <Clock size={13} className="text-gray-400" />
                 <span>
-                  Khởi hành: <strong>{booking.trip?.departureTime ? new Date(booking.trip.departureTime).toLocaleString('vi-VN') : 'N/A'}</strong>
+                  Khởi hành dự kiến: <strong>{booking.trip?.departureTime ? new Date(booking.trip.departureTime).toLocaleString('vi-VN') : 'N/A'}</strong>
                 </span>
                 <span className="text-blue-600 font-medium">({hoursUntilDeparture}h nữa)</span>
               </span>

@@ -240,7 +240,7 @@ export const PublicAiTripShelf: React.FC<PublicAiTripShelfProps> = ({
                   {/* Departure Time */}
                   <div className="flex items-center gap-1.5 text-xs text-slate-400 mb-2">
                     <Clock size={13} className="text-slate-400" />
-                    <span>Xuất bến: {formatTime(trip.departureTime)}</span>
+                    <span>Khởi hành dự kiến: {formatTime(trip.departureTime)}</span>
                   </div>
 
                   {/* Vehicle Tag */}

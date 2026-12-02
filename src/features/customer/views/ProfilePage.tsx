@@ -551,7 +551,7 @@ export const ProfilePage: React.FC = () => {
                       <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-3 border-t border-slate-700 text-xs text-slate-300">
                         <div className="flex items-center gap-1.5">
                           <Clock size={14} className="text-amber-400" />
-                          <span>Khởi hành: <strong>{ticket.trip?.departureTime ? new Date(ticket.trip.departureTime).toLocaleString('vi-VN') : 'Dự kiến'}</strong></span>
+                          <span>Khởi hành dự kiến: <strong>{ticket.trip?.departureTime ? new Date(ticket.trip.departureTime).toLocaleString('vi-VN') : 'Dự kiến'}</strong></span>
                         </div>
                         <div className="flex items-center gap-1.5">
                           <Bus size={14} className="text-blue-400" />

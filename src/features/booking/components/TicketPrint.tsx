@@ -75,7 +75,7 @@ export const TicketPrint = forwardRef<HTMLDivElement, TicketPrintProps>(({ booki
             <div className="flex items-center space-x-1.5 text-xs font-bold text-blue-700">
               <Calendar size={15} />
               <span>
-                Ngày khởi hành: {depTime ? depTime.toLocaleDateString('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' }) : 'N/A'}
+                Khởi hành dự kiến: {depTime ? depTime.toLocaleDateString('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' }) : 'N/A'}
               </span>
             </div>
             <div className="flex items-center space-x-3 text-xs text-slate-500">
