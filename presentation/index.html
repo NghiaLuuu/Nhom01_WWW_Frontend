@@ -844,8 +844,11 @@
           </div>
         </div>
         <div class="diagram-legend">
-          <span><strong>4 Cụm thực thể chính:</strong> Tài khoản &amp; Phân quyền · Tuyến/Xe/Ghế/Chuyến · Đặt vé/Vé/Thanh toán/Hủy vé · Tracking/Gợi ý/Chatbot/AuditLog.</span>
-          <span class="tag navy">Click ảnh để phóng to 100%</span>
+          <span><strong>4 Cụm thực thể chính:</strong> Tài khoản &amp; Quyền · Tuyến/Xe/Ghế/Chuyến · Đặt vé/Vé/Thanh toán/Hủy · Tracking/Gợi ý/Chatbot.</span>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <span class="tag navy">Click ảnh: Cuộn chuột zoom 600% &amp; kéo xem</span>
+            <a href="./assets/diagrams/class_diagram.png" target="_blank" rel="noreferrer" class="hud-btn primary" style="text-decoration:none; padding:7px 14px; font-size:14px;">Mở file ảnh gốc ↗</a>
+          </div>
         </div>
       </div>
     </section>
@@ -1607,10 +1610,17 @@
     <div id="ov-grid" class="ov-grid"></div>
   </div>
 
-  <!-- Full-Viewport Edge-to-Edge Screenshot Lightbox -->
+  <!-- Full-Viewport Edge-to-Edge Interactive Zoom & Pan Lightbox -->
   <div id="lightbox" role="dialog" aria-label="Phóng to ảnh toàn màn hình">
-    <button type="button" class="lb-close" aria-label="Đóng ảnh">✕ Đóng (Esc)</button>
+    <button type="button" id="lb-close" class="lb-close" aria-label="Đóng ảnh">✕ Đóng (Esc)</button>
     <img id="lightbox-img" src="" alt="" />
+    <div class="lb-toolbar" onclick="event.stopPropagation()">
+      <button type="button" id="lb-zoom-out" class="lb-btn" title="Thu nhỏ">−</button>
+      <span id="lb-zoom-val" class="lb-zoom-val">100%</span>
+      <button type="button" id="lb-zoom-in" class="lb-btn" title="Phóng to">+</button>
+      <button type="button" id="lb-reset" class="lb-btn">Đặt lại</button>
+      <a id="lb-open-raw" href="#" target="_blank" rel="noreferrer" class="lb-btn">Mở file gốc ↗</a>
+    </div>
   </div>
 
   <!-- Help Modal (?) -->

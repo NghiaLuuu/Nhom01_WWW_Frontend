@@ -122,17 +122,102 @@
     });
   }
 
-  // Click-to-zoom lightbox on any screenshot
+  // Interactive Zoom & Pan Lightbox on any screenshot or diagram
+  const lbZoomVal = document.getElementById('lb-zoom-val');
+  const lbOpenRaw = document.getElementById('lb-open-raw');
+  const lbCloseBtn = document.getElementById('lb-close');
+  const lbZoomInBtn = document.getElementById('lb-zoom-in');
+  const lbZoomOutBtn = document.getElementById('lb-zoom-out');
+  const lbResetBtn = document.getElementById('lb-reset');
+
+  let lbScale = 1;
+  let lbX = 0;
+  let lbY = 0;
+  let lbDragging = false;
+  let lbStartX = 0;
+  let lbStartY = 0;
+
+  function applyLbTransform() {
+    if (lbScale <= 1) {
+      lbScale = 1;
+      lbX = 0;
+      lbY = 0;
+    }
+    lightboxImg.style.transform = `translate(${lbX}px, ${lbY}px) scale(${lbScale})`;
+    lightboxEl.classList.toggle('zoomed', lbScale > 1);
+    if (lbZoomVal) lbZoomVal.textContent = `${Math.round(lbScale * 100)}%`;
+  }
+
+  function setLbZoom(nextScale) {
+    lbScale = Math.max(1, Math.min(6, nextScale));
+    applyLbTransform();
+  }
+
+  function openLightbox(src, alt) {
+    lbScale = 1;
+    lbX = 0;
+    lbY = 0;
+    lightboxImg.src = src;
+    lightboxImg.alt = alt || '';
+    if (lbOpenRaw) lbOpenRaw.setAttribute('href', src);
+    applyLbTransform();
+    lightboxEl.classList.add('show');
+  }
+
+  function closeLightbox() {
+    lightboxEl.classList.remove('show', 'zoomed', 'dragging');
+    lbDragging = false;
+  }
+
   document.addEventListener('click', (e) => {
     const img = e.target.closest('.shot-body img');
     if (img) {
-      lightboxImg.src = img.src;
-      lightboxImg.alt = img.alt || '';
-      lightboxEl.classList.add('show');
+      openLightbox(img.getAttribute('src') || img.src, img.alt);
     }
   });
 
-  lightboxEl.addEventListener('click', () => lightboxEl.classList.remove('show'));
+  lbCloseBtn?.addEventListener('click', (e) => { e.stopPropagation(); closeLightbox(); });
+  lbZoomInBtn?.addEventListener('click', (e) => { e.stopPropagation(); setLbZoom(lbScale * 1.35); });
+  lbZoomOutBtn?.addEventListener('click', (e) => { e.stopPropagation(); setLbZoom(lbScale / 1.35); });
+  lbResetBtn?.addEventListener('click', (e) => { e.stopPropagation(); setLbZoom(1); });
+
+  lightboxEl.addEventListener('wheel', (e) => {
+    if (!lightboxEl.classList.contains('show')) return;
+    e.preventDefault();
+    const factor = e.deltaY < 0 ? 1.22 : 1 / 1.22;
+    setLbZoom(lbScale * factor);
+  }, { passive: false });
+
+  lightboxImg.addEventListener('dblclick', (e) => {
+    e.stopPropagation();
+    setLbZoom(lbScale > 1.2 ? 1 : 2.5);
+  });
+
+  lightboxImg.addEventListener('mousedown', (e) => {
+    if (lbScale <= 1) return;
+    e.preventDefault();
+    lbDragging = true;
+    lbStartX = e.clientX - lbX;
+    lbStartY = e.clientY - lbY;
+    lightboxEl.classList.add('dragging');
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (!lbDragging) return;
+    lbX = e.clientX - lbStartX;
+    lbY = e.clientY - lbStartY;
+    applyLbTransform();
+  });
+
+  window.addEventListener('mouseup', () => {
+    if (!lbDragging) return;
+    lbDragging = false;
+    lightboxEl.classList.remove('dragging');
+  });
+
+  lightboxEl.addEventListener('click', (e) => {
+    if (e.target === lightboxEl) closeLightbox();
+  });
   helpEl.addEventListener('click', () => helpEl.classList.remove('show'));
 
   function jumpToVideos() {
