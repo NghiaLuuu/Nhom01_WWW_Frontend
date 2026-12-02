@@ -154,41 +154,39 @@ export const BookingService = {
   },
 
   createMockPayment: async (data: TicketRequest) => {
-    // Attempt real backend booking first if available
-    if (data.seatIds?.length) {
-      try {
-        const res = await api.post('/bookings', {
-          tripId: data.tripId,
-          seatIds: data.seatIds
-        });
-        if (res.data?.success && res.data?.data) {
-          return {
-            success: true,
-            data: {
-              ...res.data.data,
-              bookingId: res.data.data.id ? `BKG-${res.data.data.id}` : `BKG-${Math.floor(100000 + Math.random() * 900000)}`,
-              ...data,
-              status: 'PAID'
-            }
-          };
-        }
-      } catch {
-        // Fallback to graceful payment completion
-      }
+    if (!data.seatIds?.length) {
+      throw new Error('Vui lòng chọn ít nhất một ghế ngồi hợp lệ trước khi thanh toán.');
     }
 
-    return new Promise<{ success: boolean; data: any }>((resolve) => {
-      setTimeout(() => {
-        resolve({ 
-          success: true, 
-          data: {
-            bookingId: `BKG-${Math.floor(100000 + Math.random() * 900000)}`,
-            ...data,
-            status: 'PAID'
-          }
-        });
-      }, 800);
+    // 1. Create real Booking + atomic Redis 5-min seat hold
+    const bookingRes = await api.post('/bookings', {
+      tripId: data.tripId,
+      seatIds: data.seatIds
     });
+    const booking = bookingRes.data?.data;
+    if (!bookingRes.data?.success || !booking?.id) {
+      throw new Error(bookingRes.data?.message || 'Không thể tạo đơn đặt vé.');
+    }
+
+    // 2. Confirm payment via backend webhook -> PAID + ZXing QR + SMTP confirmation email
+    const paymentRes = await api.post('/payments/webhook', {
+      bookingId: booking.id,
+      code: '00',
+      transactionId: `${(data.paymentMethod || 'VIETQR').toUpperCase()}-${Date.now()}`
+    });
+    const paymentInfo = paymentRes.data?.data;
+    if (!paymentRes.data?.success) {
+      throw new Error(paymentRes.data?.message || 'Xác nhận thanh toán không thành công.');
+    }
+
+    return {
+      success: true,
+      data: {
+        bookingId: booking.id as number,
+        booking,
+        paymentInfo
+      }
+    };
   },
 
   getPaymentByBookingId: async (bookingId: number): Promise<{ success: boolean; data: PaymentItem; message?: string }> => {

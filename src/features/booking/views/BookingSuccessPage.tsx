@@ -85,9 +85,16 @@ export const BookingSuccessPage: React.FC = () => {
         return;
       }
 
-      // Check if coming from internal flow (Instant test payment or passed state)
-      const passedBookingId = location.state?.bookingId || location.state?.booking?.id;
-      if (passedBookingId) {
+      // Check if coming from internal flow (Instant payment or passed state)
+      const rawPassedId =
+        location.state?.bookingId ??
+        location.state?.booking?.id ??
+        location.state?.bookingDetails?.id ??
+        location.state?.bookingDetails?.bookingId;
+      const passedBookingId = typeof rawPassedId === 'string'
+        ? parseInt(rawPassedId.replace(/^\D+/g, ''), 10)
+        : Number(rawPassedId);
+      if (passedBookingId && !isNaN(passedBookingId)) {
         setIsSuccess(location.state?.isSuccess ?? true);
         if (location.state?.paymentInfo) {
           setPaymentInfo(location.state.paymentInfo);

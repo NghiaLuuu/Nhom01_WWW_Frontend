@@ -114,29 +114,23 @@ export const CheckoutPage: React.FC = () => {
       };
 
       const res = await BookingService.createMockPayment(payload);
-      if (res.success) {
-        toast.success('Thanh toán thành công! Vé điện tử đã gửi về Email.');
-        navigate('/booking-success', { state: { bookingDetails: res.data || payload } });
+      if (res.success && res.data?.bookingId) {
+        toast.success('Thanh toán thành công! Vé điện tử đang được gửi về Email của bạn.');
+        navigate('/booking-success', {
+          state: {
+            bookingId: res.data.bookingId,
+            booking: res.data.booking,
+            paymentInfo: res.data.paymentInfo,
+            isSuccess: true,
+          },
+        });
         clearBooking();
+      } else {
+        toast.error('Thanh toán không thành công. Vui lòng thử lại.');
       }
-    } catch {
-      // In case of mock API or network hiccup, simulate graceful completion
-      toast.success('Thanh toán thành công (Mô phỏng an toàn)');
-      navigate('/booking-success', { 
-        state: { 
-          bookingDetails: {
-            tripId: activeTrip.id,
-            seats: activeSeats,
-            totalPrice: activeTrip.price * activeSeats.length,
-            customerName,
-            customerEmail,
-            customerPhone,
-            paymentMethod,
-            bookingCode: 'VX-' + Math.floor(100000 + Math.random() * 900000)
-          } 
-        } 
-      });
-      clearBooking();
+    } catch (err: any) {
+      const msg = err?.response?.data?.message || err?.message || 'Thanh toán không thành công. Vui lòng kiểm tra lại ghế trống và thử lại.';
+      toast.error(msg);
     } finally {
       setIsProcessing(false);
     }

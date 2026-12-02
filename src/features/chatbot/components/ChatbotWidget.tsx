@@ -452,7 +452,11 @@ export const ChatbotWidget: React.FC = () => {
           tripIds.push(match[1]);
         }
       }
-      replyText = replyText.replace(tagRegex, '').trim();
+      replyText = replyText
+        .replace(/^\s*[•\-*]\s*\[\[BOOK_TRIP_ID:\s*\d+\s*\]\]\s*$/gim, '')
+        .replace(tagRegex, '')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
 
       // Synchronize booking session state from backend
       if (resData.actionData) {
@@ -1492,7 +1496,7 @@ const BookingLookupCard: React.FC<{
                 <TicketIcon size={12} />
                 <span>Xem vé điện tử</span>
               </button>
-              {b.isCancellable && (
+              {(b.isCancellable ?? (b as unknown as { cancellable?: boolean }).cancellable) && (
                 <button
                   type="button"
                   onClick={() => onSelectBooking(b.bookingId)}
@@ -1504,7 +1508,7 @@ const BookingLookupCard: React.FC<{
                 </button>
               )}
             </div>
-            {!b.isCancellable && b.nonCancellableReason && (
+            {!(b.isCancellable ?? (b as unknown as { cancellable?: boolean }).cancellable) && b.nonCancellableReason && (
               <div className="mt-1.5 text-[10px] text-amber-700 bg-amber-50 p-1.5 rounded-lg border border-amber-200">
                 ℹ️ {b.nonCancellableReason}
               </div>
