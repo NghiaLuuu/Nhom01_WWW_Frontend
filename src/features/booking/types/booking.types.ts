@@ -69,6 +69,7 @@ export interface BookingItem {
   updatedAt?: string;
   holdExpired?: boolean;
   tickets?: TicketItem[];
+  ticketCount?: number;
   seats?: string[];
   pickupPoint?: string;
   dropoffPoint?: string;

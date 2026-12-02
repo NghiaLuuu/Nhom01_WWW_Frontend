@@ -48,7 +48,6 @@ export const TicketManagement: React.FC = () => {
   
   // Bookings state
   const [bookings, setBookings] = useState<BookingItem[]>([]);
-  const [ticketCounts, setTicketCounts] = useState<Record<number, number>>({});
   const [isLoadingBookings, setIsLoadingBookings] = useState(false);
   const [searchPhone, setSearchPhone] = useState('');
   const [searchTicketCode, setSearchTicketCode] = useState('');
@@ -97,25 +96,8 @@ export const TicketManagement: React.FC = () => {
         });
       }
       if (res.success && Array.isArray(res.data)) {
-        // The admin booking endpoint may return only one nested ticket even when
-        // the booking has multiple seats. Fetch the ticket lists for accurate counts.
-        const bookingTicketCounts = await Promise.all(
-          res.data.map(async (booking: BookingItem) => {
-            const fallbackCount = booking.tickets?.length || booking.seats?.length || 1;
-            try {
-              const ticketsRes = await BookingService.getTicketsByBookingId(booking.id);
-              return [booking.id, ticketsRes.success && Array.isArray(ticketsRes.data)
-                ? ticketsRes.data.length
-                : fallbackCount] as const;
-            } catch {
-              return [booking.id, fallbackCount] as const;
-            }
-          })
-        );
-        setTicketCounts(Object.fromEntries(bookingTicketCounts));
         setBookings(res.data);
       } else {
-        setTicketCounts({});
         setBookings([]);
       }
     } catch (error: any) {
@@ -907,7 +889,7 @@ export const TicketManagement: React.FC = () => {
                   <tbody className="divide-y divide-gray-50">
                     {paginatedBookings.map((booking) => {
                     const trip = booking.trip;
-                    const seatCount = ticketCounts[booking.id] || booking.tickets?.length || booking.seats?.length || 1;
+                    const seatCount = booking.ticketCount || booking.tickets?.length || booking.seats?.length || 1;
                     return (
                       <tr key={booking.id} className="hover:bg-gray-50/80 transition-colors">
                         <td className="py-3.5 px-4">
