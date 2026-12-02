@@ -55,7 +55,11 @@ function App() {
           <Route path="/" element={<PublicLayout />}>
             <Route index element={<LandingPage />} />
             <Route path="search" element={<SearchPage />} />
-            <Route path="checkout" element={<CheckoutPage />} />
+            <Route path="checkout" element={
+              <ProtectedRoute>
+                <CheckoutPage />
+              </ProtectedRoute>
+            } />
             <Route path="booking-success" element={<BookingSuccessPage />} />
             <Route path="about" element={<AboutPage />} />
             <Route path="achievements" element={<AchievementsPage />} />

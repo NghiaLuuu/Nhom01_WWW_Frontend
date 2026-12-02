@@ -37,9 +37,17 @@ const getSeatPositions = (busType: BusType, deck: SeatDeck, seatCount: number) =
     for (let row = 1; row <= 6; row++) {
       positions.push({ row, col: 1 }, { row, col: 3 }, { row, col: 5 });
     }
-    const lastRowSeatCount = deck === 'LOWER' ? 5 : 4;
+    const remaining = Math.max(0, seatCount - 18);
+    const lastRowSeatCount = remaining > 0 ? Math.min(5, remaining) : (deck === 'LOWER' ? 5 : 4);
     for (let col = 1; col <= lastRowSeatCount; col++) {
       positions.push({ row: 7, col });
+    }
+    if (remaining > 5) {
+      for (let i = 5; i < remaining; i++) {
+        const extraRow = 8 + Math.floor((i - 5) / 5);
+        const extraCol = ((i - 5) % 5) + 1;
+        positions.push({ row: extraRow, col: extraCol });
+      }
     }
   } else {
     for (let row = 1; row <= 5; row++) {
@@ -95,12 +103,18 @@ export const generateMockSeatData = (
 
 export const resolveBusType = (vehicleType?: string, capacity?: number): BusType => {
   const type = vehicleType?.toUpperCase() ?? '';
-  if (type.includes('SLEEPER_45') || type.includes('45') || capacity === 45) return 'SLEEPER_45';
+  if (capacity !== undefined) {
+    if (capacity >= 41) return 'SLEEPER_45';
+    if (capacity <= 24) return 'LIMOUSINE_24';
+    if (capacity <= 34) return 'LIMOUSINE_34';
+    return 'SLEEPER_40';
+  }
+  if (type.includes('SLEEPER_45') || type.includes('45')) return 'SLEEPER_45';
+  if (type.includes('24') || type.includes('22')) return 'LIMOUSINE_24';
+  if (type.includes('34')) return 'LIMOUSINE_34';
   if (type.includes('SLEEPER') || type.includes('GIƯỜNG') || type.includes('GIUONG')) {
     return 'SLEEPER_40';
   }
-  if (type.includes('24') || (capacity !== undefined && capacity <= 24)) return 'LIMOUSINE_24';
-  if (type.includes('34') || (capacity !== undefined && capacity <= 34)) return 'LIMOUSINE_34';
   if (type.includes('LIMOUSINE') || type.includes('LIMO')) return 'LIMOUSINE_34';
   return 'SLEEPER_40';
 };

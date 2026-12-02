@@ -90,10 +90,17 @@ export const SeatMap: React.FC<SeatMapProps> = ({
     </div>
   );
 
+  const busTypeLabel = useMemo(() => {
+    if (busType === 'LIMOUSINE_24' && layoutSeats.length > 0 && layoutSeats.length !== 24) {
+      return `Limousine VIP ${layoutSeats.length} phòng`;
+    }
+    return BUS_TYPE_LABELS[busType];
+  }, [busType, layoutSeats.length]);
+
   const renderDeck = (deck: SeatDeck) => {
     const deckSeats = layoutSeats.filter(seat => seat.deck === deck);
     const columns = getColumnCount(busType);
-    const rowCount = Math.max(busType === 'LIMOUSINE_24' ? 6 : 2, ...deckSeats.map(seat => seat.row));
+    const rowCount = Math.max(busType === 'LIMOUSINE_24' ? Math.ceil(deckSeats.length / 2) || 6 : 2, ...deckSeats.map(seat => seat.row));
     const byPosition = new Map(deckSeats.map(seat => [`${seat.row}-${seat.col}`, seat]));
     const aisleColumns = busType === 'LIMOUSINE_24' ? [] : [2, 4];
     const sleeperBenchRow = busType === 'SLEEPER_45' ? 7 : busType === 'SLEEPER_40' ? 6 : -1;
@@ -113,7 +120,7 @@ export const SeatMap: React.FC<SeatMapProps> = ({
               </span>
             </h4>
             <p className="mt-1 text-[11px] text-slate-400">
-              {deckSeats.length} vị trí · {BUS_TYPE_LABELS[busType]}
+              {deckSeats.length} vị trí · {busTypeLabel}
             </p>
           </div>
         </div>
@@ -128,7 +135,10 @@ export const SeatMap: React.FC<SeatMapProps> = ({
           {Array.from({ length: rowCount }, (_, rowIndex) => {
             const row = rowIndex + 1;
             const isSleeperBenchRow = row === sleeperBenchRow;
-            const isShortSleeperBench = busType === 'SLEEPER_45' && deck === 'UPPER' && isSleeperBenchRow;
+            const benchSeatsInRow = isSleeperBenchRow
+              ? deckSeats.filter(seat => seat.row === row).length
+              : 0;
+            const isShortSleeperBench = busType === 'SLEEPER_45' && isSleeperBenchRow && benchSeatsInRow === 4;
             return (
               <div
                 key={row}

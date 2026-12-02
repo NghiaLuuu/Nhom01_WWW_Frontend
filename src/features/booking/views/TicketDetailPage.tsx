@@ -493,12 +493,16 @@ export const TicketDetailPage: React.FC = () => {
                       </div>
                       <p className="font-extrabold text-gray-900 text-sm">
                         Ghế: <span className="text-blue-700">{t.seat?.seatName || t.seatNumber}</span>
-                        {t.seat?.floor && <span className="text-xs font-normal text-gray-500"> (Tầng {t.seat.floor})</span>}
+                        {(() => {
+                          const sName = String(t.seat?.seatName || t.seatNumber || '').trim().toUpperCase();
+                          const effFloor = sName.startsWith('B') ? 2 : sName.startsWith('A') ? 1 : t.seat?.floor;
+                          return effFloor ? <span className="text-xs font-normal text-gray-500"> (Tầng {effFloor})</span> : null;
+                        })()}
                       </p>
                     </div>
 
                     {/* Actions */}
-                    {booking?.status === 'PAID' && !isPast && t.status === 'ISSUED' && (
+                    {booking?.status === 'PAID' && !isPast && t.status === 'ISSUED' && !isCancelRequested && (
                       <div className="flex flex-col gap-1.5 shrink-0">
                         <button
                           onClick={() => setSelectedChangeSeatTicket(t)}
@@ -514,6 +518,11 @@ export const TicketDetailPage: React.FC = () => {
                           Hủy vé
                         </button>
                       </div>
+                    )}
+                    {isCancelRequested && t.status === 'ISSUED' && (
+                      <span className="px-2.5 py-1 rounded-xl bg-purple-50 text-purple-700 border border-purple-200 font-semibold text-[10px] shrink-0">
+                        Chờ duyệt hủy
+                      </span>
                     )}
                   </div>
                 ))}
@@ -538,24 +547,33 @@ export const TicketDetailPage: React.FC = () => {
               </div>
             </div>
 
-            {/* QR Graphic */}
-            <div className="bg-white p-3 rounded-2xl shadow-sm border border-blue-100 flex flex-col items-center flex-shrink-0">
-              <div className="w-32 h-32 bg-white rounded-xl p-1 flex items-center justify-center">
-                {getValidQrSrc(tickets[0]?.qrCode) ? (
-                  <img 
-                    src={getValidQrSrc(tickets[0]?.qrCode)!} 
-                    alt="Ticket QR Code" 
-                    className="w-full h-full object-contain rounded-lg"
-                  />
-                ) : (
-                  <div className="w-full h-full bg-gray-900 rounded-lg flex items-center justify-center">
-                    <QrCode size={80} className="text-white" />
+            {/* QR Graphic(s) */}
+            <div className={`grid gap-3 flex-shrink-0 ${tickets.length > 1 ? 'grid-cols-2' : 'grid-cols-1'}`}>
+              {(tickets.length > 0 ? tickets : [null]).map((t, idx) => (
+                <div key={t?.id || idx} className="bg-white p-2.5 rounded-2xl shadow-sm border border-blue-100 flex flex-col items-center">
+                  {t && (
+                    <span className="text-[10px] font-extrabold text-blue-700 mb-1">
+                      Ghế {t.seat?.seatName || t.seatNumber || `#${idx + 1}`}
+                    </span>
+                  )}
+                  <div className="w-28 h-28 bg-white rounded-xl p-1 flex items-center justify-center">
+                    {getValidQrSrc(t?.qrCode) ? (
+                      <img 
+                        src={getValidQrSrc(t?.qrCode)!} 
+                        alt={`Ticket QR Code ${t?.ticketCode || ''}`} 
+                        className="w-full h-full object-contain rounded-lg"
+                      />
+                    ) : (
+                      <div className="w-full h-full bg-gray-900 rounded-lg flex items-center justify-center">
+                        <QrCode size={72} className="text-white" />
+                      </div>
+                    )}
                   </div>
-                )}
-              </div>
-              <span className="text-[10px] font-mono font-bold text-gray-600 mt-1.5">
-                {tickets[0]?.ticketCode || `VX-${booking.id}`}
-              </span>
+                  <span className="text-[10px] font-mono font-bold text-gray-600 mt-1">
+                    {t?.ticketCode || `VX-${booking.id}`}
+                  </span>
+                </div>
+              ))}
             </div>
           </div>
 

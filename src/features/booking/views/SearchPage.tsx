@@ -19,14 +19,26 @@ import {
   Check
 } from 'lucide-react';
 import { dispatchTrackAction } from '../../../hooks/useUserTracker';
+import toast from 'react-hot-toast';
+
+const getLocalDateIso = (daysAhead = 0) => {
+  const d = new Date();
+  d.setDate(d.getDate() + daysAhead);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+};
 
 export const SearchPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
+  const todayIso = getLocalDateIso(0);
 
   const departureParam = searchParams.get('departure') || '';
   const arrivalParam = searchParams.get('arrival') || '';
   const dateParam = searchParams.get('date') || '';
   const tripIdParam = searchParams.get('tripId');
+  const isPastDateParam = Boolean(dateParam && /^\d{4}-\d{2}-\d{2}$/.test(dateParam) && dateParam < todayIso);
 
   // Input states for top search refinement bar
   const [departure, setDeparture] = useState(departureParam);
@@ -51,6 +63,11 @@ export const SearchPage: React.FC = () => {
 
   useEffect(() => {
     const fetchTrips = async () => {
+      if (!tripIdParam && isPastDateParam) {
+        setTrips([]);
+        setIsLoading(false);
+        return;
+      }
       setIsLoading(true);
       try {
         if (tripIdParam) {
@@ -75,11 +92,15 @@ export const SearchPage: React.FC = () => {
     };
 
     fetchTrips();
-  }, [departureParam, arrivalParam, dateParam, tripIdParam]);
+  }, [departureParam, arrivalParam, dateParam, tripIdParam, isPastDateParam]);
 
   // Handle Search Refinement submit
   const handleRefineSearch = (e: React.FormEvent) => {
     e.preventDefault();
+    if (date && date < todayIso) {
+      toast.error('Không thể tìm chuyến xe cho ngày trong quá khứ.');
+      return;
+    }
     dispatchTrackAction('REFINE_SEARCH', { departure, arrival, date });
     setSearchParams({
       departure: departure.trim(),
@@ -96,9 +117,7 @@ export const SearchPage: React.FC = () => {
 
   // Quick date selector (Today, Tomorrow, Day After)
   const setQuickDate = (daysAhead: number) => {
-    const d = new Date();
-    d.setDate(d.getDate() + daysAhead);
-    const dateStr = d.toISOString().split('T')[0];
+    const dateStr = getLocalDateIso(daysAhead);
     setDate(dateStr);
     setSearchParams({
       departure: departure.trim(),
@@ -181,6 +200,10 @@ export const SearchPage: React.FC = () => {
 
   const formatDateDisplay = (dateString: string) => {
     if (!dateString) return 'Tất cả các ngày';
+    const match = dateString.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (match) {
+      return `${match[3]}/${match[2]}/${match[1]}`;
+    }
     try {
       const d = new Date(dateString);
       return d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
@@ -241,7 +264,7 @@ export const SearchPage: React.FC = () => {
                 <Calendar size={16} />
               </div>
               <VietnameseDateInput 
-                
+                min={todayIso}
                 value={date}
                 onValueChange={setDate}
                 className="w-full pl-10 pr-3.5 py-2 bg-slate-800 border border-slate-700 focus:border-cyan-400 rounded-lg text-white text-xs sm:text-sm font-medium outline-none transition-colors"
@@ -486,14 +509,50 @@ export const SearchPage: React.FC = () => {
 
           {/* Right Column: Trip Cards List */}
           <section className="flex-1 min-w-0 w-full">
-            <SearchSmartSpotlight
-              trips={filteredAndSortedTrips}
-              isLoading={isLoading}
-              departureParam={departureParam}
-              arrivalParam={arrivalParam}
-            />
-            {filteredAndSortedTrips.length > 0 && (
-              <TripList trips={filteredAndSortedTrips} isLoading={isLoading} />
+            {isPastDateParam ? (
+              <div className="rounded-2xl bg-amber-500/10 border border-amber-500/30 p-6 text-center space-y-3">
+                <div className="text-amber-300 font-bold text-base">
+                  Ngày khởi hành ({formatDateDisplay(dateParam)}) đã ở trong quá khứ
+                </div>
+                <p className="text-sm text-slate-300">
+                  Hệ thống chỉ mở bán các chuyến xe từ hôm nay ({formatDateDisplay(todayIso)}) trở đi.
+                </p>
+                <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setQuickDate(0)}
+                    className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-colors cursor-pointer"
+                  >
+                    Xem chuyến hôm nay
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDate('');
+                      setSearchParams({
+                        departure: departure.trim(),
+                        arrival: arrival.trim(),
+                        date: ''
+                      });
+                    }}
+                    className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition-colors cursor-pointer"
+                  >
+                    Xem tất cả các ngày sắp tới
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <>
+                <SearchSmartSpotlight
+                  trips={filteredAndSortedTrips}
+                  isLoading={isLoading}
+                  departureParam={departureParam}
+                  arrivalParam={arrivalParam}
+                />
+                {filteredAndSortedTrips.length > 0 && (
+                  <TripList trips={filteredAndSortedTrips} isLoading={isLoading} />
+                )}
+              </>
             )}
           </section>
 

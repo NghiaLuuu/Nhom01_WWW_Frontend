@@ -169,30 +169,66 @@ export const VehicleSeatsModal: React.FC<VehicleSeatsModalProps> = ({
               </p>
             </div>
           ) : (
-            <div className="space-y-4">
-              <div className="flex items-center justify-between text-xs text-gray-500">
-                <span className="font-bold">Danh sách {seats.length} vị trí ghế:</span>
-                <span className="text-[11px] text-emerald-600 font-bold bg-emerald-50 px-2.5 py-0.5 rounded-full">
-                  Đã cấu hình hợp lệ
-                </span>
-              </div>
+            (() => {
+              const getEffectiveFloor = (seat: SeatItem): 1 | 2 => {
+                const name = String(seat.seatName || '').trim().toUpperCase();
+                if (name.startsWith('B')) return 2;
+                if (name.startsWith('A')) return 1;
+                return seat.floor === 2 ? 2 : 1;
+              };
+              const sortBySeatNumber = (a: SeatItem, b: SeatItem) => {
+                const numA = Number(String(a.seatName || '').match(/\d+/)?.[0] ?? 0);
+                const numB = Number(String(b.seatName || '').match(/\d+/)?.[0] ?? 0);
+                return numA - numB || String(a.seatName || '').localeCompare(String(b.seatName || ''));
+              };
+              const floor1Seats = seats.filter(s => getEffectiveFloor(s) === 1).sort(sortBySeatNumber);
+              const floor2Seats = seats.filter(s => getEffectiveFloor(s) === 2).sort(sortBySeatNumber);
+              const decks = [
+                ...(floor1Seats.length > 0 ? [{ floor: 1 as const, title: 'Tầng 1 (Tầng dưới)', badge: 'A', items: floor1Seats }] : []),
+                ...(floor2Seats.length > 0 ? [{ floor: 2 as const, title: 'Tầng 2 (Tầng trên)', badge: 'B', items: floor2Seats }] : []),
+              ];
 
-              <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2.5 p-3 bg-gray-50 rounded-2xl border border-gray-200">
-                {seats.map(seat => (
-                  <div
-                    key={seat.id}
-                    className="p-2 rounded-xl bg-white border border-gray-200 text-center shadow-2xs"
-                  >
-                    <span className="text-[10px] text-gray-400 block">
-                      {seat.floor ? `Tầng ${seat.floor}` : 'Chỗ'}
+              return (
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between text-xs text-gray-500">
+                    <span className="font-bold">
+                      Danh sách {seats.length} vị trí ghế ({decks.length} tầng):
                     </span>
-                    <span className="text-xs font-black text-gray-900 block">
-                      {seat.seatName}
+                    <span className="text-[11px] text-emerald-600 font-bold bg-emerald-50 px-2.5 py-0.5 rounded-full">
+                      Đã cấu hình hợp lệ
                     </span>
                   </div>
-                ))}
-              </div>
-            </div>
+
+                  <div className={`grid gap-4 ${decks.length > 1 ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1'}`}>
+                    {decks.map(deck => (
+                      <div key={deck.floor} className="p-3.5 bg-gray-50 rounded-2xl border border-gray-200 space-y-3">
+                        <div className="flex items-center justify-between border-b border-gray-200 pb-2">
+                          <span className="text-xs font-extrabold text-slate-800">{deck.title}</span>
+                          <span className="text-[11px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">
+                            {deck.items.length} ghế
+                          </span>
+                        </div>
+                        <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                          {deck.items.map(seat => (
+                            <div
+                              key={seat.id}
+                              className="p-2 rounded-xl bg-white border border-gray-200 text-center shadow-2xs"
+                            >
+                              <span className="text-[10px] text-gray-400 block">
+                                Tầng {deck.floor}
+                              </span>
+                              <span className="text-xs font-black text-gray-900 block">
+                                {seat.seatName}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              );
+            })()
           )}
         </div>
       </div>

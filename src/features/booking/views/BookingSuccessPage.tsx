@@ -265,27 +265,52 @@ export const BookingSuccessPage: React.FC = () => {
               </div>
             </div>
             
-            {/* Right: Official QR Code, styled consistently with the e-ticket */}
+            {/* Right: Official QR Code(s), styled consistently with the e-ticket */}
             <div className="flex flex-col items-center justify-center md:border-l border-gray-100 md:pl-8 space-y-3">
-              <div className="w-40 bg-white p-2 rounded-xl border-2 border-slate-800 flex flex-col items-center justify-center">
-                {getValidQrSrc(tickets[0]?.qrCode) ? (
-                  <img 
-                    src={getValidQrSrc(tickets[0]?.qrCode)!} 
-                    alt="Ticket QR Code" 
-                    className="w-28 h-28 object-contain"
-                  />
-                ) : (
+              {tickets.length > 0 ? (
+                <div className={`grid gap-3 ${tickets.length > 1 ? 'grid-cols-2' : 'grid-cols-1'}`}>
+                  {tickets.map((t, idx) => (
+                    <div
+                      key={t.id || idx}
+                      className="w-36 bg-white p-2 rounded-xl border-2 border-slate-800 flex flex-col items-center justify-center"
+                    >
+                      <span className="text-[10px] font-extrabold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full mb-1">
+                        Ghế {t.seat?.seatName || t.seatNumber || `#${idx + 1}`}
+                      </span>
+                      {getValidQrSrc(t.qrCode) ? (
+                        <img 
+                          src={getValidQrSrc(t.qrCode)!} 
+                          alt={`Ticket QR Code ${t.ticketCode || ''}`} 
+                          className="w-24 h-24 object-contain"
+                        />
+                      ) : (
+                        <div className="flex flex-col items-center justify-center text-center p-2 h-24">
+                          <Loader2 size={24} className="animate-spin text-blue-600" />
+                          <span className="text-[9px] text-gray-500 mt-1">Đang tải QR...</span>
+                        </div>
+                      )}
+                      <span className="text-[9px] font-mono font-bold text-slate-700 mt-1 break-all text-center">
+                        *{t.ticketCode || `VX${booking?.id}`}*
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="w-40 bg-white p-2 rounded-xl border-2 border-slate-800 flex flex-col items-center justify-center">
                   <div className="flex flex-col items-center justify-center text-center p-2">
                     <Loader2 size={32} className="animate-spin text-blue-600" />
                     <span className="text-[10px] text-gray-500 mt-2">Đang tải mã QR chính thức...</span>
                   </div>
-                )}
-                <span className="text-[10px] font-mono font-bold text-slate-700 mt-1">
-                  *{tickets[0]?.ticketCode || `VX${booking?.id}`}*
-                </span>
-              </div>
+                  <span className="text-[10px] font-mono font-bold text-slate-700 mt-1">
+                    *VX{booking?.id}*
+                  </span>
+                </div>
+              )}
               <p className="text-[11px] text-gray-500 text-center leading-relaxed">
-                Mã QR soát vé chính thức<br/>
+                {tickets.length > 1
+                  ? `${tickets.length} mã QR soát vé chính thức`
+                  : 'Mã QR soát vé chính thức'}
+                <br/>
                 <span className="text-blue-600 font-semibold">Xuất trình khi lên xe</span>
               </p>
             </div>

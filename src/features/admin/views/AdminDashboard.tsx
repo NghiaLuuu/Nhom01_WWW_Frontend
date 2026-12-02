@@ -47,13 +47,14 @@ export const AdminDashboard: React.FC = () => {
   const { user } = useAuthStore();
   const userRoles = user?.roles || [];
 
-  const canViewTrips = hasAnyPermission(userRoles, ['TRIP_VIEW', 'TRIP_MANAGE', 'TICKET_VIEW', 'TICKET_MANAGE', 'MANAGE_TICKET']);
-  const canViewVehicles = hasAnyPermission(userRoles, ['VEHICLE_VIEW', 'VEHICLE_MANAGE', 'TRIP_VIEW', 'TRIP_MANAGE']);
-  const canViewTickets = hasAnyPermission(userRoles, ['TICKET_VIEW', 'TICKET_MANAGE', 'MANAGE_TICKET']);
-  const canViewReports = hasAnyPermission(userRoles, ['REPORT_VIEW', 'VIEW_STATISTICS']);
+  const canViewTrips = hasAnyPermission(userRoles, ['TRIP_VIEW', 'TRIP_MANAGE', 'TRIP_CREATE', 'TRIP_UPDATE', 'TRIP_DELETE', 'TICKET_VIEW', 'TICKET_MANAGE', 'MANAGE_TICKET']);
+  const canViewVehicles = hasAnyPermission(userRoles, ['VEHICLE_VIEW', 'VEHICLE_MANAGE', 'VEHICLE_CREATE', 'VEHICLE_UPDATE', 'VEHICLE_DELETE']);
+  const canViewRoutes = hasAnyPermission(userRoles, ['ROUTE_VIEW', 'ROUTE_MANAGE', 'ROUTE_CREATE', 'ROUTE_UPDATE', 'ROUTE_DELETE']);
+  const canViewTickets = hasAnyPermission(userRoles, ['TICKET_VIEW', 'TICKET_MANAGE', 'MANAGE_TICKET', 'TICKET_CREATE', 'TICKET_UPDATE', 'TICKET_DELETE']);
+  const canViewReports = hasAnyPermission(userRoles, ['REPORT_VIEW', 'REPORT_EXPORT', 'VIEW_STATISTICS']);
   const canViewAudit = hasAnyPermission(userRoles, ['AUDIT_VIEW']);
   const canViewTracking = hasAnyPermission(userRoles, ['TRACKING_VIEW']);
-  const canViewUsers = hasAnyPermission(userRoles, ['STAFF_VIEW', 'STAFF_MANAGE', 'CUSTOMER_VIEW', 'CUSTOMER_MANAGE']);
+  const canViewUsers = hasAnyPermission(userRoles, ['STAFF_VIEW', 'STAFF_MANAGE', 'STAFF_CREATE', 'STAFF_UPDATE', 'STAFF_DELETE', 'CUSTOMER_VIEW', 'CUSTOMER_MANAGE', 'CUSTOMER_UPDATE', 'CUSTOMER_DELETE']);
 
   const [trips, setTrips] = useState<Trip[]>([]);
   const [routes, setRoutes] = useState<Route[]>([]);
@@ -182,10 +183,15 @@ export const AdminDashboard: React.FC = () => {
     }
   };
 
+  const normalizeTripStatus = (status?: string) => {
+    const normalized = String(status || 'PENDING').toUpperCase();
+    return normalized === 'SCHEDULED' ? 'PENDING' : normalized;
+  };
+
   const tripStats = useMemo(() => {
-    const running = trips.filter((t) => t.status === 'RUNNING').length;
-    const pending = trips.filter((t) => t.status === 'PENDING').length;
-    const completed = trips.filter((t) => t.status === 'COMPLETED').length;
+    const running = trips.filter((t) => normalizeTripStatus(t.status) === 'RUNNING').length;
+    const pending = trips.filter((t) => normalizeTripStatus(t.status) === 'PENDING').length;
+    const completed = trips.filter((t) => normalizeTripStatus(t.status) === 'COMPLETED').length;
     return { total: trips.length, running, pending, completed };
   }, [trips]);
 
@@ -203,7 +209,10 @@ export const AdminDashboard: React.FC = () => {
 
   const upcomingTrips = useMemo(() => {
     return trips
-      .filter((t) => t.status === 'PENDING' || t.status === 'RUNNING')
+      .filter((t) => {
+        const st = normalizeTripStatus(t.status);
+        return st === 'PENDING' || st === 'RUNNING';
+      })
       .slice()
       .sort((a, b) => new Date(a.departureTime).getTime() - new Date(b.departureTime).getTime())
       .slice(0, 5);
@@ -239,7 +248,7 @@ export const AdminDashboard: React.FC = () => {
         badge: `${pendingCancelCount} chờ duyệt`,
       },
       {
-        show: true,
+        show: canViewRoutes,
         title: 'Tuyến Đường',
         desc: 'Quản lý điểm đi, điểm đến, cự ly và giá vé cơ bản',
         icon: MapPin,
@@ -249,7 +258,7 @@ export const AdminDashboard: React.FC = () => {
       },
       {
         show: canViewVehicles,
-        title: 'Xe & Sơ Đồ Ghế',
+        title: 'Quản Lý Xe',
         desc: 'Quản lý danh sách xe, biển số và cấu hình ghế ngồi',
         icon: Car,
         path: '/admin/vehicles',

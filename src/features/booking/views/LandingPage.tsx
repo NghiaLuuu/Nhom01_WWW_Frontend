@@ -24,9 +24,19 @@ import { PersonalizedDiscoveryShelf } from '../components/PersonalizedDiscoveryS
 import { LocationPermissionModal } from '../components/LocationPermissionModal';
 import { geolocationService, type UserLocationResult } from '../../../services/geolocation.service';
 import { dispatchTrackAction } from '../../../hooks/useUserTracker';
+import toast from 'react-hot-toast';
+
+const getLocalTodayIso = () => {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+};
 
 export const LandingPage: React.FC = () => {
   const navigate = useNavigate();
+  const todayIso = getLocalTodayIso();
   const [, setUserLocation] = useState<UserLocationResult | null>(geolocationService.getStoredLocation());
   const [departure, setDeparture] = useState(() => {
     const loc = geolocationService.getStoredLocation();
@@ -65,6 +75,10 @@ export const LandingPage: React.FC = () => {
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
+    if (date.trim() && date.trim() < todayIso) {
+      toast.error('Ngày khởi hành không được ở trong quá khứ.');
+      return;
+    }
     dispatchTrackAction('HOME_HERO_SEARCH', { departure, arrival, date });
 
     const params = new URLSearchParams();
@@ -212,7 +226,7 @@ export const LandingPage: React.FC = () => {
                     <div className="relative">
                       <Calendar size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                       <VietnameseDateInput 
-                        
+                        min={todayIso}
                         value={date}
                         onValueChange={setDate}
                         className="w-full pl-10 pr-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-lg text-white text-sm focus:border-cyan-400 outline-none transition-colors"
@@ -522,7 +536,7 @@ export const LandingPage: React.FC = () => {
                 <div className="relative">
                   <Calendar size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                   <VietnameseDateInput 
-                    
+                    min={todayIso}
                     required
                     value={date}
                     onValueChange={setDate}

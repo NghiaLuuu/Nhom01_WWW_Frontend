@@ -148,8 +148,7 @@ export const CheckoutPage: React.FC = () => {
   };
 
   const originalTotal = activeTrip.price * activeSeats.length;
-  const discountTotal = 20000; // Early bird / AI member discount
-  const finalTotal = Math.max(0, originalTotal - discountTotal);
+  const finalTotal = originalTotal;
 
   return (
     <div className="min-h-screen bg-[#0b1120] text-slate-100 font-sans pb-28 pt-8">
@@ -534,10 +533,6 @@ export const CheckoutPage: React.FC = () => {
                 <div className="flex justify-between text-slate-300">
                   <span>Giá vé ({activeSeats.length} chỗ):</span>
                   <span className="font-mono text-white">{formatCurrency(originalTotal)}</span>
-                </div>
-                <div className="flex justify-between text-slate-300">
-                  <span>Ưu đãi thành viên:</span>
-                  <span className="font-mono text-emerald-400">-{formatCurrency(discountTotal)}</span>
                 </div>
                 <div className="flex justify-between text-slate-300">
                   <span>Phí dịch vụ & Bảo hiểm:</span>

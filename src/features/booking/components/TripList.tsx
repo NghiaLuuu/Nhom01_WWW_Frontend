@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { type Trip } from '../../admin/api/trip.service';
 import { BookingService, type Seat } from '../api/booking.service';
 import { useBookingStore } from '../../../store/useBookingStore';
+import { useAuthStore } from '../../../store/useAuthStore';
 import { SeatMap } from './SeatMap';
 import { resolveBusType, type SeatItem } from '../utils/seatMap';
 import { useNavigate } from 'react-router-dom';
@@ -116,6 +117,13 @@ export const TripList: React.FC<TripListProps> = ({ trips, isLoading }) => {
     }
     if (selectedSeatSummary.seats.length !== selectedSeats.length) {
       toast.error('Không thể xác nhận danh sách ghế đã chọn, vui lòng chọn lại');
+      return;
+    }
+
+    const { isAuthenticated, accessToken, refreshToken } = useAuthStore.getState();
+    if (!isAuthenticated || !accessToken || !refreshToken) {
+      toast.error('Vui lòng đăng nhập để tiếp tục thanh toán.');
+      navigate('/login', { state: { from: { pathname: '/checkout' } } });
       return;
     }
 
