@@ -28,6 +28,12 @@ import {
   Activity
 } from 'lucide-react';
 
+const normalizeTripStatus = (raw?: string | null): 'PENDING' | 'RUNNING' | 'COMPLETED' | 'CANCELLED' => {
+  const s = (raw || '').trim().toUpperCase();
+  if (s === 'RUNNING' || s === 'COMPLETED' || s === 'CANCELLED') return s;
+  return 'PENDING';
+};
+
 export const TripManagement: React.FC = () => {
   const { confirm } = useModal();
   const { user: currentUser } = useAuthStore();
@@ -103,7 +109,7 @@ export const TripManagement: React.FC = () => {
     const formattedDate = trip.departureTime ? trip.departureTime.slice(0, 16) : '';
     setDepartureTime(formattedDate);
     setPrice(trip.price.toString());
-    setStatus(trip.status || 'PENDING');
+    setStatus(normalizeTripStatus(trip.status));
     setIsModalOpen(true);
   };
 
@@ -125,7 +131,7 @@ export const TripManagement: React.FC = () => {
         vehicleId: Number(vehicleId),
         departureTime: formattedDepartureTime,
         price: Number(price),
-        status
+        status: normalizeTripStatus(status)
       };
 
       if (editingTrip) {
@@ -175,7 +181,7 @@ export const TripManagement: React.FC = () => {
       const routeStr = t.route ? `${t.route.departureLocation || ''} ${t.route.arrivalLocation || ''}`.toLowerCase() : '';
       const plateStr = t.vehicle ? (t.vehicle.licensePlate || '').toLowerCase() : '';
       const matchSearch = !q || routeStr.includes(q) || plateStr.includes(q) || String(t.id).includes(q);
-      const matchStatus = statusFilter === 'ALL' || t.status === statusFilter;
+      const matchStatus = statusFilter === 'ALL' || normalizeTripStatus(t.status) === statusFilter;
       const matchRoute = routeFilter === 'ALL' || String(t.route?.id || '') === routeFilter;
       let matchDate = true;
       if (fromDate || toDate) {
@@ -195,9 +201,9 @@ export const TripManagement: React.FC = () => {
   // Metric stats
   const stats = useMemo(() => {
     const total = trips.length;
-    const running = trips.filter(t => t.status === 'RUNNING').length;
-    const pending = trips.filter(t => t.status === 'PENDING').length;
-    const completed = trips.filter(t => t.status === 'COMPLETED').length;
+    const running = trips.filter(t => normalizeTripStatus(t.status) === 'RUNNING').length;
+    const pending = trips.filter(t => normalizeTripStatus(t.status) === 'PENDING').length;
+    const completed = trips.filter(t => normalizeTripStatus(t.status) === 'COMPLETED').length;
     return { total, running, pending, completed };
   }, [trips]);
 
