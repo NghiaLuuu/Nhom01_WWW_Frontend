@@ -29,7 +29,7 @@ export const PublicLayout: React.FC = () => {
         <Outlet />
       </main>
       <Footer />
-      <ChatbotWidget />
+      {isAuthenticated && <ChatbotWidget />}
     </div>
   );
 };
