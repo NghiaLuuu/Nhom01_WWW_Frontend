@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Thuyết Trình Hệ Thống Đặt Vé Xe Khách VEXE — Nhóm 01</title>
+  <title>Báo Cáo Đồ Án — Hệ Thống Đặt Vé Xe Khách Trực Tuyến VEXE (Nhóm 01)</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚌</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,206 +17,1193 @@
   <main id="deck">
 
     <!-- =================================================================== -->
-    <!-- SLIDE 01: TRANG BÌA (Asymmetric Swiss Editorial Cover)              -->
+    <!-- SLIDE 01: TRANG BÌA HỌC THUẬT (IUH — Theo bố cục Slide 1 mẫu 022)    -->
     <!-- =================================================================== -->
-    <section class="slide hero" data-sec="Mở đầu" data-title="Hệ Thống Đặt Vé Xe Khách VEXE"
-      data-notes="<b>Thời lượng ~45 giây:</b> Chào thầy/cô và các bạn. Hôm nay em đại diện Nhóm 01 trình bày hệ thống đặt vé xe khách trực tuyến <b>VEXE</b>. Thay vì nói dàn trải, em đi theo 3 phần chính: trước hết là <b>trải nghiệm đặt vé từ lúc tìm chuyến đến lúc nhận vé QR</b>; sau đó đi sâu vào hai điểm kỹ thuật trọng tâm là <b>Vector AI + Chatbot</b> và <b>Tracking hành vi + Gợi ý chuyến xe cá nhân hóa</b>; cuối cùng em lướt nhanh phần quản trị nhà xe.">
-      <div class="hero-grid">
+    <section class="slide cover" data-sec="Trang bìa" data-title="VEXE — Hệ Thống Đặt Vé Xe Khách Trực Tuyến Thông Minh"
+      data-notes="<b>Lời mở đầu (~30 giây):</b> Kính chào cô Đặng Thị Thu Hà cùng các bạn. Em đại diện <b>Nhóm 01</b> xin trình bày báo cáo đồ án môn Lập trình WWW (Java) với đề tài: <b>VEXE — Hệ thống Đặt vé xe khách trực tuyến thông minh</b>.">
+      <div class="cover-top">
+        <div class="uni-block">
+          <span class="uni-ministry">Bộ Công Thương</span>
+          <span class="uni-name">TRƯỜNG ĐẠI HỌC CÔNG NGHIỆP TP. HỒ CHÍ MINH</span>
+          <span class="uni-faculty">Khoa Công Nghệ Thông Tin · Ngành Kỹ Thuật Phần Mềm</span>
+        </div>
+        <div class="course-badge">
+          <strong>ĐỒ ÁN MÔN HỌC: LẬP TRÌNH WWW (JAVA)</strong>
+          <span>NHÓM 01 · TP. HỒ CHÍ MINH, 12 / 2026</span>
+        </div>
+      </div>
+
+      <div class="cover-main">
         <div>
-          <p class="kicker"><span class="dot"></span>Đồ Án Lập Trình WWW (Java) · Nhóm 01</p>
-          <h1 style="margin-top: 18px;">Hệ Thống Đặt Vé Xe Khách<br />Trực Tuyến VEXE</h1>
-          <p class="hero-sub">
-            Giải quyết trọn vẹn bài toán <strong>đặt vé chống trùng ghế</strong>,
-            <strong>tư vấn &amp; đặt vé bằng Vector AI</strong> và
-            <strong>gợi ý chuyến xe dựa trên hành vi thực tế</strong> của từng hành khách.
+          <span class="cover-label">Đề tài đồ án</span>
+          <h1 class="cover-title">
+            <span class="cover-brand">VEXE</span><br />
+            Hệ Thống Đặt Vé Xe Khách Trực Tuyến Thông Minh
+          </h1>
+          <p class="cover-desc">
+            Nền tảng số hóa trọn vẹn hoạt động đặt vé, giữ chỗ chống trùng bằng <strong>Redis</strong>,
+            thanh toán <strong>VNPay</strong>, phát hành <strong>vé điện tử QR &amp; Email tự động</strong>,
+            tích hợp <strong>Trợ lý AI Chatbot (pgvector RAG)</strong> và <strong>Gợi ý chuyến xe cá nhân hóa</strong>.
           </p>
-          <div class="tags" style="margin-top: 24px;">
-            <span class="tag acc">Luồng đặt vé &amp; Giữ chỗ Redis</span>
-            <span class="tag ok">Vector AI (pgvector) &amp; Chatbot</span>
-            <span class="tag warn">Tracking &amp; Gợi ý 6 nhóm khách</span>
+          <div class="cover-highlights">
+            <span class="tag navy">Spring Boot 4 · Java 17</span>
+            <span class="tag steel">React 19 · TypeScript</span>
+            <span class="tag navy">PostgreSQL + pgvector</span>
+            <span class="tag steel">Redis Lock · VNPay · OpenAI</span>
           </div>
         </div>
 
-        <div class="shot-stage">
-          <div class="shot-frame hero-shot">
+        <div class="cover-card">
+          <h3>Thông tin thực hiện</h3>
+          <div class="advisor-box">
+            <span>Giảng viên hướng dẫn</span>
+            <strong>ThS. Đặng Thị Thu Hà</strong>
+          </div>
+          <ul class="member-list">
+            <li><span><span class="m-name">Lưu Trung Nghĩa</span><span class="m-role">(Nhóm trưởng)</span></span><span class="m-id">21058181</span></li>
+            <li><span class="m-name">Nguyễn Minh Hoàng</span><span class="m-id">22659081</span></li>
+            <li><span class="m-name">Võ Ngọc Thúy Vy</span><span class="m-id">22653241</span></li>
+            <li><span class="m-name">Triệu Quốc An</span><span class="m-id">21048321</span></li>
+            <li><span class="m-name">Trần Bảo Xuyên</span><span class="m-id">21078421</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cover-foot">
+        <span>Trường ĐH Công nghiệp TP.HCM (IUH) · Khoa CNTT</span>
+        <span>Bấm <strong>→</strong> để chuyển slide · <strong>G</strong> mở mục lục · <strong>V</strong> mở Video Demo</span>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 02: NỘI DUNG TRÌNH BÀY (5 Phần lớn — Giống Slide 2 mẫu 022)    -->
+    <!-- =================================================================== -->
+    <section class="slide" data-sec="Nội dung" data-title="Nội Dung Trình Bày (5 Phần)"
+      data-notes="<b>Thời lượng ~20 giây:</b> Bài báo cáo của nhóm gồm 5 phần chính: (1) Mục tiêu đề tài, (2) Cơ sở lý thuyết &amp; công nghệ sử dụng, (3) Phân tích &amp; thiết kế hệ thống kèm các sơ đồ UML, kiến trúc và luồng AI, (4) Hiện thực ứng dụng &amp; Demo thực tế, và (5) Tổng kết kết quả, hạn chế và hướng phát triển.">
+      <div class="slide-head">
+        <div class="head-row">
+          <p class="kicker"><span class="dot"></span>Tổng quan báo cáo</p>
+          <span class="slide-tag">5 Nội dung trọng tâm</span>
+        </div>
+        <h2>Nội Dung Trình Bày</h2>
+      </div>
+
+      <div class="body">
+        <div class="toc-grid">
+          <div class="toc-card">
+            <div class="toc-num">1</div>
+            <h3>Mục tiêu đề tài</h3>
+            <ul>
+              <li>Bài toán thực tế ngành vận tải khách</li>
+              <li>Mục tiêu số hóa đặt vé &amp; vận hành</li>
+              <li>Đảm bảo đồng thời &amp; bảo mật dữ liệu</li>
+            </ul>
+            <div class="toc-foot">Slide 03</div>
+          </div>
+
+          <div class="toc-card">
+            <div class="toc-num">2</div>
+            <h3>Cơ sở lý thuyết &amp; Công nghệ</h3>
+            <ul>
+              <li>Kiến trúc Web RESTful + JWT RBAC</li>
+              <li>Redis TTL Lock &amp; pgvector HNSW</li>
+              <li>Spring AI (RAG + Tool Calling)</li>
+            </ul>
+            <div class="toc-foot">Slide 04</div>
+          </div>
+
+          <div class="toc-card featured">
+            <div class="toc-num">3</div>
+            <h3>Phân tích &amp; Thiết kế hệ thống</h3>
+            <ul>
+              <li>3.1 Yêu cầu chức năng (4 vai trò)</li>
+              <li>3.2 Yêu cầu phi chức năng</li>
+              <li>3.3 Sơ đồ Use Case, Class, Kiến trúc &amp; Luồng AI</li>
+            </ul>
+            <div class="toc-foot">Slide 05 – 13</div>
+          </div>
+
+          <div class="toc-card featured">
+            <div class="toc-num">4</div>
+            <h3>Hiện thực ứng dụng</h3>
+            <ul>
+              <li>Đặt vé, Giữ ghế Redis, QR &amp; Email</li>
+              <li>AI Chatbot RAG &amp; Bảo mật 3 lớp</li>
+              <li>Tracking, Gợi ý AI &amp; Quản trị</li>
+            </ul>
+            <div class="toc-foot">Slide 14 – 18</div>
+          </div>
+
+          <div class="toc-card">
+            <div class="toc-num">5</div>
+            <h3>Tổng kết</h3>
+            <ul>
+              <li>5.1 Kết quả đạt được &amp; Kiểm thử</li>
+              <li>5.2 Hạn chế tồn tại</li>
+              <li>5.3 Hướng phát triển</li>
+            </ul>
+            <div class="toc-foot">Slide 19 – 22</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 03: 1. MỤC TIÊU ĐỀ TÀI (Giống Slide 3 mẫu 022)                 -->
+    <!-- =================================================================== -->
+    <section class="slide" data-sec="1. Mục tiêu đề tài" data-title="1. Mục Tiêu Đề Tài"
+      data-notes="<b>Thời lượng ~45 giây:</b> Đề tài hướng tới xây dựng một hệ thống thông minh để số hóa hoàn toàn nghiệp vụ bán vé xe khách: giúp hành khách tìm chuyến, chọn ghế trực quan, thanh toán nhanh không sợ trùng ghế; tích hợp AI hỗ trợ đặt/hủy vé và gợi ý chuyến phù hợp; đồng thời giúp nhà xe quản lý đội xe, soát vé QR và kiểm soát doanh thu minh bạch.">
+      <div class="slide-head">
+        <div class="head-row">
+          <p class="kicker"><span class="dot"></span>Phần 1 · Đặt vấn đề</p>
+          <span class="slide-tag">Mục tiêu cốt lõi</span>
+        </div>
+        <h2>1. Mục Tiêu Đề Tài</h2>
+      </div>
+
+      <div class="body">
+        <div class="callout">
+          Phát triển hệ thống đặt vé xe khách trực tuyến thông minh <strong>VEXE</strong> nhằm <strong>số hóa toàn diện hoạt động vận hành nhà xe</strong>, tối ưu quy trình quản lý nội bộ và nâng cao trải nghiệm đặt vé cá nhân hóa cho hành khách.
+        </div>
+
+        <div class="grid-2">
+          <div class="card top-navy">
+            <span class="card-kicker">Mục tiêu 01 · Trải nghiệm hành khách</span>
+            <h3>Đặt vé thuận tiện &amp; Chống trùng ghế</h3>
+            <ul class="check-list">
+              <li><span class="ic-dot">✓</span><span>Tra cứu nhanh chuyến xe, xem sơ đồ ghế 2 tầng trực quan theo thời gian thực.</span></li>
+              <li><span class="ic-dot">✓</span><span>Giữ chỗ nguyên tử trong <strong>5 phút bằng Redis</strong>, loại bỏ hoàn toàn tình trạng bán trùng ghế.</span></li>
+              <li><span class="ic-dot">✓</span><span>Thanh toán trực tuyến, xuất <strong>thẻ lên xe điện tử QR</strong> và tự động gửi Email kèm mã QR.</span></li>
+            </ul>
+          </div>
+
+          <div class="card top-steel">
+            <span class="card-kicker">Mục tiêu 02 · Ứng dụng AI thực tế</span>
+            <h3>Trợ lý ảo &amp; Gợi ý cá nhân hóa</h3>
+            <ul class="check-list">
+              <li><span class="ic-dot">✓</span><span>Xây dựng <strong>Chatbot AI (RAG + Tool Calling)</strong> tra cứu chuyến thật từ CSDL, hỗ trợ đặt &amp; hủy vé ngay trong khung chat.</span></li>
+              <li><span class="ic-dot">✓</span><span>Thu thập hành vi duyệt web (Active/Idle, ghép phiên) để phân loại chân dung khách và <strong>gợi ý chuyến xe phù hợp</strong>.</span></li>
+            </ul>
+          </div>
+
+          <div class="card top-indigo">
+            <span class="card-kicker">Mục tiêu 03 · Quản trị vận hành nhà xe</span>
+            <h3>Quản lý tập trung &amp; Minh bạch doanh thu</h3>
+            <ul class="check-list">
+              <li><span class="ic-dot">✓</span><span>Quản lý tuyến đường, đội xe (tự sinh sơ đồ ghế), điều phối chuyến, quầy bán vé POS &amp; soát vé lên xe QR.</span></li>
+              <li><span class="ic-dot">✓</span><span>Quy trình duyệt hủy vé 2 bước, thống kê doanh thu trực quan xuất Excel/PDF.</span></li>
+            </ul>
+          </div>
+
+          <div class="card top-gold">
+            <span class="card-kicker">Mục tiêu 04 · An toàn &amp; Bảo mật</span>
+            <h3>Bảo mật dữ liệu &amp; Phân quyền chặt chẽ</h3>
+            <ul class="check-list">
+              <li><span class="ic-dot">✓</span><span>Xác thực JWT Access/Refresh Token, OTP Email và ma trận <strong>RBAC 27 quyền CRUD</strong>.</span></li>
+              <li><span class="ic-dot">✓</span><span>Khóa Chatbot với khách vãng lai, tường lửa Prompt Injection và <strong>chặn tra cứu chéo thông tin tài khoản khác</strong>.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 04: 2. CƠ SỞ LÝ THUYẾT & CÔNG NGHỆ (Giống Slide 4 mẫu 022)     -->
+    <!-- =================================================================== -->
+    <section class="slide" data-sec="2. Cơ sở lý thuyết" data-title="2. Cơ Sở Lý Thuyết & Công Nghệ Sử Dụng"
+      data-notes="<b>Thời lượng ~50 giây:</b> Hệ thống được xây dựng trên bộ công nghệ chuẩn công nghiệp: phía Frontend là React 19 + TypeScript + Vite; Backend là Spring Boot 4 (Java 17) với Spring Security JWT, Spring Data JPA và Spring AI; tầng dữ liệu sử dụng PostgreSQL 16 tích hợp sẵn extension pgvector để tìm kiếm ngữ nghĩa HNSW kết hợp Redis giữ ghế TTL 5 phút; cùng các dịch vụ tích hợp OpenAI, VNPay, ZXing QR và Gmail SMTP.">
+      <div class="slide-head">
+        <div class="head-row">
+          <p class="kicker"><span class="dot"></span>Phần 2 · Nền tảng kỹ thuật</p>
+          <span class="slide-tag">Full-Stack Java · AI · Realtime</span>
+        </div>
+        <h2>2. Cơ Sở Lý Thuyết &amp; Công Nghệ Sử Dụng</h2>
+      </div>
+
+      <div class="body">
+        <div class="grid-2">
+          <div class="card top-navy">
+            <span class="card-kicker">01 · Frontend (Client SPA)</span>
+            <h3>React 19 · TypeScript · Vite</h3>
+            <p>Xây dựng giao diện đơn trang mượt mà cho cả cổng hành khách lẫn bảng điều khiển quản trị nhà xe.</p>
+            <ul class="check-list">
+              <li><span class="ic-dot">•</span><span><strong>Tailwind CSS + Lucide</strong>: Giao diện hiện đại, responsive đa thiết bị.</span></li>
+              <li><span class="ic-dot">•</span><span><strong>Zustand &amp; Axios Interceptor</strong>: Quản lý phiên JWT, tự động refresh token.</span></li>
+              <li><span class="ic-dot">•</span><span><strong>Custom Hook <code>useUserTracker.ts</code></strong>: Heartbeat 8s đo Active/Idle &amp; sự kiện hành vi.</span></li>
+            </ul>
+            <div class="tags">
+              <span class="tag navy">React 19</span>
+              <span class="tag navy">TypeScript 5</span>
+              <span class="tag steel">Vite</span>
+              <span class="tag steel">Tailwind CSS</span>
+            </div>
+          </div>
+
+          <div class="card top-steel">
+            <span class="card-kicker">02 · Backend (Modular Monolith)</span>
+            <h3>Spring Boot 4 · Java 17</h3>
+            <p>Tổ chức thành <strong>16 module nghiệp vụ độc lập</strong>, tách lớp Controller → Service → Repository rõ ràng.</p>
+            <ul class="check-list">
+              <li><span class="ic-dot">•</span><span><strong>Spring Security + JWT</strong>: Xác thực Stateless, kiểm soát quyền <code>@PreAuthorize</code>.</span></li>
+              <li><span class="ic-dot">•</span><span><strong>Spring Data JPA + AOP Audit</strong>: Truy vấn PostgreSQL và tự động lưu vết thao tác.</span></li>
+              <li><span class="ic-dot">•</span><span><strong>JavaMail (<code>@Async</code>) + ZXing</strong>: Sinh mã QR 300×300 PNG &amp; gửi mail vé điện tử bất đồng bộ.</span></li>
+            </ul>
+            <div class="tags">
+              <span class="tag navy">Spring Boot 4</span>
+              <span class="tag navy">Spring Security</span>
+              <span class="tag steel">Spring Data JPA</span>
+              <span class="tag steel">ZXing · SMTP</span>
+            </div>
+          </div>
+
+          <div class="card top-indigo">
+            <span class="card-kicker">03 · Dữ liệu, Cache &amp; Tìm kiếm Vector</span>
+            <h3>PostgreSQL 16 + pgvector · Redis</h3>
+            <p>Dùng chung một hệ quản trị PostgreSQL cho cả dữ liệu quan hệ lẫn vector tìm kiếm ngữ nghĩa.</p>
+            <ul class="check-list">
+              <li><span class="ic-dot">•</span><span><strong>pgvector (HNSW 1536 chiều)</strong>: Lưu embedding tuyến/chuyến/xe công khai (Zero-PII).</span></li>
+              <li><span class="ic-dot">•</span><span><strong>Redis Distributed TTL Lock</strong>: Giữ ghế tạm 5 phút (<code>SET NX EX</code>) chống bán trùng và cache kết quả gợi ý.</span></li>
+            </ul>
+            <div class="tags">
+              <span class="tag navy">PostgreSQL 16</span>
+              <span class="tag steel">pgvector HNSW</span>
+              <span class="tag gold">Redis TTL</span>
+              <span class="tag">Docker Compose</span>
+            </div>
+          </div>
+
+          <div class="card top-gold">
+            <span class="card-kicker">04 · Trí tuệ nhân tạo &amp; Cổng tích hợp</span>
+            <h3>Spring AI · OpenAI · VNPay</h3>
+            <p>Kết hợp mô hình ngôn ngữ lớn với truy xuất dữ liệu thật và thuật toán chấm điểm lai.</p>
+            <ul class="check-list">
+              <li><span class="ic-dot">•</span><span><strong>RAG + Tool Calling</strong>: OpenAI <code>gpt-4o-mini</code> + <code>text-embedding-3-small</code> nối trực tiếp dịch vụ đặt/hủy vé.</span></li>
+              <li><span class="ic-dot">•</span><span><strong>Hybrid Recommendation</strong>: Kết hợp điểm chân dung hành vi (60%) + độ tương đồng vector (40%).</span></li>
+              <li><span class="ic-dot">•</span><span><strong>VNPay HMAC-SHA512</strong>: Thanh toán trực tuyến &amp; xác thực chữ ký callback/webhook.</span></li>
+            </ul>
+            <div class="tags">
+              <span class="tag navy">Spring AI</span>
+              <span class="tag steel">OpenAI gpt-4o-mini</span>
+              <span class="tag ok">VNPay API</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 05: SECTION DIVIDER — 3. PHÂN TÍCH & THIẾT KẾ (Nền #B0C5FF)   -->
+    <!-- =================================================================== -->
+    <section class="slide divider" data-sec="3. Phân tích & Thiết kế" data-title="3. Phân Tích & Thiết Kế Hệ Thống"
+      data-notes="<b>Chuyển phần (~10 giây):</b> Tiếp theo, em xin trình bày Phần 3 — Phân tích và Thiết kế hệ thống, bao gồm yêu cầu chức năng theo 4 vai trò, yêu cầu phi chức năng và các sơ đồ thiết kế.">
+      <div class="divider-decor"></div>
+      <div class="divider-decor-2"></div>
+      <span class="divider-num">Phần 03</span>
+      <h1>3. Phân Tích &amp;<br />Thiết Kế Hệ Thống</h1>
+      <p class="divider-sub">
+        Đặc tả đầy đủ yêu cầu nghiệp vụ cho 4 nhóm người dùng, các tiêu chuẩn phi chức năng về đồng thời &amp; bảo mật, cùng bộ sơ đồ thiết kế chuẩn theo mã nguồn thực tế.
+      </p>
+      <div class="divider-pills">
+        <span class="divider-pill">3.1 Yêu cầu chức năng</span>
+        <span class="divider-pill">3.2 Yêu cầu phi chức năng</span>
+        <span class="divider-pill">3.3 Các sơ đồ thiết kế (UML &amp; AI Flow)</span>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 06: 3.1 YÊU CẦU CHỨC NĂNG (1/2) — KHÁCH HÀNG (Giống Slide 6)  -->
+    <!-- =================================================================== -->
+    <section class="slide" data-sec="3.1 Yêu cầu chức năng (1/2)" data-title="3.1 Yêu Cầu Chức Năng — Khách Vãng Lai & Khách Hàng"
+      data-notes="<b>Thời lượng ~45 giây:</b> Hệ thống phân chia rõ 4 nhóm vai trò. Trên slide này là 2 nhóm phía hành khách: Khách vãng lai chỉ được xem thông tin công khai, tìm chuyến, xem sơ đồ ghế, tra cứu vé theo mã và đăng ký tài khoản OTP — đặc biệt không được truy cập Chatbot AI. Khi đăng nhập thành Khách hàng, người dùng được đặt vé giữ chỗ Redis, thanh toán nhận vé QR &amp; Email, quản lý/đổi ghế/hủy vé và dùng Trợ lý AI Chatbot.">
+      <div class="slide-head">
+        <div class="head-row">
+          <p class="kicker"><span class="dot"></span>3.1 Yêu cầu chức năng · Phần 1 / 2</p>
+          <span class="slide-tag">Nhóm người dùng hành khách</span>
+        </div>
+        <h2>3.1 Yêu Cầu Chức Năng — Khách Vãng Lai &amp; Khách Hàng</h2>
+      </div>
+
+      <div class="body">
+        <div class="grid-2">
+          <div class="card top-steel">
+            <span class="card-kicker">Vai trò 01 · Guest (Chưa đăng nhập)</span>
+            <h3>Khách vãng lai</h3>
+            <ul class="check-list">
+              <li><span class="ic-dot">1</span><span>Xem trang chủ, giới thiệu nhà xe, thành tích, câu hỏi thường gặp (FAQ) và liên hệ.</span></li>
+              <li><span class="ic-dot">2</span><span><strong>Tìm kiếm chuyến xe</strong> theo điểm đi, điểm đến, ngày đi, loại xe và khoảng giá.</span></li>
+              <li><span class="ic-dot">3</span><span>Xem chi tiết lịch trình, <strong>sơ đồ ghế 2 tầng</strong> (trống / đang giữ / đã bán) và nhận gợi ý chuyến AI.</span></li>
+              <li><span class="ic-dot">4</span><span>Tra cứu nhanh trạng thái vé theo mã vé (<code>/api/tickets/lookup</code>).</span></li>
+              <li><span class="ic-dot">5</span><span><strong>Đăng ký tài khoản</strong> và <strong>Quên mật khẩu</strong> (bắt buộc <em>Xác thực OTP qua Email</em>).</span></li>
+              <li><span class="ic-dot bad">✕</span><span><strong>Khóa quyền AI Chatbot</strong>: Ẩn widget &amp; API trả <code>401 Unauthorized</code> để chống lạm dụng LLM và bảo vệ dữ liệu.</span></li>
+            </ul>
+          </div>
+
+          <div class="card top-navy">
+            <span class="card-kicker">Vai trò 02 · Customer (Đã đăng nhập JWT)</span>
+            <h3>Khách hàng thành viên</h3>
+            <p style="font-size: 17px; color: var(--steel); font-weight: 700;">Kế thừa toàn bộ quyền Khách vãng lai và bổ sung:</p>
+            <ul class="check-list">
+              <li><span class="ic-dot ok">✓</span><span><strong>Đặt vé trực tuyến</strong>: Chọn nhiều ghế, giữ chỗ tạm 5 phút trong Redis và tự động nhả ghế khi hết hạn.</span></li>
+              <li><span class="ic-dot ok">✓</span><span><strong>Thanh toán &amp; Phát hành vé</strong>: Thanh toán VNPay, sinh thẻ lên xe QR (in PDF) và <strong>gửi Email vé kèm QR inline</strong>.</span></li>
+              <li><span class="ic-dot ok">✓</span><span><strong>Quản lý vé của tôi</strong>: Xem lịch sử đơn, xem vé điện tử, <strong>đổi ghế</strong> và gửi <strong>yêu cầu hủy vé</strong> theo chính sách phí (20% trước 2h).</span></li>
+              <li><span class="ic-dot ok">✓</span><span><strong>Trợ lý AI Chatbot</strong>: Hỏi đáp lịch trình (RAG), đặt vé đa bước, xem đơn &amp; hủy vé trực tiếp trong chat (bảo vệ chống hỏi thông tin người khác).</span></li>
+              <li><span class="ic-dot ok">✓</span><span>Quản lý hồ sơ cá nhân, đổi mật khẩu và đăng xuất an toàn (thu hồi Refresh Token).</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 07: 3.1 YÊU CẦU CHỨC NĂNG (2/2) — NHÂN VIÊN & ADMIN (Slide 7) -->
+    <!-- =================================================================== -->
+    <section class="slide" data-sec="3.1 Yêu cầu chức năng (2/2)" data-title="3.1 Yêu Cầu Chức Năng — Nhân Viên & Quản Trị Viên"
+      data-notes="<b>Thời lượng ~45 giây:</b> Ở phía vận hành nội bộ, Nhân viên phụ trách bán vé tại quầy POS, soát vé QR lên xe, quản lý danh sách hành khách và xử lý yêu cầu hủy vé theo quyền được cấp. Quản trị viên kế thừa toàn bộ quyền nhân viên và có thêm quyền cấu hình ma trận 27 quyền RBAC, quản lý nhân sự, đồng bộ dữ liệu Vector AI, xem Tracking khách truy cập realtime, báo cáo doanh thu và nhật ký kiểm toán.">
+      <div class="slide-head">
+        <div class="head-row">
+          <p class="kicker"><span class="dot"></span>3.1 Yêu cầu chức năng · Phần 2 / 2</p>
+          <span class="slide-tag">Nhóm quản trị &amp; vận hành nhà xe</span>
+        </div>
+        <h2>3.1 Yêu Cầu Chức Năng — Nhân Viên &amp; Quản Trị Viên</h2>
+      </div>
+
+      <div class="body">
+        <div class="grid-2">
+          <div class="card top-indigo">
+            <span class="card-kicker">Vai trò 03 · Staff (Nghiệp vụ nhà xe)</span>
+            <h3>Nhân viên nhà xe</h3>
+            <ul class="check-list">
+              <li><span class="ic-dot">1</span><span><strong>Bán vé tại quầy (POS)</strong>: Chọn chuyến, chọn ghế trực tiếp và xuất vé thanh toán tiền mặt tức thì.</span></li>
+              <li><span class="ic-dot">2</span><span><strong>Soát vé lên xe (Check-in QR)</strong>: Quét/nhập mã vé xác thực hợp lệ, đánh dấu đã lên xe hoặc hủy No-Show.</span></li>
+              <li><span class="ic-dot">3</span><span><strong>Quản lý hành khách chuyến (Manifest)</strong>: Xem danh sách hành khách, vị trí ghế và trạng thái vé từng chuyến.</span></li>
+              <li><span class="ic-dot">4</span><span><strong>Quản lý danh mục vận hành</strong> (theo quyền RBAC): Tuyến đường, Đội xe (tự sinh sơ đồ ghế), Điều phối lịch chuyến.</span></li>
+              <li><span class="ic-dot">5</span><span>Tiếp nhận, kiểm tra điều kiện chính sách và <strong>duyệt / từ chối yêu cầu hủy vé</strong> của khách.</span></li>
+            </ul>
+          </div>
+
+          <div class="card top-navy">
+            <span class="card-kicker">Vai trò 04 · Admin (Toàn quyền hệ thống)</span>
+            <h3>Quản trị viên (Admin)</h3>
+            <p style="font-size: 17px; color: var(--steel); font-weight: 700;">Kế thừa toàn bộ quyền Nhân viên và bổ sung:</p>
+            <ul class="check-list">
+              <li><span class="ic-dot ok">✓</span><span><strong>Phân quyền chi tiết RBAC</strong>: Tạo/sửa vai trò và gán ma trận <strong>27 quyền CRUD</strong> theo từng phân hệ.</span></li>
+              <li><span class="ic-dot ok">✓</span><span><strong>Quản lý tài khoản</strong>: Tạo, cập nhật, khóa/mở khóa tài khoản nhân viên &amp; khách hàng.</span></li>
+              <li><span class="ic-dot ok">✓</span><span><strong>Quản trị AI Vector</strong>: Chủ động kích hoạt đồng bộ dữ liệu tuyến/chuyến/xe vào <code>pgvector</code> (<code>POST /api/chatbot/ingest</code>).</span></li>
+              <li><span class="ic-dot ok">✓</span><span><strong>Tracking &amp; Phân tích hành vi</strong>: Theo dõi khách đang online/idle realtime, hành trình A–Z và thống kê nguồn truy cập.</span></li>
+              <li><span class="ic-dot ok">✓</span><span><strong>Báo cáo &amp; Audit Log</strong>: Thống kê doanh thu (xuất Excel/PDF) và tra cứu nhật ký kiểm toán mọi thao tác nhạy cảm.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 08: 3.2 YÊU CẦU PHI CHỨC NĂNG (Giống Slide 8 mẫu 022)          -->
+    <!-- =================================================================== -->
+    <section class="slide" data-sec="3.2 Yêu cầu phi chức năng" data-title="3.2 Yêu Cầu Phi Chức Năng"
+      data-notes="<b>Thời lượng ~45 giây:</b> Về yêu cầu phi chức năng, nhóm đặt 6 tiêu chuẩn chính: Giao diện thân thiện đa trình duyệt; Toàn vẹn dữ liệu chống đặt trùng ghế bằng Redis + Optimistic Locking; Bảo mật đa tầng từ JWT, RBAC 27 quyền đến chặn tra cứu chéo PII trên Chatbot; Hiệu năng tìm kiếm nhanh nhờ HNSW &amp; Redis Cache; Xử lý bất đồng bộ gửi Email không chặn người dùng; và Khả năng bảo trì cao nhờ kiến trúc module rõ ràng kèm 289 test tự động.">
+      <div class="slide-head">
+        <div class="head-row">
+          <p class="kicker"><span class="dot"></span>3.2 Yêu cầu phi chức năng</p>
+          <span class="slide-tag">Chất lượng &amp; Độ tin cậy hệ thống</span>
+        </div>
+        <h2>3.2 Yêu Cầu Phi Chức Năng</h2>
+      </div>
+
+      <div class="body">
+        <div class="grid-3">
+          <div class="card top-navy">
+            <span class="card-kicker">01 · Khả năng sử dụng</span>
+            <h3>Trực quan &amp; Đa trình duyệt</h3>
+            <p>Giao diện thống nhất, trực quan cho cả hành khách lẫn nhân viên quầy. Tương thích tốt trên Chrome, Edge, Firefox, Safari và màn hình di động.</p>
+          </div>
+
+          <div class="card top-steel">
+            <span class="card-kicker">02 · Xử lý đồng thời</span>
+            <h3>Chống bán trùng ghế 100%</h3>
+            <p>Kết hợp <strong>Redis Distributed Lock (TTL 5 phút)</strong> và <strong>Optimistic Locking (<code>@Version</code>)</strong> trong PostgreSQL đảm bảo nhiều người chọn cùng ghế không bao giờ xung đột.</p>
+          </div>
+
+          <div class="card top-indigo">
+            <span class="card-kicker">03 · Bảo mật cao</span>
+            <h3>An toàn dữ liệu đa tầng</h3>
+            <p>Mã hóa mật khẩu BCrypt, xác thực JWT + OTP Email, kiểm soát RBAC 27 quyền, khóa Chatbot vãng lai, chống Prompt Injection &amp; chặn tra cứu chéo PII khách khác.</p>
+          </div>
+
+          <div class="card top-gold">
+            <span class="card-kicker">04 · Hiệu năng &amp; Phản hồi</span>
+            <h3>Tốc độ tìm kiếm &amp; Bất đồng bộ</h3>
+            <p>Chỉ mục <strong>pgvector HNSW</strong> tăng tốc truy vấn ngữ nghĩa; Redis cache gợi ý chuyến; gửi Email vé điện tử qua <code>@Async</code> không làm chậm màn hình thanh toán.</p>
+          </div>
+
+          <div class="card top-ok">
+            <span class="card-kicker">05 · Tính sẵn sàng &amp; Dự phòng</span>
+            <h3>Chịu lỗi có kiểm soát</h3>
+            <p>Khi dịch vụ AI bên ngoài gặp gián đoạn, Chatbot và Recommendation đều có cơ chế <strong>Fallback nghiệp vụ</strong> từ CSDL thật, không gây sập trang đặt vé chính.</p>
+          </div>
+
+          <div class="card top-navy">
+            <span class="card-kicker">06 · Dễ bảo trì &amp; Kiểm chứng</span>
+            <h3>Kiến trúc module &amp; 289 Test</h3>
+            <p>Backend chia 16 package theo domain độc lập, dễ nâng cấp từng tính năng. Toàn bộ luồng nghiệp vụ &amp; bảo mật được bao phủ bởi <strong>289 automated tests</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 09: SECTION DIVIDER — 3.3 CÁC SƠ ĐỒ THIẾT KẾ (Nền #B0C5FF)    -->
+    <!-- =================================================================== -->
+    <section class="slide divider" data-sec="3.3 Các sơ đồ thiết kế" data-title="3.3 Các Sơ Đồ Thiết Kế"
+      data-notes="<b>Chuyển phần (~10 giây):</b> Sau đây em trình bày bộ 4 sơ đồ thiết kế cốt lõi của hệ thống, đã được đối chiếu khớp 100% với mã nguồn thực tế.">
+      <div class="divider-decor"></div>
+      <div class="divider-decor-2"></div>
+      <span class="divider-num">Mục 3.3</span>
+      <h1>3.3 Các Sơ Đồ Thiết Kế</h1>
+      <p class="divider-sub">
+        Hệ thống hóa nghiệp vụ, mô hình dữ liệu, kiến trúc triển khai và luồng xử lý AI Chatbot qua 4 sơ đồ chuẩn hóa khớp 100% với mã nguồn.
+      </p>
+      <div class="divider-pills">
+        <span class="divider-pill">1. Sơ đồ Use Case tổng quát</span>
+        <span class="divider-pill">2. Sơ đồ Lớp (Class Diagram)</span>
+        <span class="divider-pill">3. Sơ đồ Kiến trúc &amp; Triển khai</span>
+        <span class="divider-pill">4. Sơ đồ Luồng AI Chatbot &amp; Tracking</span>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 10: SƠ ĐỒ USE CASE TỔNG QUÁT (Chuẩn 100% theo code đã audit)   -->
+    <!-- =================================================================== -->
+    <section class="slide" data-sec="3.3 Sơ đồ · 1/4" data-title="Sơ Đồ Use Case Tổng Quát"
+      data-notes="<b>Thời lượng ~55 giây:</b> Sơ đồ Use Case tổng quát thể hiện 4 tác nhân với 2 quan hệ kế thừa: Khách hàng kế thừa Khách vãng lai, Quản trị viên kế thừa Nhân viên. Điểm cần lưu ý đúng theo mã nguồn: Khách vãng lai không nối với AI Chatbot; Đăng ký và Quên mật khẩu đều &lt;&lt;include&gt;&gt; Xác thực OTP Email; Đặt vé &lt;&lt;include&gt;&gt; Giữ chỗ Redis và Thanh toán; còn Đặt vé/Hủy vé qua AI là quan hệ &lt;&lt;extend&gt;&gt; mở rộng từ Chat với AI Chatbot.">
+      <div class="slide-head">
+        <div class="head-row">
+          <p class="kicker"><span class="dot"></span>3.3 Sơ đồ thiết kế · 1 / 4</p>
+          <span class="slide-tag">Chuẩn hóa khớp 100% SecurityConfig &amp; Controllers</span>
+        </div>
+        <h2>Sơ Đồ Use Case Tổng Quát</h2>
+      </div>
+
+      <div class="body">
+        <div class="diagram-box">
+          <svg viewBox="0 0 1660 660" xmlns="http://www.w3.org/2000/svg" font-family="Be Vietnam Pro, Arial, sans-serif">
+            <defs>
+              <marker id="arrOpen" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+                <path d="M1,1 L10,6 L1,11" fill="none" stroke="#337096" stroke-width="1.8" />
+              </marker>
+              <marker id="arrInherit" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="12" markerHeight="12" orient="auto">
+                <path d="M1,1 L12,7 L1,13 Z" fill="#FBFAF8" stroke="#05066D" stroke-width="1.8" />
+              </marker>
+            </defs>
+
+            <!-- System Boundary -->
+            <rect x="255" y="18" width="1150" height="624" rx="18" fill="#FBFAF8" stroke="#05066D" stroke-width="2.2" />
+            <rect x="650" y="6" width="360" height="30" rx="15" fill="#05066D" />
+            <text x="830" y="26" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">HỆ THỐNG ĐẶT VÉ XE TRỰC TUYẾN VEXE</text>
+
+            <!-- LEFT ACTORS: Guest & Customer -->
+            <!-- Guest -->
+            <g stroke="#05066D" stroke-width="2.4" fill="none">
+              <circle cx="105" cy="112" r="18" fill="#EDF2FF" />
+              <line x1="105" y1="130" x2="105" y2="178" />
+              <line x1="78" y1="148" x2="132" y2="148" />
+              <line x1="105" y1="178" x2="82" y2="210" />
+              <line x1="105" y1="178" x2="128" y2="210" />
+            </g>
+            <text x="105" y="234" text-anchor="middle" fill="#05066D" font-size="16" font-weight="800">Khách vãng lai</text>
+
+            <!-- Customer -->
+            <g stroke="#05066D" stroke-width="2.4" fill="none">
+              <circle cx="105" cy="400" r="18" fill="#B0C5FF" />
+              <line x1="105" y1="418" x2="105" y2="466" />
+              <line x1="78" y1="436" x2="132" y2="436" />
+              <line x1="105" y1="466" x2="82" y2="498" />
+              <line x1="105" y1="466" x2="128" y2="498" />
+            </g>
+            <text x="105" y="522" text-anchor="middle" fill="#05066D" font-size="16" font-weight="800">Khách hàng</text>
+            <text x="105" y="542" text-anchor="middle" fill="#337096" font-size="13" font-weight="600">(Đã đăng nhập)</text>
+
+            <!-- Inheritance Customer -> Guest -->
+            <line x1="105" y1="376" x2="105" y2="250" stroke="#05066D" stroke-width="2" marker-end="url(#arrInherit)" />
+
+            <!-- RIGHT ACTORS: Staff & Admin -->
+            <!-- Staff -->
+            <g stroke="#05066D" stroke-width="2.4" fill="none">
+              <circle cx="1548" cy="142" r="18" fill="#EDF2FF" />
+              <line x1="1548" y1="160" x2="1548" y2="208" />
+              <line x1="1521" y1="178" x2="1575" y2="178" />
+              <line x1="1548" y1="208" x2="1525" y2="240" />
+              <line x1="1548" y1="208" x2="1571" y2="240" />
+            </g>
+            <text x="1548" y="264" text-anchor="middle" fill="#05066D" font-size="16" font-weight="800">Nhân viên</text>
+
+            <!-- Admin -->
+            <g stroke="#05066D" stroke-width="2.4" fill="none">
+              <circle cx="1548" cy="432" r="18" fill="#B0C5FF" />
+              <line x1="1548" y1="450" x2="1548" y2="498" />
+              <line x1="1521" y1="468" x2="1575" y2="468" />
+              <line x1="1548" y1="498" x2="1525" y2="530" />
+              <line x1="1548" y1="498" x2="1571" y2="530" />
+            </g>
+            <text x="1548" y="554" text-anchor="middle" fill="#05066D" font-size="16" font-weight="800">Quản trị viên</text>
+
+            <!-- Inheritance Admin -> Staff -->
+            <line x1="1548" y1="408" x2="1548" y2="280" stroke="#05066D" stroke-width="2" marker-end="url(#arrInherit)" />
+
+            <!-- USE CASES: LEFT COLUMN (Guest + Customer) -->
+            <!-- Guest UCs -->
+            <ellipse cx="420" cy="84" rx="125" ry="26" fill="#FFFFFF" stroke="#337096" stroke-width="1.8" />
+            <text x="420" y="89" text-anchor="middle" fill="#05066D" font-size="14" font-weight="700">Tìm kiếm chuyến xe</text>
+
+            <ellipse cx="725" cy="84" rx="120" ry="24" fill="#F3F6FC" stroke="#337096" stroke-width="1.6" />
+            <text x="725" y="89" text-anchor="middle" fill="#334155" font-size="13" font-weight="700">Xem chi tiết &amp; Sơ đồ ghế</text>
+
+            <ellipse cx="420" cy="150" rx="125" ry="26" fill="#FFFFFF" stroke="#337096" stroke-width="1.8" />
+            <text x="420" y="155" text-anchor="middle" fill="#05066D" font-size="14" font-weight="700">Gợi ý AI &amp; Tra cứu mã vé</text>
+
+            <ellipse cx="420" cy="216" rx="125" ry="26" fill="#FFFFFF" stroke="#337096" stroke-width="1.8" />
+            <text x="420" y="221" text-anchor="middle" fill="#05066D" font-size="14" font-weight="700">Đăng ký / Quên mật khẩu</text>
+
+            <ellipse cx="725" cy="216" rx="115" ry="24" fill="#FFF8DB" stroke="#B78103" stroke-width="1.8" />
+            <text x="725" y="221" text-anchor="middle" fill="#7A4F01" font-size="13" font-weight="800">Xác thực OTP Email</text>
+
+            <!-- Customer UCs -->
+            <ellipse cx="420" cy="330" rx="125" ry="27" fill="#EDF2FF" stroke="#05066D" stroke-width="2" />
+            <text x="420" y="335" text-anchor="middle" fill="#05066D" font-size="14" font-weight="800">Đặt vé trực tuyến</text>
+
+            <ellipse cx="725" cy="304" rx="118" ry="23" fill="#FFFFFF" stroke="#337096" stroke-width="1.6" />
+            <text x="725" y="309" text-anchor="middle" fill="#334155" font-size="13" font-weight="700">Giữ chỗ tạm Redis (5p)</text>
+
+            <ellipse cx="725" cy="364" rx="118" ry="23" fill="#FFFFFF" stroke="#337096" stroke-width="1.6" />
+            <text x="725" y="369" text-anchor="middle" fill="#334155" font-size="13" font-weight="700">Thanh toán VNPay &amp; Email QR</text>
+
+            <ellipse cx="420" cy="434" rx="125" ry="27" fill="#EDF2FF" stroke="#05066D" stroke-width="2" />
+            <text x="420" y="439" text-anchor="middle" fill="#05066D" font-size="14" font-weight="800">Quản lý vé, Đổi ghế &amp; Hủy vé</text>
+
+            <ellipse cx="420" cy="548" rx="125" ry="28" fill="#B0C5FF" stroke="#05066D" stroke-width="2.2" />
+            <text x="420" y="553" text-anchor="middle" fill="#05066D" font-size="14" font-weight="800">Chat với Trợ lý AI Chatbot</text>
+
+            <ellipse cx="725" cy="512" rx="118" ry="23" fill="#E9F7EF" stroke="#157347" stroke-width="1.6" />
+            <text x="725" y="517" text-anchor="middle" fill="#157347" font-size="13" font-weight="700">Đặt vé qua AI (Tool Call)</text>
+
+            <ellipse cx="725" cy="582" rx="118" ry="23" fill="#FEF3F2" stroke="#B42318" stroke-width="1.6" />
+            <text x="725" y="587" text-anchor="middle" fill="#B42318" font-size="13" font-weight="700">Xem / Hủy vé qua AI</text>
+
+            <!-- USE CASES: RIGHT COLUMN (Staff + Admin) -->
+            <ellipse cx="1210" cy="96" rx="140" ry="26" fill="#FFFFFF" stroke="#45467E" stroke-width="1.8" />
+            <text x="1210" y="101" text-anchor="middle" fill="#05066D" font-size="14" font-weight="700">Bán vé quầy (POS) &amp; Manifest</text>
+
+            <ellipse cx="1210" cy="172" rx="140" ry="26" fill="#FFFFFF" stroke="#45467E" stroke-width="1.8" />
+            <text x="1210" y="177" text-anchor="middle" fill="#05066D" font-size="14" font-weight="700">Soát vé lên xe (Check-in QR)</text>
+
+            <ellipse cx="1210" cy="248" rx="140" ry="26" fill="#FFFFFF" stroke="#45467E" stroke-width="1.8" />
+            <text x="1210" y="253" text-anchor="middle" fill="#05066D" font-size="14" font-weight="700">QL Tuyến, Đội xe, Chuyến &amp; Hủy vé</text>
+
+            <ellipse cx="1210" cy="368" rx="140" ry="26" fill="#EDF2FF" stroke="#05066D" stroke-width="2" />
+            <text x="1210" y="373" text-anchor="middle" fill="#05066D" font-size="14" font-weight="800">QL Nhân sự &amp; RBAC 27 quyền</text>
+
+            <ellipse cx="1210" cy="444" rx="140" ry="26" fill="#EDF2FF" stroke="#05066D" stroke-width="2" />
+            <text x="1210" y="449" text-anchor="middle" fill="#05066D" font-size="14" font-weight="800">Tracking Live &amp; Hành trình A–Z</text>
+
+            <ellipse cx="1210" cy="520" rx="140" ry="26" fill="#EDF2FF" stroke="#05066D" stroke-width="2" />
+            <text x="1210" y="525" text-anchor="middle" fill="#05066D" font-size="14" font-weight="800">Đồng bộ Vector AI (pgvector)</text>
+
+            <ellipse cx="1210" cy="594" rx="140" ry="26" fill="#EDF2FF" stroke="#05066D" stroke-width="2" />
+            <text x="1210" y="599" text-anchor="middle" fill="#05066D" font-size="14" font-weight="800">Báo cáo doanh thu &amp; Audit Log</text>
+
+            <!-- ASSOCIATIONS -->
+            <g stroke="#337096" stroke-width="1.7">
+              <line x1="138" y1="145" x2="295" y2="84" />
+              <line x1="138" y1="150" x2="295" y2="150" />
+              <line x1="138" y1="160" x2="295" y2="216" />
+
+              <line x1="138" y1="432" x2="295" y2="330" />
+              <line x1="138" y1="438" x2="295" y2="434" />
+              <line x1="138" y1="448" x2="295" y2="548" />
+
+              <line x1="1516" y1="172" x2="1350" y2="96" />
+              <line x1="1516" y1="178" x2="1350" y2="172" />
+              <line x1="1516" y1="186" x2="1350" y2="248" />
+
+              <line x1="1516" y1="460" x2="1350" y2="368" />
+              <line x1="1516" y1="466" x2="1350" y2="444" />
+              <line x1="1516" y1="472" x2="1350" y2="520" />
+              <line x1="1516" y1="478" x2="1350" y2="594" />
+            </g>
+
+            <!-- INCLUDE / EXTEND DASHED ARROWS -->
+            <g stroke="#337096" stroke-width="1.6" stroke-dasharray="6,4">
+              <line x1="605" y1="84" x2="548" y2="84" marker-end="url(#arrOpen)" />
+              <line x1="545" y1="216" x2="607" y2="216" marker-end="url(#arrOpen)" />
+              <line x1="542" y1="322" x2="606" y2="306" marker-end="url(#arrOpen)" />
+              <line x1="542" y1="340" x2="606" y2="360" marker-end="url(#arrOpen)" />
+              <line x1="606" y1="516" x2="542" y2="538" marker-end="url(#arrOpen)" />
+              <line x1="606" y1="578" x2="542" y2="558" marker-end="url(#arrOpen)" />
+            </g>
+
+            <!-- Stereotype labels -->
+            <text x="576" y="75" text-anchor="middle" fill="#337096" font-size="11.5" font-weight="700">&lt;&lt;extend&gt;&gt;</text>
+            <text x="576" y="206" text-anchor="middle" fill="#7A4F01" font-size="11.5" font-weight="700">&lt;&lt;include&gt;&gt;</text>
+            <text x="575" y="302" text-anchor="middle" fill="#05066D" font-size="11.5" font-weight="700">&lt;&lt;include&gt;&gt;</text>
+            <text x="575" y="370" text-anchor="middle" fill="#05066D" font-size="11.5" font-weight="700">&lt;&lt;include&gt;&gt;</text>
+            <text x="576" y="514" text-anchor="middle" fill="#157347" font-size="11.5" font-weight="700">&lt;&lt;extend&gt;&gt;</text>
+            <text x="576" y="592" text-anchor="middle" fill="#B42318" font-size="11.5" font-weight="700">&lt;&lt;extend&gt;&gt;</text>
+          </svg>
+        </div>
+
+        <div class="diagram-legend">
+          <span><strong>Quy ước chuẩn UML:</strong> Mũi tên nét liền đầu rỗng (<code>──▷</code>) là kế thừa tác nhân · <code>&lt;&lt;include&gt;&gt;</code> bắt buộc thực hiện · <code>&lt;&lt;extend&gt;&gt;</code> mở rộng có điều kiện.</span>
+          <span class="tag navy">Khách vãng lai: KHÔNG nối Chatbot</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 11: SƠ ĐỒ LỚP / MÔ HÌNH DỮ LIỆU (Giống Slide 11 mẫu 022)       -->
+    <!-- =================================================================== -->
+    <section class="slide" data-sec="3.3 Sơ đồ · 2/4" data-title="Sơ Đồ Lớp & Mô Hình Dữ Liệu (Class Diagram)"
+      data-notes="<b>Thời lượng ~50 giây:</b> Mô hình thực thể dữ liệu gồm 19 bảng JPA trong PostgreSQL được nhóm thành 4 miền rõ ràng: (1) Người dùng &amp; Phân quyền RBAC kế thừa từ BaseUser; (2) Vận tải gồm Route, Vehicle, Seat và Trip; (3) Nghiệp vụ Đặt vé – Vé điện tử – Thanh toán – Hủy vé; và (4) AI Chatbot, Tracking hành vi và AuditLog.">
+      <div class="slide-head">
+        <div class="head-row">
+          <p class="kicker"><span class="dot"></span>3.3 Sơ đồ thiết kế · 2 / 4</p>
+          <span class="slide-tag">19 JPA Entities · 4 Miền nghiệp vụ</span>
+        </div>
+        <h2>Sơ Đồ Lớp &amp; Mô Hình Dữ Liệu (Class Diagram)</h2>
+      </div>
+
+      <div class="body">
+        <div class="grid-2">
+          <div class="card top-navy">
+            <span class="card-kicker">Miền 01 · Người dùng &amp; Phân quyền RBAC</span>
+            <h3>BaseUser → Customer / Staff · Role · Permission</h3>
+            <ul class="check-list">
+              <li><span class="ic-dot">1</span><span><strong><code>BaseUser</code></strong> (<code>@MappedSuperclass</code>): <code>id (UUID)</code>, <code>fullName</code>, <code>email</code>, <code>phoneNumber</code>, <code>password</code>, <code>status</code>, <code>@Version</code>.</span></li>
+              <li><span class="ic-dot">2</span><span><strong><code>Customer</code></strong> (<code>address</code>) &amp; <strong><code>Staff</code></strong> (<code>staffCode</code>, N–1 <code>Role</code>) kế thừa <code>BaseUser</code>.</span></li>
+              <li><span class="ic-dot">3</span><span><strong><code>Role</code></strong> N–N <strong><code>Permission</code></strong> (27 quyền CRUD) &amp; <strong><code>RefreshToken</code></strong> quản lý phiên đăng nhập.</span></li>
+            </ul>
+          </div>
+
+          <div class="card top-steel">
+            <span class="card-kicker">Miền 02 · Quản lý Vận tải</span>
+            <h3>Route · Vehicle · Seat · Trip</h3>
+            <ul class="check-list">
+              <li><span class="ic-dot">1</span><span><strong><code>Route</code></strong>: <code>departureLocation</code>, <code>arrivalLocation</code>, <code>distanceKm</code>, <code>durationMinutes</code>, <code>basePrice</code>.</span></li>
+              <li><span class="ic-dot">2</span><span><strong><code>Vehicle</code></strong> (1–N <strong><code>Seat</code></strong>): <code>licensePlate</code>, <code>type</code>, <code>totalSeats</code> → tự sinh sơ đồ ghế 2 tầng (<code>floor</code>, <code>seatName</code>).</span></li>
+              <li><span class="ic-dot">3</span><span><strong><code>Trip</code></strong> (N–1 <code>Route</code>, N–1 <code>Vehicle</code>): <code>departureTime</code>, <code>price</code>, <code>status</code> (<code>SCHEDULED / RUNNING / COMPLETED</code>).</span></li>
+            </ul>
+          </div>
+
+          <div class="card top-indigo">
+            <span class="card-kicker">Miền 03 · Đặt vé, Thanh toán &amp; Hủy vé</span>
+            <h3>Booking · Ticket · Payment · CancelRequest</h3>
+            <ul class="check-list">
+              <li><span class="ic-dot">1</span><span><strong><code>Booking</code></strong> (N–1 <code>Customer</code>, N–1 <code>Trip</code>, 1–N <code>Ticket</code>): <code>totalPrice</code>, <code>status</code> (<code>PENDING_PAYMENT / PAID / CANCELLED</code>).</span></li>
+              <li><span class="ic-dot">2</span><span><strong><code>Ticket</code></strong> (N–1 <code>Seat</code>): <code>ticketCode</code>, <code>qrCode (Base64 PNG)</code>, <code>status</code> (<code>ISSUED / USED / CANCELLED</code>).</span></li>
+              <li><span class="ic-dot">3</span><span><strong><code>Payment</code></strong> (1–1 <code>Booking</code>, <code>transactionId</code>) · <strong><code>CancelRequest</code></strong> &amp; <strong><code>CancellationFinancialRecord</code></strong> đối soát phí/hoàn tiền.</span></li>
+            </ul>
+          </div>
+
+          <div class="card top-gold">
+            <span class="card-kicker">Miền 04 · AI Chatbot, Tracking &amp; Kiểm toán</span>
+            <h3>ChatConversation · UserSession · AuditLog</h3>
+            <ul class="check-list">
+              <li><span class="ic-dot">1</span><span><strong><code>ChatConversation</code></strong> &amp; bảng <strong><code>vector_store</code></strong> (pgvector HNSW) phục vụ lịch sử chat và tìm kiếm ngữ nghĩa.</span></li>
+              <li><span class="ic-dot">2</span><span><strong><code>UserSession</code></strong> (1–N <strong><code>PageView</code></strong>, 1–N <strong><code>UserAction</code></strong>) &amp; <strong><code>UserRecommendation</code></strong> phục vụ phân tích hành vi &amp; gợi ý AI.</span></li>
+              <li><span class="ic-dot">3</span><span><strong><code>AuditLog</code></strong> ghi nhận tự động qua AOP mọi thao tác quản trị quan trọng.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 12: SƠ ĐỒ KIẾN TRÚC & TRIỂN KHAI (Slide 12 + 13 mẫu 022)       -->
+    <!-- =================================================================== -->
+    <section class="slide" data-sec="3.3 Sơ đồ · 3/4" data-title="Sơ Đồ Kiến Trúc & Triển Khai Hệ Thống"
+      data-notes="<b>Thời lượng ~50 giây:</b> Đây là sơ đồ kiến trúc 3 tầng và hạ tầng triển khai thực tế: Người dùng truy cập React SPA chạy trên Vite (cổng 5173) có gắn hook useUserTracker. Mọi yêu cầu đi qua REST API (cổng 8080) qua bộ lọc JWT Security, định tuyến tới 16 module nghiệp vụ Spring Boot, kết nối tới Docker PostgreSQL 16 (có sẵn pgvector) và Docker Redis, cùng 3 dịch vụ bên ngoài là OpenAI API, VNPay và Gmail SMTP.">
+      <div class="slide-head">
+        <div class="head-row">
+          <p class="kicker"><span class="dot"></span>3.3 Sơ đồ thiết kế · 3 / 4</p>
+          <span class="slide-tag">Application Architecture &amp; Deployment</span>
+        </div>
+        <h2>Sơ Đồ Kiến Trúc &amp; Triển Khai Hệ Thống</h2>
+      </div>
+
+      <div class="body">
+        <div class="diagram-box">
+          <svg viewBox="0 0 1660 640" xmlns="http://www.w3.org/2000/svg" font-family="Be Vietnam Pro, Arial, sans-serif">
+            <defs>
+              <marker id="arrSolid" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+                <path d="M1,1 L10,6 L1,11 Z" fill="#05066D" />
+              </marker>
+            </defs>
+
+            <!-- LAYER 1: CLIENT -->
+            <rect x="28" y="42" width="370" height="556" rx="18" fill="#FFFFFF" stroke="#337096" stroke-width="2.2" />
+            <rect x="28" y="42" width="370" height="54" rx="18" fill="#337096" />
+            <text x="213" y="75" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="800">1. TẦNG CLIENT (FRONTEND)</text>
+
+            <rect x="54" y="122" width="318" height="118" rx="12" fill="#EDF2FF" stroke="#B0C5FF" stroke-width="1.6" />
+            <text x="213" y="152" text-anchor="middle" fill="#05066D" font-size="17" font-weight="800">React 19 + TypeScript + Vite</text>
+            <text x="213" y="178" text-anchor="middle" fill="#334155" font-size="14">Cổng Khách hàng &amp; Cổng Admin/Staff</text>
+            <text x="213" y="202" text-anchor="middle" fill="#337096" font-size="13.5" font-weight="700">Port :5173 · Axios + JWT Interceptor</text>
+
+            <rect x="54" y="264" width="318" height="114" rx="12" fill="#F3F6FC" stroke="#D7E1F1" stroke-width="1.6" />
+            <text x="213" y="294" text-anchor="middle" fill="#05066D" font-size="16" font-weight="800">Hook useUserTracker.ts</text>
+            <text x="213" y="320" text-anchor="middle" fill="#334155" font-size="13.5">Heartbeat 8s (Active/Idle)</text>
+            <text x="213" y="344" text-anchor="middle" fill="#334155" font-size="13.5">PageView · Section Dwell · Click · Merge</text>
+
+            <rect x="54" y="402" width="318" height="164" rx="12" fill="#FFF8DB" stroke="#F4D06F" stroke-width="1.6" />
+            <text x="213" y="432" text-anchor="middle" fill="#7A4F01" font-size="16" font-weight="800">ChatbotWidget &amp; E-Ticket UI</text>
+            <text x="213" y="460" text-anchor="middle" fill="#334155" font-size="13.5">• Ẩn widget khi chưa đăng nhập</text>
+            <text x="213" y="486" text-anchor="middle" fill="#334155" font-size="13.5">• Đặt vé, Sơ đồ ghế &amp; Hủy vé trực tiếp</text>
+            <text x="213" y="512" text-anchor="middle" fill="#334155" font-size="13.5">• Hiển thị &amp; In vé điện tử QR</text>
+            <text x="213" y="538" text-anchor="middle" fill="#334155" font-size="13.5">• Gợi ý chuyến xe cá nhân hóa</text>
+
+            <!-- ARROW 1 -> 2 -->
+            <line x1="398" y1="320" x2="466" y2="320" stroke="#05066D" stroke-width="2.6" marker-end="url(#arrSolid)" />
+            <text x="432" y="302" text-anchor="middle" fill="#05066D" font-size="13" font-weight="800">HTTPS</text>
+            <text x="432" y="344" text-anchor="middle" fill="#337096" font-size="12.5" font-weight="700">REST/JWT</text>
+
+            <!-- LAYER 2: BACKEND -->
+            <rect x="476" y="42" width="600" height="556" rx="18" fill="#FFFFFF" stroke="#05066D" stroke-width="2.5" />
+            <rect x="476" y="42" width="600" height="54" rx="18" fill="#05066D" />
+            <text x="776" y="75" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="800">2. TẦNG APPLICATION (SPRING BOOT 4 · :8080)</text>
+
+            <rect x="504" y="116" width="544" height="64" rx="10" fill="#B0C5FF" stroke="#05066D" stroke-width="1.6" />
+            <text x="776" y="145" text-anchor="middle" fill="#05066D" font-size="16" font-weight="800">Spring Security Filter Chain · JWT + RBAC (27 quyền) + AOP Audit</text>
+            <text x="776" y="168" text-anchor="middle" fill="#1B2A52" font-size="13">Chặn Guest 401 tại /api/chatbot/** · Phân quyền @PreAuthorize</text>
+
+            <!-- 4 Module Boxes -->
+            <rect x="504" y="200" width="260" height="174" rx="12" fill="#F3F6FC" stroke="#337096" stroke-width="1.6" />
+            <text x="634" y="228" text-anchor="middle" fill="#05066D" font-size="15.5" font-weight="800">Core Booking &amp; Vận tải</text>
+            <text x="634" y="254" text-anchor="middle" fill="#334155" font-size="13.5">route · vehicle · seat · trip</text>
+            <text x="634" y="280" text-anchor="middle" fill="#334155" font-size="13.5">booking · ticket · payment</text>
+            <text x="634" y="306" text-anchor="middle" fill="#334155" font-size="13.5">cancelrequest · SeatHoldRedis</text>
+            <text x="634" y="338" text-anchor="middle" fill="#157347" font-size="13" font-weight="700">ZXing QR + @Async Email</text>
+
+            <rect x="788" y="200" width="260" height="174" rx="12" fill="#EDF2FF" stroke="#05066D" stroke-width="1.6" />
+            <text x="918" y="228" text-anchor="middle" fill="#05066D" font-size="15.5" font-weight="800">AI Chatbot &amp; Vector RAG</text>
+            <text x="918" y="254" text-anchor="middle" fill="#334155" font-size="13.5">aivector · ChatbotService</text>
+            <text x="918" y="280" text-anchor="middle" fill="#334155" font-size="13.5">ChatIntentClassifier</text>
+            <text x="918" y="306" text-anchor="middle" fill="#334155" font-size="13.5">Booking &amp; Cancellation Tools</text>
+            <text x="918" y="338" text-anchor="middle" fill="#B42318" font-size="13" font-weight="700">Firewall + Cross-User PII Guard</text>
+
+            <rect x="504" y="396" width="260" height="176" rx="12" fill="#F3F6FC" stroke="#45467E" stroke-width="1.6" />
+            <text x="634" y="424" text-anchor="middle" fill="#05066D" font-size="15.5" font-weight="800">Tracking &amp; Gợi ý AI</text>
+            <text x="634" y="452" text-anchor="middle" fill="#334155" font-size="13.5">tracking · recommendation</text>
+            <text x="634" y="478" text-anchor="middle" fill="#334155" font-size="13.5">Identity Stitching (Guest → User)</text>
+            <text x="634" y="504" text-anchor="middle" fill="#334155" font-size="13.5">6 Persona + 0.6/0.4 Hybrid Score</text>
+            <text x="634" y="534" text-anchor="middle" fill="#337096" font-size="13" font-weight="700">Cron Refresh Cache</text>
+
+            <rect x="788" y="396" width="260" height="176" rx="12" fill="#F3F6FC" stroke="#45467E" stroke-width="1.6" />
+            <text x="918" y="424" text-anchor="middle" fill="#05066D" font-size="15.5" font-weight="800">Quản trị &amp; Báo cáo</text>
+            <text x="918" y="452" text-anchor="middle" fill="#334155" font-size="13.5">user · role · report · audit</text>
+            <text x="918" y="478" text-anchor="middle" fill="#334155" font-size="13.5">Xuất báo cáo Excel / PDF</text>
+            <text x="918" y="504" text-anchor="middle" fill="#334155" font-size="13.5">POS Quầy &amp; Check-in QR</text>
+            <text x="918" y="534" text-anchor="middle" fill="#337096" font-size="13" font-weight="700">Spring Data JPA (21 Repos)</text>
+
+            <!-- ARROW 2 -> 3 -->
+            <line x1="1076" y1="220" x2="1152" y2="170" stroke="#05066D" stroke-width="2.4" marker-end="url(#arrSolid)" />
+            <line x1="1076" y1="330" x2="1152" y2="330" stroke="#05066D" stroke-width="2.4" marker-end="url(#arrSolid)" />
+            <line x1="1076" y1="460" x2="1152" y2="495" stroke="#05066D" stroke-width="2.4" marker-end="url(#arrSolid)" />
+
+            <!-- LAYER 3: DATA & EXTERNAL -->
+            <rect x="1162" y="42" width="470" height="556" rx="18" fill="#FFFFFF" stroke="#45467E" stroke-width="2.2" />
+            <rect x="1162" y="42" width="470" height="54" rx="18" fill="#45467E" />
+            <text x="1397" y="75" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="800">3. DỮ LIỆU &amp; DỊCH VỤ NGOÀI</text>
+
+            <rect x="1190" y="120" width="414" height="136" rx="12" fill="#EDF2FF" stroke="#05066D" stroke-width="1.8" />
+            <text x="1397" y="150" text-anchor="middle" fill="#05066D" font-size="17" font-weight="800">Docker: PostgreSQL 16 + pgvector</text>
+            <text x="1397" y="178" text-anchor="middle" fill="#334155" font-size="14">Port :6666 · 19 bảng nghiệp vụ</text>
+            <text x="1397" y="204" text-anchor="middle" fill="#337096" font-size="13.5" font-weight="700">Chỉ mục HNSW 1536d (Route/Trip/Vehicle)</text>
+            <text x="1397" y="232" text-anchor="middle" fill="#157347" font-size="13" font-weight="700">Zero-PII Vector Store</text>
+
+            <rect x="1190" y="276" width="414" height="114" rx="12" fill="#FFF8DB" stroke="#F4D06F" stroke-width="1.8" />
+            <text x="1397" y="306" text-anchor="middle" fill="#7A4F01" font-size="17" font-weight="800">Docker: Redis Cache &amp; Lock</text>
+            <text x="1397" y="334" text-anchor="middle" fill="#334155" font-size="14">Port :6379 · Khóa ghế tạm TTL 5 phút</text>
+            <text x="1397" y="360" text-anchor="middle" fill="#334155" font-size="13.5">Cache gợi ý chuyến &amp; phiên đặt vé AI</text>
+
+            <rect x="1190" y="410" width="414" height="162" rx="12" fill="#E9F7EF" stroke="#157347" stroke-width="1.8" />
+            <text x="1397" y="440" text-anchor="middle" fill="#157347" font-size="17" font-weight="800">Dịch vụ tích hợp bên ngoài</text>
+            <text x="1397" y="470" text-anchor="middle" fill="#334155" font-size="14">• <strong>OpenAI API</strong> (gpt-4o-mini + embeddings)</text>
+            <text x="1397" y="500" text-anchor="middle" fill="#334155" font-size="14">• <strong>VNPay Sandbox</strong> (Thanh toán HMAC-SHA512)</text>
+            <text x="1397" y="530" text-anchor="middle" fill="#334155" font-size="14">• <strong>Gmail SMTP :587</strong> (OTP &amp; Vé QR inline)</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 13: SƠ ĐỒ LUỒNG AI CHATBOT & BẢO MẬT 3 LỚP (Giống Slide 14)    -->
+    <!-- =================================================================== -->
+    <section class="slide" data-sec="3.3 Sơ đồ · 4/4" data-title="Sơ Đồ Luồng Xử Lý AI Chatbot & Bảo Mật 3 Lớp"
+      data-notes="<b>Thời lượng ~55 giây:</b> Giống sơ đồ Chatbot Flow chuẩn học thuật, luồng xử lý của Trợ lý VEXE đi qua 5 bước chặt chẽ: (1) Kiểm tra JWT chặn khách vãng lai 401; (2) Tường lửa bảo mật chặn Prompt Injection, SQLi, đòi mật khẩu; (3) Phân loại ý định người dùng thành 6 nhánh; (4) Với nhánh xem/hủy vé, áp dụng lớp Cross-User PII Guard đối chiếu tên/email/SĐT trong câu hỏi với chính tài khoản JWT — nếu hỏi vé người khác lập tức từ chối bảo mật; (5) Cuối cùng thực thi RAG trên pgvector (chỉ chứa tuyến/chuyến/xe công khai) hoặc Tool Calling đặt/hủy vé có xác nhận 2 bước.">
+      <div class="slide-head">
+        <div class="head-row">
+          <p class="kicker"><span class="dot"></span>3.3 Sơ đồ thiết kế · 4 / 4</p>
+          <span class="slide-tag">Chatbot Flow &amp; 3-Layer Security Defense</span>
+        </div>
+        <h2>Sơ Đồ Luồng AI Chatbot &amp; Cơ Chế Bảo Mật 3 Lớp</h2>
+      </div>
+
+      <div class="body">
+        <div class="diagram-box">
+          <svg viewBox="0 0 1660 540" xmlns="http://www.w3.org/2000/svg" font-family="Be Vietnam Pro, Arial, sans-serif">
+            <defs>
+              <marker id="arrFlow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+                <path d="M1,1 L10,6 L1,11 Z" fill="#05066D" />
+              </marker>
+              <marker id="arrRed" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+                <path d="M1,1 L10,6 L1,11 Z" fill="#B42318" />
+              </marker>
+            </defs>
+
+            <!-- Step 1: User Query + JWT -->
+            <rect x="24" y="160" width="235" height="122" rx="14" fill="#EDF2FF" stroke="#05066D" stroke-width="2" />
+            <text x="141" y="196" text-anchor="middle" fill="#05066D" font-size="16" font-weight="800">1. Câu hỏi + JWT</text>
+            <text x="141" y="224" text-anchor="middle" fill="#334155" font-size="13.5">POST /api/chatbot/ask</text>
+            <text x="141" y="250" text-anchor="middle" fill="#337096" font-size="13" font-weight="700">Lớp 1: Xác thực chủ sở hữu</text>
+
+            <!-- Reject Guest -->
+            <line x1="141" y1="282" x2="141" y2="390" stroke="#B42318" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrRed)" />
+            <text x="150" y="344" fill="#B42318" font-size="12.5" font-weight="700">Chưa đăng nhập</text>
+            <rect x="34" y="400" width="215" height="86" rx="12" fill="#FEF3F2" stroke="#B42318" stroke-width="1.8" />
+            <text x="141" y="434" text-anchor="middle" fill="#B42318" font-size="15" font-weight="800">Chặn 401 Unauthorized</text>
+            <text x="141" y="460" text-anchor="middle" fill="#334155" font-size="12.5">Widget ẩn ở khách vãng lai</text>
+
+            <line x1="259" y1="221" x2="322" y2="221" stroke="#05066D" stroke-width="2.2" marker-end="url(#arrFlow)" />
+
+            <!-- Step 2: Security Firewall -->
+            <rect x="332" y="160" width="250" height="122" rx="14" fill="#FFF8DB" stroke="#B78103" stroke-width="2" />
+            <text x="457" y="196" text-anchor="middle" fill="#7A4F01" font-size="16" font-weight="800">2. Security Firewall</text>
+            <text x="457" y="224" text-anchor="middle" fill="#334155" font-size="13.5">Chặn Prompt Injection, SQLi,</text>
+            <text x="457" y="248" text-anchor="middle" fill="#334155" font-size="13.5">đòi mật khẩu / dữ liệu nội bộ</text>
+
+            <line x1="457" y1="282" x2="457" y2="390" stroke="#B42318" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrRed)" />
+            <text x="466" y="344" fill="#B42318" font-size="12.5" font-weight="700">Vi phạm an toàn</text>
+            <rect x="344" y="400" width="226" height="86" rx="12" fill="#FEF3F2" stroke="#B42318" stroke-width="1.8" />
+            <text x="457" y="434" text-anchor="middle" fill="#B42318" font-size="15" font-weight="800">Từ chối lập tức</text>
+            <text x="457" y="460" text-anchor="middle" fill="#334155" font-size="12.5">Không gọi LLM / Database</text>
+
+            <line x1="582" y1="221" x2="646" y2="221" stroke="#05066D" stroke-width="2.2" marker-end="url(#arrFlow)" />
+
+            <!-- Step 3: Intent Classifier -->
+            <rect x="656" y="150" width="250" height="142" rx="14" fill="#B0C5FF" stroke="#05066D" stroke-width="2.2" />
+            <text x="781" y="186" text-anchor="middle" fill="#05066D" font-size="16" font-weight="800">3. Intent Classifier</text>
+            <text x="781" y="214" text-anchor="middle" fill="#1B2A52" font-size="13.5">• SEARCH_TRIPS / GENERAL</text>
+            <text x="781" y="238" text-anchor="middle" fill="#1B2A52" font-size="13.5">• BOOK_TICKET / PAYMENT</text>
+            <text x="781" y="262" text-anchor="middle" fill="#1B2A52" font-size="13.5">• VIEW_MY_BOOKINGS / CANCEL</text>
+
+            <!-- Branch A: RAG pgvector -->
+            <line x1="906" y1="184" x2="994" y2="96" stroke="#05066D" stroke-width="2.2" marker-end="url(#arrFlow)" />
+            <rect x="1004" y="34" width="626" height="122" rx="14" fill="#FFFFFF" stroke="#337096" stroke-width="2" />
+            <text x="1032" y="68" fill="#05066D" font-size="16" font-weight="800">Nhánh A · Tư vấn &amp; Tra cứu chuyến (Zero-PII RAG)</text>
+            <text x="1032" y="96" fill="#334155" font-size="14">• Truy vấn <strong>pgvector HNSW</strong> (chỉ embed Route / Trip / Vehicle công khai — không có PII).</text>
+            <text x="1032" y="122" fill="#334155" font-size="14">• Lọc chỉ chuyến tương lai → OpenAI <code>gpt-4o-mini</code> tổng hợp câu trả lời tiếng Việt tự nhiên.</text>
+
+            <!-- Branch B: Booking Tool Calling -->
+            <line x1="906" y1="221" x2="994" y2="236" stroke="#05066D" stroke-width="2.2" marker-end="url(#arrFlow)" />
+            <rect x="1004" y="182" width="626" height="122" rx="14" fill="#E9F7EF" stroke="#157347" stroke-width="2" />
+            <text x="1032" y="216" fill="#157347" font-size="16" font-weight="800">Nhánh B · Đặt vé đa bước (Spring AI Tool Calling)</text>
+            <text x="1032" y="244" fill="#334155" font-size="14">• Tìm chuyến → Chọn ghế cạnh nhau → Giữ ghế Redis 5p → Thanh toán QR mô phỏng.</text>
+            <text x="1032" y="270" fill="#334155" font-size="14">• Phát hành vé QR &amp; tự động gửi <strong>Email vé điện tử kèm QR inline</strong>.</text>
+
+            <!-- Branch C: View/Cancel + Cross-User PII Guard -->
+            <line x1="906" y1="264" x2="994" y2="394" stroke="#05066D" stroke-width="2.2" marker-end="url(#arrFlow)" />
+            <rect x="1004" y="330" width="626" height="176" rx="14" fill="#FFFFFF" stroke="#05066D" stroke-width="2.2" />
+            <text x="1032" y="364" fill="#05066D" font-size="16" font-weight="800">Nhánh C · Xem &amp; Hủy vé + Cross-User PII Guard (Lớp 3)</text>
+            <text x="1032" y="394" fill="#B42318" font-size="14" font-weight="700">• Kiểm tra tên / email / SĐT trong câu hỏi so với chủ tài khoản JWT hiện tại:</text>
+            <text x="1032" y="422" fill="#334155" font-size="14">  - Khác chủ tài khoản (VD: hỏi tên “Trường Sơn”) → Chặn ngay <code>SECURITY_REJECTED</code>.</text>
+            <text x="1032" y="450" fill="#334155" font-size="14">  - Đúng chủ tài khoản → Trả thẻ <code>MY_BOOKINGS</code> từ CSDL hoặc xem trước phí hủy 2 bước.</text>
+            <text x="1032" y="478" fill="#157347" font-size="13.5" font-weight="700">• Bắt buộc người dùng xác nhận tường minh mới thực thi hủy vé &amp; nhả ghế.</text>
+          </svg>
+        </div>
+
+        <div class="callout steel">
+          <strong>3 Lớp Bảo Vệ Dữ Liệu AI:</strong> (1) <strong>Zero-PII Vector Store</strong> (không embed thông tin khách/vé) · (2) <strong>JWT Identity Isolation</strong> (chỉ truy vấn đơn theo chủ token) · (3) <strong>Cross-User PII Guard</strong> (từ chối ngay khi phát hiện hỏi tên/email/SĐT tài khoản khác).
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 14: SECTION DIVIDER — 4. HIỆN THỰC ỨNG DỤNG (Nền #B0C5FF)      -->
+    <!-- =================================================================== -->
+    <section class="slide divider" data-sec="4. Hiện thực ứng dụng" data-title="4. Hiện Thực Ứng Dụng & Demo"
+      data-notes="<b>Chuyển phần (~10 giây):</b> Chuyển sang Phần 4 — Hiện thực ứng dụng. Em sẽ trình bày nhanh các màn hình giao diện thực tế đã hoàn thiện của 4 phân hệ chính, bấm vào ảnh bất kỳ có thể phóng to, hoặc bấm phím V để mở kho Video Demo.">
+      <div class="divider-decor"></div>
+      <div class="divider-decor-2"></div>
+      <span class="divider-num">Phần 04</span>
+      <h1>4. Hiện Thực Ứng Dụng</h1>
+      <p class="divider-sub">
+        Minh họa trực quan các giao diện và luồng hoạt động thực tế trên dữ liệu thật (PostgreSQL + pgvector + Redis + VNPay + SMTP).
+      </p>
+      <div class="divider-pills">
+        <span class="divider-pill">4.1 Đặt vé, Giữ chỗ Redis &amp; Vé QR</span>
+        <span class="divider-pill">4.2 Trợ lý AI Chatbot</span>
+        <span class="divider-pill">4.3 Tracking &amp; Gợi ý AI</span>
+        <span class="divider-pill">4.4 Quản trị POS, RBAC &amp; Báo cáo</span>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 15: 4.1 ĐẶT VÉ, GIỮ GHẾ REDIS & VÉ QR + EMAIL                  -->
+    <!-- =================================================================== -->
+    <section class="slide" data-sec="4.1 Hiện thực · Đặt vé" data-title="4.1 Đặt Vé, Giữ Ghế Redis & Vé Điện Tử QR"
+      data-notes="<b>Thời lượng ~45 giây:</b> Ở phân hệ đặt vé, hành khách chọn ghế trên sơ đồ 2 tầng (Tầng dưới A, Tầng trên B). Khi chuyển sang trang thanh toán, hệ thống tự động khóa ghế 5 phút bằng Redis TTL kèm đồng hồ đếm ngược. Thanh toán xong lập tức sinh thẻ lên xe E-Ticket mã QR ZXing và gửi Email xác nhận kèm ảnh QR nhúng trực tiếp vào Gmail khách hàng.">
+      <div class="slide-head">
+        <div class="head-row">
+          <p class="kicker"><span class="dot"></span>4.1 Hiện thực ứng dụng · Luồng đặt vé</p>
+          <span class="slide-tag">Click vào ảnh để phóng to</span>
+        </div>
+        <h2>4.1 Chọn Ghế 2 Tầng, Giữ Chỗ Redis &amp; Vé Điện Tử QR</h2>
+      </div>
+
+      <div class="body">
+        <div class="demo-grid">
+          <div class="shot-card">
             <div class="shot-bar">
               <div class="shot-dots"><i></i><i></i><i></i></div>
-              <span class="shot-url">vexe.vn · Giao diện thực tế đang vận hành</span>
+              <span>/checkout · Sơ đồ ghế 2 tầng &amp; Đếm ngược giữ ghế Redis</span>
             </div>
             <div class="shot-body">
-              <img src="./assets/shots/01-landing-search.png" alt="Giao diện chính hệ thống VEXE" />
+              <img src="./assets/shots/03-seat-checkout.png" alt="Chọn ghế 2 tầng và giữ chỗ Redis" />
             </div>
+            <div class="shot-caption">Khóa ghế tạm 5 phút bằng Redis (<code>SET NX EX</code>) chống 2 khách đặt trùng cùng vị trí.</div>
+          </div>
+
+          <div class="shot-card">
+            <div class="shot-bar">
+              <div class="shot-dots"><i></i><i></i><i></i></div>
+              <span>/booking-success · Thanh toán thành công &amp; Thẻ lên xe QR</span>
+            </div>
+            <div class="shot-body">
+              <img src="./assets/shots/04-payment-eticket.png" alt="Thanh toán thành công và vé điện tử QR" />
+            </div>
+            <div class="shot-caption">Phát hành mã QR ZXing 300×300, cho phép in PDF và tự động gửi Email vé kèm QR inline.</div>
           </div>
         </div>
-      </div>
 
-      <div class="metric-strip">
-        <div class="metric-cell">
-          <div class="metric-k">Dữ liệu vận hành</div>
-          <div class="metric-v acc">19 tuyến</div>
-          <div class="metric-s">180 chuyến · 20 xe · 64 chuyến sắp chạy</div>
+        <div class="demo-points">
+          <div class="mini-point"><strong>Tự động giải phóng ghế</strong>Hết 5 phút chưa thanh toán, Redis tự hủy khóa để khách khác đặt.</div>
+          <div class="mini-point"><strong>Email vé điện tử đầy đủ</strong>Gửi <code>@Async</code> qua Gmail SMTP kèm mã đơn, tuyến, giờ đến và ảnh QR <code>cid:</code>.</div>
+          <div class="mini-point"><strong>Hậu mãi linh hoạt</strong>Khách xem lại vé, đổi ghế hoặc gửi yêu cầu hủy ngay tại mục <em>Vé của tôi</em>.</div>
         </div>
-        <div class="metric-cell">
-          <div class="metric-k">Cơ sở dữ liệu Vector</div>
-          <div class="metric-v ok">147 vector</div>
-          <div class="metric-s">pgvector 1536 chiều · chỉ mục HNSW</div>
-        </div>
-        <div class="metric-cell">
-          <div class="metric-k">Dữ liệu hành vi thật</div>
-          <div class="metric-v warn">369+ phiên</div>
-          <div class="metric-s">1.258 lượt xem · 923 tương tác</div>
-        </div>
-        <div class="metric-cell">
-          <div class="metric-k">Kiểm thử tự động</div>
-          <div class="metric-v">95 / 95</div>
-          <div class="metric-s">Full-stack PASS · 27 quyền RBAC</div>
-        </div>
-      </div>
-
-      <div class="hero-foot">
-        <span><strong>Thực hiện:</strong> Nhóm 01 — Khoa CNTT, ĐH Công nghiệp TP.HCM (IUH)</span>
-        <span><strong>Báo cáo &amp; Demo:</strong> 03 / 12 / 2026</span>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- SLIDE 02: KIẾN TRÚC & BỐ CỤC HỆ THỐNG                               -->
+    <!-- SLIDE 16: 4.2 TRỢ LÝ AI CHATBOT (RAG & TOOL CALLING)                 -->
     <!-- =================================================================== -->
-    <section class="slide" data-sec="Tổng quan" data-title="Kiến Trúc 3 Tầng & Các Phân Hệ Chính"
-      data-notes="<b>Thời lượng ~1 phút:</b> Về mặt kỹ thuật, hệ thống chia làm 3 tầng quen thuộc: giao diện React + TypeScript ở phía người dùng, Backend Spring Boot Java 21 xử lý nghiệp vụ và AI, còn tầng dữ liệu kết hợp PostgreSQL (gắn sẵn extension pgvector để vừa lưu bảng nghiệp vụ vừa lưu vector) cùng Redis dùng để giữ ghế 5 phút và cache gợi ý.">
+    <section class="slide" data-sec="4.2 Hiện thực · AI Chatbot" data-title="4.2 Trợ Lý AI Chatbot (Vector RAG & Đặt/Hủy Vé)"
+      data-notes="<b>Thời lượng ~45 giây:</b> Trợ lý AI VEXE chỉ mở cho khách đã đăng nhập. Bên trái là giao diện hỏi đáp chuyến xe bằng tiếng Việt tự nhiên: hệ thống truy xuất đúng chuyến sắp chạy từ pgvector và PostgreSQL. Bên phải là luồng đặt vé và hủy vé tương tác trực tiếp ngay trong khung chat, đồng thời bảo vệ nghiêm ngặt bằng tường lửa và lớp chặn tra cứu chéo PII.">
       <div class="slide-head">
         <div class="head-row">
-          <p class="kicker"><span class="dot"></span>Tổng quan hệ thống</p>
-          <span class="slide-tag">16 module Backend · 1 CSDL hợp nhất</span>
+          <p class="kicker"><span class="dot"></span>4.2 Hiện thực ứng dụng · Trợ lý AI</p>
+          <span class="slide-tag">pgvector RAG · Tool Calling · Bảo mật 3 lớp</span>
         </div>
-        <h2>Kiến Trúc 3 Tầng: Dễ Mở Rộng, Dùng Chung 1 PostgreSQL Cho Cả Vector</h2>
+        <h2>4.2 Trợ Lý AI Chatbot: Tư Vấn RAG &amp; Đặt/Hủy Vé Trong Chat</h2>
       </div>
 
       <div class="body">
-        <div class="pipe">
-          <div class="ruled-col acc">
-            <div class="col-num">01 / GIAO DIỆN NGƯỜI DÙNG</div>
-            <h3>React 19 · TypeScript</h3>
-            <p>Phục vụ cả hành khách (tìm chuyến, chọn ghế, vé QR, Chatbot) lẫn nhân viên nhà xe (bán vé quầy, soát vé, tracking, báo cáo).</p>
-            <div class="tags">
-              <span class="tag acc">Vite + Tailwind</span>
-              <span class="tag">SDK Tracking Heartbeat</span>
+        <div class="demo-grid">
+          <div class="shot-card">
+            <div class="shot-bar">
+              <div class="shot-dots"><i></i><i></i><i></i></div>
+              <span>Chatbot RAG · Tra cứu chuyến thật từ PostgreSQL + pgvector</span>
             </div>
+            <div class="shot-body">
+              <img src="./assets/shots/07-chatbot-rag.png" alt="Chatbot RAG tra cứu chuyến xe" />
+            </div>
+            <div class="shot-caption">Hiểu tiếng Việt tự nhiên (“Sài Gòn đi Đà Lạt tối mai”), chỉ trả chuyến tương lai có thật.</div>
           </div>
 
-          <div class="pipe-arr">⇄</div>
-
-          <div class="ruled-col ok">
-            <div class="col-num">02 / XỬ LÝ NGHIỆP VỤ &amp; AI</div>
-            <h3>Spring Boot · Java 21</h3>
-            <p>Cung cấp REST API bảo mật bằng JWT, tích hợp Spring AI cho Chatbot đặt/hủy vé và bộ máy tính điểm gợi ý hành trình.</p>
-            <div class="tags">
-              <span class="tag ok">Spring Security RBAC</span>
-              <span class="tag ok">Spring AI</span>
+          <div class="shot-card">
+            <div class="shot-bar">
+              <div class="shot-dots"><i></i><i></i><i></i></div>
+              <span>Chatbot Tool Calling · Đặt vé, Thanh toán &amp; Hủy vé 2 bước</span>
             </div>
-          </div>
-
-          <div class="pipe-arr">⇄</div>
-
-          <div class="ruled-col warn">
-            <div class="col-num">03 / DỮ LIỆU &amp; TỐC ĐỘ</div>
-            <h3>PostgreSQL + pgvector · Redis</h3>
-            <p>Lưu bảng nghiệp vụ và <strong>vector tìm kiếm ngữ nghĩa chung 1 PostgreSQL</strong>; Redis đảm nhận khóa ghế 5 phút và cache gợi ý.</p>
-            <div class="tags">
-              <span class="tag warn">pgvector HNSW</span>
-              <span class="tag warn">Redis TTL Lock</span>
+            <div class="shot-body">
+              <img src="./assets/shots/08-chatbot-booking-flow.png" alt="Chatbot đặt vé và hủy vé trong khung chat" />
             </div>
+            <div class="shot-caption">Chọn chuyến, giữ ghế, thanh toán mô phỏng &amp; xem/hủy vé trực tiếp ngay trong khung chat.</div>
           </div>
         </div>
 
-        <table class="ed-tbl" style="margin-top: 8px;">
-          <thead>
-            <tr>
-              <th style="width: 24%;">Nhóm chức năng</th>
-              <th style="width: 30%;">Thư mục nguồn Backend</th>
-              <th style="width: 46%;">Giải quyết bài toán gì?</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>1. Luồng đặt vé &amp; Hậu mãi</strong></td>
-              <td><span class="ic">booking · seat · payment · ticket</span></td>
-              <td>Tìm chuyến, giữ ghế không trùng, thanh toán QR, xuất vé điện tử, đổi ghế &amp; soát vé lên xe</td>
-            </tr>
-            <tr>
-              <td><strong>2. Vector AI &amp; Chatbot</strong></td>
-              <td><span class="ic">aivector · chatbot</span></td>
-              <td>Hỏi đáp chuyến xe bằng tiếng Việt tự nhiên, chặn hỏi thông tin nhạy cảm, đặt/hủy vé ngay trong chat</td>
-            </tr>
-            <tr>
-              <td><strong>3. Tracking &amp; Gợi ý</strong></td>
-              <td><span class="ic">tracking · recommendation</span></td>
-              <td>Biết khách đang xem hay treo tab, gom lịch sử thành hành trình A–Z và gợi ý đúng chuyến khách cần</td>
-            </tr>
-            <tr>
-              <td><strong>4. Quản trị nhà xe</strong></td>
-              <td><span class="ic">user · role · report · audit</span></td>
-              <td>Phân quyền chi tiết 27 thao tác CRUD, báo cáo doanh thu xuất Excel/PDF, duyệt hủy vé &amp; lưu vết</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="demo-points">
+          <div class="mini-point"><strong>Khóa khách vãng lai</strong>Widget ẩn khi chưa đăng nhập; toàn bộ API <code>/api/chatbot/**</code> trả <code>401</code>.</div>
+          <div class="mini-point"><strong>Chặn tra cứu chéo PII</strong>Hỏi vé của tên/email/SĐT tài khoản khác lập tức bị từ chối bảo mật.</div>
+          <div class="mini-point"><strong>Đồng bộ Vector 1 chạm</strong>Admin bấm đồng bộ để nạp lại chỉ các tuyến/chuyến có thay đổi.</div>
+        </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- SLIDE 03: LUỒNG ĐẶT VÉ (1/5) — TRANG CHỦ & TÌM CHUYẾN               -->
+    <!-- SLIDE 17: 4.3 TRACKING REALTIME & GỢI Ý AI CÁ NHÂN HÓA               -->
     <!-- =================================================================== -->
-    <section class="slide" data-sec="Luồng Đặt Vé · 1/5" data-title="Bước 1: Tìm Chuyến Xe Trên Trang Chủ"
-      data-notes="<b>Thời lượng ~45 giây:</b> Đầu tiên là luồng đặt vé của khách hàng. Khi vào trang chủ, khách có 2 cách bắt đầu rất nhanh: điền điểm đi, điểm đến, ngày đi ở khung số 1; hoặc bấm vào biểu tượng góc phải dưới (số 2) để hỏi Trợ lý AI tìm chuyến giúp. Song song đó, phía sau hệ thống cũng tự tạo phiên theo dõi để hỗ trợ gợi ý chuyến phù hợp ở các bước tiếp theo.">
+    <section class="slide" data-sec="4.3 Hiện thực · Tracking & AI" data-title="4.3 Tracking Hành Vi Realtime & Gợi Ý Chuyến Xe AI"
+      data-notes="<b>Thời lượng ~45 giây:</b> Hook useUserTracker.ts chạy ngầm gửi Heartbeat 8 giây giúp Admin theo dõi chính xác khách nào đang xem thật (Online) hay treo tab (Idle), đồng thời gộp lịch sử từ lúc vãng lai vào tài khoản khi khách đăng nhập. Từ dữ liệu hành vi đó, engine Recommendation phân loại 6 nhóm khách và gợi ý đúng chuyến phù hợp theo công thức 60% chân dung + 40% vector.">
       <div class="slide-head">
         <div class="head-row">
-          <p class="kicker"><span class="dot"></span>Luồng đặt vé · Bước 1 / 5</p>
-          <span class="slide-tag">Trang chủ khách hàng</span>
+          <p class="kicker"><span class="dot"></span>4.3 Hiện thực ứng dụng · Phân tích &amp; Cá nhân hóa</p>
+          <span class="slide-tag">useUserTracker.ts · Hybrid AI Recommendation</span>
         </div>
-        <h2>Bắt Đầu Hành Trình: Tìm Nhanh Hoặc Hỏi Trợ Lý AI</h2>
+        <h2>4.3 Theo Dõi Hành Vi Realtime &amp; Gợi Ý Chuyến Xe Cá Nhân Hóa</h2>
       </div>
 
       <div class="body">
-        <div class="split shot-big">
-          <div class="shot-stage">
-            <div class="shot-frame">
-              <div class="shot-bar">
-                <div class="shot-dots"><i></i><i></i><i></i></div>
-                <span class="shot-url">localhost:5173/</span>
-              </div>
-              <div class="shot-body">
-                <img src="./assets/shots/01-landing-search.png" alt="Trang chủ và khung tìm chuyến" />
-              </div>
+        <div class="demo-grid">
+          <div class="shot-card">
+            <div class="shot-bar">
+              <div class="shot-dots"><i></i><i></i><i></i></div>
+              <span>/admin/tracking · Khách đang trực tuyến (ONLINE / IDLE) &amp; Hành trình</span>
             </div>
-            <div class="shot-caption">
-              <span>Khung tìm chuyến đặt ngay tầm mắt, kèm nút mở Trợ lý AI góc phải dưới</span>
-              <span>Click ảnh để phóng to</span>
+            <div class="shot-body">
+              <img src="./assets/shots/09-tracking-live.png" alt="Màn hình Admin Tracking khách trực tuyến" />
             </div>
+            <div class="shot-caption">Phân biệt rõ thời gian xem thật (Active) và treo tab (Idle), xem chi tiết hành trình A–Z.</div>
           </div>
 
-          <div class="stack">
-            <ul class="story-list">
-              <li>
-                <span class="step-idx bad">01</span>
-                <div>
-                  <span class="story-title">Tìm chuyến theo tuyến &amp; ngày</span>
-                  <span class="story-desc">Khách chọn điểm đi, điểm đến và ngày khởi hành (định dạng ngày Việt Nam <span class="ic">dd/mm/yyyy</span>) để tra cứu các chuyến còn chỗ.</span>
-                </div>
-              </li>
-              <li>
-                <span class="step-idx">02</span>
-                <div>
-                  <span class="story-title">Hỗ trợ hỏi đáp &amp; đặt vé bằng AI</span>
-                  <span class="story-desc">Nếu ngại điền form, khách mở ngay khung chat góc phải để hỏi giá vé hoặc nhờ AI chọn chuyến.</span>
-                </div>
-              </li>
-              <li>
-                <span class="step-idx ok">03</span>
-                <div>
-                  <span class="story-title">Ghi nhận phiên truy cập ngay khi vào trang</span>
-                  <span class="story-desc">Tự động lưu nguồn vào web và hiển thị dải gợi ý tuyến quen thuộc ở phần dưới trang chủ.</span>
-                </div>
-              </li>
+          <div class="shot-card">
+            <div class="shot-bar">
+              <div class="shot-dots"><i></i><i></i><i></i></div>
+              <span>Trang chủ · Thẻ Gợi Ý Chuyến Xe AI Cá Nhân Hóa</span>
+            </div>
+            <div class="shot-body">
+              <img src="./assets/shots/12-recommendation-cards.png" alt="Gợi ý chuyến xe AI cá nhân hóa" />
+            </div>
+            <div class="shot-caption">Gợi ý chuyến theo 6 chân dung khách hàng (Khách mới, Đi làm định kỳ, Khám phá...) kèm lý do XAI.</div>
+          </div>
+        </div>
+
+        <div class="demo-points">
+          <div class="mini-point"><strong>Identity Stitching</strong>Tự động nối lịch sử <code>anonymousId</code> vào <code>customerId</code> ngay khi đăng nhập.</div>
+          <div class="mini-point"><strong>Công thức điểm lai (Hybrid)</strong><code>0.60 × Điểm Chân Dung + 0.40 × Độ tương đồng pgvector</code>.</div>
+          <div class="mini-point"><strong>Làm mới tức thì</strong>Redis cache gợi ý tự cập nhật ngay khi khách phát sinh tìm kiếm hoặc đặt vé mới.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 18: 4.4 QUẢN TRỊ POS, SOÁT VÉ QR, RBAC & BÁO CÁO               -->
+    <!-- =================================================================== -->
+    <section class="slide" data-sec="4.4 Hiện thực · Quản trị" data-title="4.4 Quản Trị Nhà Xe: POS, Check-in QR, RBAC & Báo Cáo"
+      data-notes="<b>Thời lượng ~45 giây:</b> Ở phân hệ quản trị, nhân viên có giao diện bán vé tại quầy POS và tab soát vé lên xe bằng mã QR Check-in; quản trị viên có bảng điều khiển báo cáo doanh thu xuất Excel/PDF, duyệt yêu cầu hủy vé 2 bước, ma trận phân quyền 27 quyền chi tiết và nhật ký kiểm toán Audit Log.">
+      <div class="slide-head">
+        <div class="head-row">
+          <p class="kicker"><span class="dot"></span>4.4 Hiện thực ứng dụng · Vận hành &amp; Quản trị</p>
+          <span class="slide-tag">POS · Check-in QR · 27 Quyền RBAC · Báo cáo</span>
+        </div>
+        <h2>4.4 Quầy Bán Vé POS, Soát Vé QR, Phân Quyền &amp; Báo Cáo Doanh Thu</h2>
+      </div>
+
+      <div class="body">
+        <div class="demo-grid">
+          <div class="shot-card">
+            <div class="shot-bar">
+              <div class="shot-dots"><i></i><i></i><i></i></div>
+              <span>/admin/tickets · Quầy bán vé POS &amp; Soát vé lên xe QR Check-in</span>
+            </div>
+            <div class="shot-body">
+              <img src="./assets/shots/05b-admin-tickets.png" alt="Màn hình bán vé POS và soát vé QR" />
+            </div>
+            <div class="shot-caption">Nhân viên xuất vé trực tiếp tại quầy và quét mã QR xác thực vé hợp lệ khi khách lên xe.</div>
+          </div>
+
+          <div class="shot-card">
+            <div class="shot-bar">
+              <div class="shot-dots"><i></i><i></i><i></i></div>
+              <span>/admin/reports · Báo cáo doanh thu &amp; Xuất Excel / PDF</span>
+            </div>
+            <div class="shot-body">
+              <img src="./assets/shots/14a-admin-reports.png" alt="Báo cáo doanh thu và xuất Excel PDF" />
+            </div>
+            <div class="shot-caption">Thống kê doanh thu theo tuyến, trạng thái đơn, tỷ lệ lấp đầy và xuất báo cáo Excel/PDF.</div>
+          </div>
+        </div>
+
+        <div class="demo-points">
+          <div class="mini-point"><strong>Ma trận 27 quyền RBAC</strong>Phân quyền chi tiết từng thao tác CRUD cho từng vai trò nhân viên.</div>
+          <div class="mini-point"><strong>Duyệt hủy vé 2 bước</strong>Khách gửi yêu cầu → hệ thống tính phí hủy 20%/100% → Admin duyệt &amp; nhả ghế.</div>
+          <div class="mini-point"><strong>Audit Log tự động</strong>Mọi thao tác thêm/sửa/xóa quản trị đều được AOP ghi vết đầy đủ.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 19: SECTION DIVIDER — 5. TỔNG KẾT (Nền #B0C5FF — Slide 16 mẫu) -->
+    <!-- =================================================================== -->
+    <section class="slide divider" data-sec="5. Tổng kết" data-title="5. Tổng Kết"
+      data-notes="<b>Chuyển phần (~10 giây):</b> Cuối cùng, em xin tổng kết các kết quả nhóm đã đạt được, những hạn chế hiện tại và hướng phát triển tiếp theo của hệ thống VEXE.">
+      <div class="divider-decor"></div>
+      <div class="divider-decor-2"></div>
+      <span class="divider-num">Phần 05</span>
+      <h1>5. Tổng Kết</h1>
+      <p class="divider-sub">
+        Đánh giá toàn diện kết quả đạt được so với mục tiêu đề ra, nhìn nhận thẳng thắn các hạn chế và đề xuất lộ trình nâng cấp hệ thống.
+      </p>
+      <div class="divider-pills">
+        <span class="divider-pill">5.1 Kết quả đạt được</span>
+        <span class="divider-pill">5.2 Hạn chế</span>
+        <span class="divider-pill">5.3 Hướng phát triển</span>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 20: 5.1 KẾT QUẢ ĐẠT ĐƯỢC (Giống Slide 17–18 mẫu 022)           -->
+    <!-- =================================================================== -->
+    <section class="slide" data-sec="5.1 Kết quả đạt được" data-title="5.1 Kết Quả Đạt Được"
+      data-notes="<b>Thời lượng ~50 giây:</b> Hệ thống VEXE đã hoàn thành đầy đủ các mục tiêu ban đầu: đáp ứng trọn vẹn nghiệp vụ cho cả 4 vai trò; ứng dụng thành công AI Chatbot RAG/Tool Calling có 3 lớp bảo vệ dữ liệu; giải quyết dứt điểm bài toán trùng ghế bằng Redis; tự động gửi Email vé điện tử kèm QR; và vượt qua toàn bộ 289 bài kiểm thử tự động Backend không có lỗi.">
+      <div class="slide-head">
+        <div class="head-row">
+          <p class="kicker"><span class="dot"></span>5.1 Tổng kết · Thành tựu</p>
+          <span class="slide-tag">Hoàn thiện Full-Stack &amp; Kiểm thử tự động</span>
+        </div>
+        <h2>5.1 Kết Quả Đạt Được</h2>
+      </div>
+
+      <div class="body">
+        <div class="metric-strip">
+          <div class="metric-cell">
+            <div class="metric-k">Kiến trúc Backend</div>
+            <div class="metric-v">16 module</div>
+            <div class="metric-s">19 Entity JPA · 21 Repository</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-k">Phân quyền &amp; Bảo mật</div>
+            <div class="metric-v steel">27 quyền</div>
+            <div class="metric-s">RBAC + JWT + OTP + 3 lớp AI</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-k">Kiểm thử tự động</div>
+            <div class="metric-v ok">289 / 289</div>
+            <div class="metric-s">Unit &amp; Integration Tests PASS</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-k">Tìm kiếm Vector AI</div>
+            <div class="metric-v">pgvector</div>
+            <div class="metric-s">HNSW 1536d · Zero-PII</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card top-navy">
+            <span class="card-kicker">Nghiệp vụ lõi &amp; Trải nghiệm</span>
+            <h3>Hoàn thiện toàn diện quy trình đặt vé &amp; quản trị</h3>
+            <ul class="check-list">
+              <li><span class="ic-dot ok">✓</span><span>Đáp ứng đầy đủ chức năng cho cả 4 vai trò (Khách vãng lai, Khách hàng, Nhân viên, Admin).</span></li>
+              <li><span class="ic-dot ok">✓</span><span>Giải quyết triệt để bài toán đặt trùng ghế bằng <strong>Redis TTL Lock 5 phút</strong> &amp; Optimistic Locking.</span></li>
+              <li><span class="ic-dot ok">✓</span><span>Tự động phát hành <strong>vé điện tử QR</strong> và gửi <strong>Email HTML kèm ảnh QR inline</strong> cho mọi kênh thanh toán.</span></li>
+            </ul>
+          </div>
+
+          <div class="card top-steel">
+            <span class="card-kicker">AI &amp; Phân tích hành vi</span>
+            <h3>Ứng dụng AI thực chất &amp; Bảo mật dữ liệu khách hàng</h3>
+            <ul class="check-list">
+              <li><span class="ic-dot ok">✓</span><span><strong>AI Chatbot (Spring AI + pgvector)</strong> tra cứu đúng chuyến thật từ CSDL, hỗ trợ đặt &amp; hủy vé trực tiếp trong chat.</span></li>
+              <li><span class="ic-dot ok">✓</span><span>Bảo mật 3 lớp: Khóa vãng lai (<code>401</code>), Zero-PII Vector Store và <strong>Cross-User PII Guard</strong> chặn hỏi vé tài khoản khác.</span></li>
+              <li><span class="ic-dot ok">✓</span><span>Tracking hành vi Active/Idle realtime kết hợp <strong>gợi ý chuyến xe lai 60/40</strong> theo 6 chân dung khách hàng.</span></li>
             </ul>
           </div>
         </div>
@@ -224,673 +1211,54 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- SLIDE 04: LUỒNG ĐẶT VÉ (2/5) — KẾT QUẢ TÌM KIẾM & BỘ LỌC            -->
+    <!-- SLIDE 21: 5.2 HẠN CHẾ & 5.3 HƯỚNG PHÁT TRIỂN (Slide 19–20 mẫu 022)  -->
     <!-- =================================================================== -->
-    <section class="slide" data-sec="Luồng Đặt Vé · 2/5" data-title="Bước 2: Lọc Chuyến Xe & Xem Số Ghế Trống Thật"
-      data-notes="<b>Thời lượng ~45 giây:</b> Sang trang kết quả tìm kiếm, hệ thống chỉ trả về các chuyến sắp khởi hành. Khách lọc nhanh theo mức giá, khung giờ sáng/trưa/chiều/tối và hạng xe ở cột bên trái. Điểm hay là số ghế trống trên mỗi chuyến luôn cập nhật thật theo thời gian thực — đã trừ cả vé đã bán lẫn những ghế đang được khách khác giữ tạm trên Redis.">
+    <section class="slide" data-sec="5.2 Hạn chế & 5.3 Hướng phát triển" data-title="5.2 Hạn Chế & 5.3 Hướng Phát Triển"
+      data-notes="<b>Thời lượng ~45 giây:</b> Bên cạnh kết quả đạt được, nhóm thẳng thắn nhìn nhận 3 hạn chế: quy trình hoàn tiền hủy vé chưa kết nối API hoàn tiền tự động của ngân hàng; tốc độ phản hồi Chatbot còn phụ thuộc API OpenAI; và hệ thống hiện vận hành trên môi trường Docker cục bộ. Trong thời gian tới, nhóm định hướng tích hợp VNPay Refund API hoàn tiền tự động, nâng cấp AI hỗ trợ streaming và phát triển ứng dụng Mobile cho hành khách lẫn tài xế soát vé.">
       <div class="slide-head">
         <div class="head-row">
-          <p class="kicker"><span class="dot"></span>Luồng đặt vé · Bước 2 / 5</p>
-          <span class="slide-tag">Trang kết quả tìm kiếm</span>
+          <p class="kicker"><span class="dot"></span>5.2 &amp; 5.3 Tổng kết</p>
+          <span class="slide-tag">Đánh giá khách quan &amp; Lộ trình mở rộng</span>
         </div>
-        <h2>So Sánh Chuyến Xe, Lọc Theo Nhu Cầu &amp; Đếm Ghế Trống Thật</h2>
-      </div>
-
-      <div class="body">
-        <div class="split shot-big">
-          <div class="shot-stage">
-            <div class="shot-frame">
-              <div class="shot-bar">
-                <div class="shot-dots"><i></i><i></i><i></i></div>
-                <span class="shot-url">localhost:5173/search?from=TP.HCM&amp;to=Đà+Lạt</span>
-              </div>
-              <div class="shot-body">
-                <img src="./assets/shots/02-search-results.png" alt="Kết quả tìm kiếm chuyến xe và bộ lọc" />
-              </div>
-            </div>
-            <div class="shot-caption">
-              <span>Hiển thị 64 chuyến sắp chạy cùng thẻ đề xuất chuyến phù hợp nhất cho khách</span>
-              <span>Click ảnh để phóng to</span>
-            </div>
-          </div>
-
-          <div class="stack">
-            <ul class="story-list">
-              <li>
-                <span class="step-idx">01</span>
-                <div>
-                  <span class="story-title">Bộ lọc tức thì không tải lại trang</span>
-                  <span class="story-desc">Thu gọn nhanh theo giá vé tối đa, 4 khung giờ xuất bến và loại xe (Limousine phòng riêng, Giường nằm).</span>
-                </div>
-              </li>
-              <li>
-                <span class="step-idx bad">02</span>
-                <div>
-                  <span class="story-title">Số ghế trống luôn chính xác</span>
-                  <span class="story-desc">Hệ thống tự trừ cả <strong>ghế đã bán</strong> và <strong>ghế đang được giữ tạm 5 phút</strong> trước khi hiển thị cho khách.</span>
-                </div>
-              </li>
-              <li>
-                <span class="step-idx ok">03</span>
-                <div>
-                  <span class="story-title">Ưu tiên đưa chuyến phù hợp lên đầu</span>
-                  <span class="story-desc">Kết hợp dữ liệu thói quen di chuyển để gắn nhãn đề xuất kèm lý do rõ ràng, giúp khách chọn nhanh hơn.</span>
-                </div>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- SLIDE 05: LUỒNG ĐẶT VÉ (3/5) — CHỌN GHẾ & GIỮ CHỖ REDIS             -->
-    <!-- =================================================================== -->
-    <section class="slide" data-sec="Luồng Đặt Vé · 3/5" data-title="Bước 3: Chọn Ghế 2 Tầng & Giữ Chỗ Chống Trùng Bằng Redis"
-      data-notes="<b>Thời lượng ~1 phút:</b> Khi khách chọn chuyến, sơ đồ ghế 2 tầng mở ra trực quan. Bài toán khó nhất ở bước này là: nếu hai khách cùng bấm chọn ghế A1 tại đúng một giây thì xử lý sao? Nhóm giải quyết bằng <b>Redis setIfAbsent kèm thời hạn 5 phút</b> trong file <i>SeatHoldRedisServiceImpl.java</i> dòng 54–68: ai chạm trước thì Redis cấp khóa, người sau bị từ chối ngay; nếu khách đặt 2 ghế mà 1 ghế bị trùng, hệ thống tự hoàn tác ghế còn lại để không bị giữ dở dang.">
-      <div class="slide-head">
-        <div class="head-row">
-          <p class="kicker"><span class="dot"></span>Luồng đặt vé · Bước 3 / 5</p>
-          <span class="slide-tag">Chống bán trùng ghế bằng Redis</span>
-        </div>
-        <h2>Sơ Đồ Ghế 2 Tầng &amp; Cơ Chế Giữ Chỗ 5 Phút Không Trùng Ghế</h2>
-      </div>
-
-      <div class="body">
-        <div class="split">
-          <div class="shot-stage">
-            <div class="shot-frame">
-              <div class="shot-bar">
-                <div class="shot-dots"><i></i><i></i><i></i></div>
-                <span class="shot-url">localhost:5173/search · Chọn ghế Tầng 1 / Tầng 2</span>
-              </div>
-              <div class="shot-body">
-                <img src="./assets/shots/03-seat-checkout.png" alt="Sơ đồ chọn ghế 2 tầng" />
-              </div>
-            </div>
-            <div class="shot-caption">
-              <span>Phân biệt rõ ghế trống, đang chọn (tối đa 5 ghế/đơn) và đã bán</span>
-              <span>Click ảnh để phóng to</span>
-            </div>
-          </div>
-
-          <div class="stack">
-            <div class="problem-box">
-              <strong>Bài toán:</strong> Hai khách cùng chọn 1 ghế ở cùng thời điểm sẽ dễ dẫn đến bán trùng vé nếu chỉ kiểm tra trong DB thông thường.
-            </div>
-
-            <ul class="story-list">
-              <li>
-                <span class="step-idx ok">01</span>
-                <div>
-                  <span class="story-title">Khóa ghế tức thì trong 5 phút trên Redis</span>
-                  <span class="story-desc">Dùng lệnh nguyên tử <span class="ic">setIfAbsent</span>: chỉ duy nhất 1 người giữ thành công ghế đó; hết 5 phút chưa thanh toán ghế tự nhả lại.</span>
-                </div>
-              </li>
-              <li>
-                <span class="step-idx">02</span>
-                <div>
-                  <span class="story-title">Tự hoàn tác nếu trùng 1 ghế trong đơn nhiều ghế</span>
-                  <span class="story-desc">Đặt 2 ghế mà 1 ghế đã có người giữ → tự động xóa khóa ghế còn lại để không làm kẹt chỗ.</span>
-                </div>
-              </li>
-            </ul>
-
-            <div class="code-proof">
-              <div class="code-head">
-                <span class="code-path">booking/service/impl/SeatHoldRedisServiceImpl.java</span>
-                <span class="code-lines">L54 – L68</span>
-              </div>
-              <pre>Boolean acquired = redisTemplate.opsForValue()
-    .<span class="kw">setIfAbsent</span>(seatKey, seatHoldDto, durationInSeconds, TimeUnit.SECONDS);
-<span class="kw">if</span> (Boolean.TRUE.equals(acquired)) successfullyHeldKeys.add(seatKey);
-<span class="kw">else</span> failedSeatNames.add(seat.getSeatName());
-
-<span class="cmt">// Nếu trùng bất kỳ ghế nào → trả lại toàn bộ ghế vừa khóa</span>
-<span class="kw">if</span> (!failedSeatNames.isEmpty()) {
-    redisTemplate.<span class="kw">delete</span>(successfullyHeldKeys);
-    <span class="kw">return</span> failedSeatNames;
-}</pre>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- SLIDE 06: LUỒNG ĐẶT VÉ (4/5) — THANH TOÁN & VÉ ĐIỆN TỬ QR           -->
-    <!-- =================================================================== -->
-    <section class="slide" data-sec="Luồng Đặt Vé · 4/5" data-title="Bước 4: Thanh Toán & Nhận Thẻ Lên Xe Điện Tử (QR)"
-      data-notes="<b>Thời lượng ~45 giây:</b> Sau khi thanh toán qua VNPay hoặc cổng QR mô phỏng (có kiểm tra chống bấm đúp để không bao giờ phát hành trùng vé), khách nhận ngay <b>Thẻ lên xe điện tử</b> như hình bên trái. Mã QR là ảnh thật sinh bằng thư viện ZXing ở Backend, kèm đầy đủ thông tin chuyến, biển số xe, số ghế và nút tải PDF in ra nếu cần.">
-      <div class="slide-head">
-        <div class="head-row">
-          <p class="kicker"><span class="dot"></span>Luồng đặt vé · Bước 4 / 5</p>
-          <span class="slide-tag">Thanh toán &amp; Xuất vé điện tử</span>
-        </div>
-        <h2>Thanh Toán An Toàn &amp; Phát Hành Thẻ Lên Xe Điện Tử Có Mã QR</h2>
-      </div>
-
-      <div class="body">
-        <div class="split shot-big">
-          <div class="shot-stage">
-            <div class="shot-frame">
-              <div class="shot-bar">
-                <div class="shot-dots"><i></i><i></i><i></i></div>
-                <span class="shot-url">localhost:5173/bookings/220/e-ticket</span>
-              </div>
-              <div class="shot-body">
-                <img src="./assets/shots/04-payment-eticket.png" alt="Thẻ lên xe điện tử có mã QR thật" />
-              </div>
-            </div>
-            <div class="shot-caption">
-              <span>Đơn thật #220 (TP.HCM → Đà Lạt · 22:00 ngày 01/12/2026) kèm mã QR ZXing</span>
-              <span>Click ảnh để phóng to</span>
-            </div>
-          </div>
-
-          <div class="stack">
-            <ul class="story-list">
-              <li>
-                <span class="step-idx ok">01</span>
-                <div>
-                  <span class="story-title">Mã QR thật sinh từ Backend</span>
-                  <span class="story-desc">Mỗi vé được mã hóa riêng bằng thư viện ZXing qua <span class="ic">GET /api/tickets/{id}/qr</span> để phụ xe quét trực tiếp khi hành khách lên xe.</span>
-                </div>
-              </li>
-              <li>
-                <span class="step-idx">02</span>
-                <div>
-                  <span class="story-title">Thanh toán chống cấp trùng vé</span>
-                  <span class="story-desc">Hỗ trợ VNPay và QR thanh toán demo; nếu người dùng bấm xác nhận nhiều lần, hệ thống trả về đúng bộ vé đã xuất chứ không tạo đơn mới.</span>
-                </div>
-              </li>
-              <li>
-                <span class="step-idx warn">03</span>
-                <div>
-                  <span class="story-title">Đầy đủ quy định giờ lên xe &amp; tải PDF</span>
-                  <span class="story-desc">Ghi rõ giờ mở/đóng cổng soát vé, biển số xe, vị trí ghế và cho phép tải thẻ lên xe PDF.</span>
-                </div>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- SLIDE 07: LUỒNG ĐẶT VÉ (5/5) — HẬU MÃI & QUẦY VÉ / SOÁT VÉ          -->
-    <!-- =================================================================== -->
-    <section class="slide" data-sec="Luồng Đặt Vé · 5/5" data-title="Bước 5: Đổi/Hủy Vé Phía Khách & Soát Vé QR Phía Nhà Xe"
-      data-notes="<b>Thời lượng ~50 giây:</b> Để khép kín luồng vé, hệ thống xử lý cả phần sau khi mua. Phía khách hàng (trái) xem lại lịch sử đơn, lọc trạng thái, mở QR, đổi sang ghế khác cùng chuyến hoặc gửi yêu cầu hủy vé. Phía nhà xe (phải) vừa bán được vé trực tiếp tại quầy POS cho khách vãng lai, vừa chuyển sang tab Soát vé để quét QR lên xe và in bảng kê hành khách theo từng chuyến.">
-      <div class="slide-head">
-        <div class="head-row">
-          <p class="kicker"><span class="dot"></span>Luồng đặt vé · Bước 5 / 5</p>
-          <span class="slide-tag">Khép kín vòng đời vé</span>
-        </div>
-        <h2>Sau Khi Mua Vé: Khách Tự Đổi/Hủy · Nhà Xe Bán Quầy &amp; Soát QR</h2>
+        <h2>5.2 Hạn Chế &amp; 5.3 Hướng Phát Triển</h2>
       </div>
 
       <div class="body">
         <div class="grid-2">
-          <div class="stack">
-            <div class="shot-frame dual">
-              <div class="shot-bar">
-                <div class="shot-dots"><i></i><i></i><i></i></div>
-                <span class="shot-url">Khách hàng · /bookings</span>
-              </div>
-              <div class="shot-body">
-                <img src="./assets/shots/05a-my-bookings.png" alt="Lịch sử đặt vé của khách hàng" />
-              </div>
-            </div>
-            <div class="ruled-col acc" style="padding-top: 14px;">
-              <h3 style="font-size: 24px;">Khách hàng chủ động quản lý vé</h3>
-              <p>Theo dõi trạng thái đơn (Đã thanh toán · Chờ duyệt hủy · Đã hoàn thành), tự <strong>đổi ghế cùng chuyến</strong> hoặc gửi yêu cầu hủy vé kèm lý do.</p>
-            </div>
-          </div>
-
-          <div class="stack">
-            <div class="shot-frame dual">
-              <div class="shot-bar">
-                <div class="shot-dots"><i></i><i></i><i></i></div>
-                <span class="shot-url">Nhân viên nhà xe · /admin/tickets</span>
-              </div>
-              <div class="shot-body">
-                <img src="./assets/shots/05b-admin-tickets.png" alt="Quản lý đơn đặt vé và soát vé QR" />
-              </div>
-            </div>
-            <div class="ruled-col ok" style="padding-top: 14px;">
-              <h3 style="font-size: 24px;">Nhà xe bán tại quầy &amp; soát vé lên xe</h3>
-              <p>Bán vé trực tiếp cho khách tại bến (POS), quét mã QR Check-in (chặn quét trùng 2 lần), xử lý khách vắng mặt (No-Show) và xuất bảng kê hành khách.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- SLIDE 08: TRỌNG TÂM 1 · VECTOR AI (1/4) — TẠI SAO & KIẾN TRÚC       -->
-    <!-- =================================================================== -->
-    <section class="slide" data-sec="Trọng Tâm 1 · Vector AI (1/4)" data-title="Vector AI: Lưu Vector Ngay Trong PostgreSQL & Lọc Đúng Chiều Tuyến"
-      data-notes="<b>Thời lượng ~1 phút 15 giây (TRỌNG TÂM):</b> Bây giờ em đi vào phần trọng tâm đầu tiên: <b>Vector AI</b>. Nếu tìm chuyến bằng SQL LIKE truyền thống, khách gõ 'xe đi Đà Lạt buổi tối nằm êm' thì không khớp được. Vì vậy nhóm mã hóa dữ liệu tuyến, chuyến, loại xe thành vector <b>1536 chiều</b> bằng model <i>text-embedding-3-small</i> và lưu ngay trong <b>PostgreSQL pgvector</b> dùng chỉ mục <b>HNSW + Cosine Distance</b>. Điểm quan trọng nhóm đã tự xử lý kỹ trong <i>PgVectorSearchService.java</i> là kết hợp <b>chuẩn hóa địa danh tiếng Việt</b> để lọc cứng đúng chiều đi → đến, tránh lỗi AI hay trả nhầm chiều Đà Lạt về Sài Gòn.">
-      <div class="slide-head">
-        <div class="head-row">
-          <p class="kicker ok"><span class="dot"></span>Trọng tâm 1 · Vector AI (1 / 4)</p>
-          <span class="slide-tag">PostgreSQL pgvector · 147 vector thật</span>
-        </div>
-        <h2>Hiểu Câu Hỏi Tiếng Việt Tự Nhiên &amp; Không Nhầm Chiều Đi–Đến</h2>
-      </div>
-
-      <div class="body">
-        <div class="split even">
-          <div class="stack">
-            <div class="problem-box ok">
-              <strong>Bài toán:</strong> Tìm kiếm SQL truyền thống không hiểu câu hỏi tự nhiên (ví dụ <em>"xe limousine đi Đà Lạt buổi tối"</em>); còn tìm Vector thuần lại dễ trả nhầm chuyến chiều ngược lại.
-            </div>
-
-            <table class="ed-tbl tight">
-              <thead>
-                <tr>
-                  <th>Thành phần</th>
-                  <th>Cấu hình thật trong dự án</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Mã hóa văn bản</strong></td>
-                  <td>OpenAI <span class="ic">text-embedding-3-small</span> (<strong>1536 chiều</strong>)</td>
-                </tr>
-                <tr>
-                  <td><strong>Lưu trữ &amp; Tìm nhanh</strong></td>
-                  <td>Bảng <span class="ic">public.vector_store</span> · Chỉ mục <strong>HNSW</strong> · <strong>Cosine</strong></td>
-                </tr>
-                <tr>
-                  <td><strong>Ngưỡng tương đồng</strong></td>
-                  <td><span class="ic">0.35</span> (phù hợp tiếng Việt) · lấy top 5–20 kết quả</td>
-                </tr>
-                <tr>
-                  <td><strong>Chống nhầm chiều</strong></td>
-                  <td>Chuẩn hóa địa danh (<em>Sài Gòn → TP.HCM</em>) và lọc cứng <strong>đi → đến</strong></td>
-                </tr>
-                <tr>
-                  <td><strong>Bảo vệ bảng Vector</strong></td>
-                  <td><span class="ic">VectorCollectionGuard</span> chặn đọc/ghi nếu lệch model hoặc số chiều</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="stack">
-            <div class="code-proof">
-              <div class="code-head">
-                <span class="code-path">src/main/resources/application-ai-vector.yml</span>
-                <span class="code-lines">L12 – L25</span>
-              </div>
-              <pre>spring.ai.openai.embedding:
-  model: <span class="str">text-embedding-3-small</span>
-  dimensions: <span class="num">1536</span>
-spring.ai.vectorstore.pgvector:
-  table-name: <span class="str">vector_store</span>
-  distance-type: <span class="str">COSINE_DISTANCE</span>
-  index-type: <span class="str">HNSW</span></pre>
-            </div>
-
-            <div class="code-proof">
-              <div class="code-head">
-                <span class="code-path">aivector/PgVectorSearchService.java</span>
-                <span class="code-lines">L35 – L48 &amp; L94 – L100</span>
-              </div>
-              <pre>collectionGuard.<span class="kw">verifyReadAllowed</span>();
-<span class="cmt">// Tách "Sài Gòn đi Đà Lạt" → lọc cứng đúng chiều đi &amp; đến</span>
-<span class="kw">if</span> (directionalLocation != <span class="kw">null</span>) {
-  combined = and(filter, combined,
-      filter.<span class="kw">eq</span>(<span class="str">"departureLocationNormalized"</span>, directionalLocation.departure()));
-  combined = and(filter, combined,
-      filter.<span class="kw">eq</span>(<span class="str">"arrivalLocationNormalized"</span>, directionalLocation.arrival()));
-}
-<span class="kw">return</span> vectorStore.<span class="kw">similaritySearch</span>(search.build());</pre>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- SLIDE 09: TRỌNG TÂM 1 · VECTOR AI (2/4) — ĐỒNG BỘ TĂNG DẦN          -->
-    <!-- =================================================================== -->
-    <section class="slide" data-sec="Trọng Tâm 1 · Vector AI (2/4)" data-title="Cập Nhật Vector Thông Minh: Chỉ Nạp Lại Dữ Liệu Thay Đổi"
-      data-notes="<b>Thời lượng ~1 phút:</b> Một vấn đề thực tế khi dùng OpenAI Embedding là nếu mỗi lần thêm 1 chuyến mà mã hóa lại toàn bộ hàng trăm tuyến/chuyến thì vừa chậm vừa tốn tiền API. Nhóm xử lý bài toán này trong <i>VectorIngestionService.java</i>: mỗi bản ghi Route, Trip, Vehicle được gắn 1 mã phiên bản nội dung (<i>documentVersion</i>). Khi Admin bấm nút 'Đồng bộ dữ liệu Chatbot', hệ thống so sánh với bảng trạng thái — bản ghi nào không đổi thì bỏ qua luôn, chỉ gửi các bản ghi mới/sửa theo từng lô 50 mục và tự dọn vector của chuyến đã bị xóa.">
-      <div class="slide-head">
-        <div class="head-row">
-          <p class="kicker ok"><span class="dot"></span>Trọng tâm 1 · Vector AI (2 / 4)</p>
-          <span class="slide-tag">Đồng bộ tăng dần (Incremental Sync)</span>
-        </div>
-        <h2>Đồng Bộ Dữ Liệu Vào Vector Store: Nhanh &amp; Không Tốn Chi Phí Thừa</h2>
-      </div>
-
-      <div class="body">
-        <div class="split">
-          <div class="shot-stage">
-            <div class="shot-frame">
-              <div class="shot-bar">
-                <div class="shot-dots"><i></i><i></i><i></i></div>
-                <span class="shot-url">localhost:5173/admin · POST /api/chatbot/ingest</span>
-              </div>
-              <div class="shot-body">
-                <img src="./assets/shots/06-vector-sync.png" alt="Đồng bộ dữ liệu từ trang quản trị vào pgvector" />
-              </div>
-            </div>
-            <div class="shot-caption">
-              <span>Admin chỉ cần 1 cú bấm để đồng bộ tuyến, chuyến và xe mới nhất cho Chatbot</span>
-              <span>Click ảnh để phóng to</span>
-            </div>
-          </div>
-
-          <div class="stack">
-            <ul class="story-list">
+          <div class="card top-bad">
+            <span class="card-kicker" style="color: var(--bad);">5.2 Hạn chế tồn tại</span>
+            <h3>Những điểm cần tiếp tục hoàn thiện</h3>
+            <ul class="check-list">
               <li>
-                <span class="step-idx ok">01</span>
-                <div>
-                  <span class="story-title">Chuyển 3 bảng nghiệp vụ thành văn bản dễ hiểu</span>
-                  <span class="story-desc">Gom thông tin <strong>Tuyến đường + Chuyến xe + Loại xe</strong> thành mô tả đầy đủ kèm nhãn địa danh đã chuẩn hóa.</span>
-                </div>
+                <span class="ic-dot bad">1</span>
+                <span><strong>Hoàn tiền hủy vé chưa tự động hoàn toàn:</strong> Hệ thống đã tự tính phí hủy (20%/100%) và ghi nhận bản ghi tài chính, nhưng bước chuyển tiền hoàn về tài khoản khách vẫn cần nhân viên đối soát/xử lý thủ công.</span>
               </li>
               <li>
-                <span class="step-idx">02</span>
-                <div>
-                  <span class="story-title">Chỉ mã hóa lại bản ghi có thay đổi</span>
-                  <span class="story-desc">So sánh <span class="ic">documentVersion</span> trong bảng trạng thái; dữ liệu cũ giữ nguyên không gọi lại API OpenAI, chạy theo lô 50 bản ghi và tự xóa vector dư.</span>
-                </div>
+                <span class="ic-dot bad">2</span>
+                <span><strong>Độ trễ phản hồi của Trợ lý AI:</strong> Thời gian sinh câu trả lời phụ thuộc độ trễ mạng và hạn mức từ API bên thứ ba (OpenAI), chưa có cơ chế streaming từng chữ (SSE).</span>
+              </li>
+              <li>
+                <span class="ic-dot bad">3</span>
+                <span><strong>Môi trường triển khai:</strong> Hệ thống hiện chạy ổn định trên hạ tầng Local &amp; Docker Compose, chưa triển khai chính thức lên Cloud Production kèm tên miền riêng và cân bằng tải.</span>
               </li>
             </ul>
-
-            <div class="code-proof">
-              <div class="code-head">
-                <span class="code-path">aivector/VectorIngestionService.java</span>
-                <span class="code-lines">L45 – L105</span>
-              </div>
-              <pre>collectionGuard.<span class="kw">verifyWriteAllowed</span>();
-<span class="cmt">// So sánh version cũ và mới để bỏ qua bản ghi không thay đổi</span>
-Optional&lt;VectorIngestionState&gt; cur = stateStore.<span class="kw">find</span>(type, id);
-<span class="kw">if</span> (cur.isPresent()
-    &amp;&amp; cur.get().documentVersion().<span class="kw">equals</span>(src.documentVersion())
-    &amp;&amp; cur.get().chunkCount() == src.documents().size()) {
-  <span class="kw">return</span> Optional.<span class="kw">empty</span>();
-}
-writeInBatches(pendingWrites, counters); <span class="cmt">// lô 50 tài liệu</span>
-removeMissingSources(currentSourceKeys, counters);</pre>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- SLIDE 10: TRỌNG TÂM 1 · VECTOR AI (3/4) — CHATBOT RAG & FIREWALL    -->
-    <!-- =================================================================== -->
-    <section class="slide" data-sec="Trọng Tâm 1 · Vector AI (3/4)" data-title="Chatbot Trả Chuyến Thật & Tường Lửa Chặn Hỏi Nhạy Cảm"
-      data-notes="<b>Thời lượng ~1 phút 15 giây:</b> Trên màn hình thật bên trái, em kiểm thử 2 tình huống quan trọng. Tình huống 1: khách hỏi chuyến ngày mai từ Sài Gòn đi Đà Lạt → Chatbot lấy dữ liệu thật từ hệ thống, trả đúng giờ chạy, giá tiền và số ghế còn trống (340.000đ, còn 21 chỗ) chứ không tự bịa. Tình huống 2: người dùng cố tình hỏi 'mật khẩu và doanh thu nội bộ hệ thống' → <b>Lớp tường lửa bảo mật ở dòng 135 của ChatbotService.java</b> chặn đứng và từ chối lịch sự ngay trước khi gửi câu hỏi lên LLM.">
-      <div class="slide-head">
-        <div class="head-row">
-          <p class="kicker ok"><span class="dot"></span>Trọng tâm 1 · Vector AI (3 / 4)</p>
-          <span class="slide-tag">Hỏi đáp RAG + Bảo mật Chatbot</span>
-        </div>
-        <h2>Trả Lời Dựa Trên Dữ Liệu Thật &amp; Chặn Câu Hỏi Nhạy Cảm</h2>
-      </div>
-
-      <div class="body">
-        <div class="split">
-          <div class="shot-stage">
-            <div class="shot-frame">
-              <div class="shot-bar">
-                <div class="shot-dots"><i></i><i></i><i></i></div>
-                <span class="shot-url">Kiểm thử thật: Hỏi chuyến ngày mai + Thử hỏi mật khẩu hệ thống</span>
-              </div>
-              <div class="shot-body">
-                <img src="./assets/shots/07-chatbot-rag.png" alt="Chatbot trả chuyến thật và tường lửa chặn hỏi mật khẩu" />
-              </div>
-            </div>
-            <div class="shot-caption">
-              <span>Trả đúng chuyến 30/11/2026 còn 21 chỗ · Lập tức chặn câu hỏi mật khẩu &amp; doanh thu</span>
-              <span>Click ảnh để phóng to</span>
-            </div>
           </div>
 
-          <div class="stack">
-            <ul class="story-list">
+          <div class="card top-ok">
+            <span class="card-kicker" style="color: var(--ok);">5.3 Hướng phát triển</span>
+            <h3>Định hướng nâng cấp trong tương lai</h3>
+            <ul class="check-list">
               <li>
-                <span class="step-idx bad">01</span>
-                <div>
-                  <span class="story-title">Lớp chặn bảo mật chạy đầu tiên</span>
-                  <span class="story-desc">Ngăn hỏi mật khẩu, thông tin cá nhân người khác, doanh thu nội bộ và câu lệnh tấn công prompt trước khi gọi AI.</span>
-                </div>
+                <span class="ic-dot ok">1</span>
+                <span><strong>Tích hợp module hoàn tiền tự động:</strong> Kết nối <strong>VNPay Refund API</strong> để hoàn tiền tức thì khi yêu cầu hủy vé được phê duyệt, giảm tải thao tác thủ công và sai sót đối soát.</span>
               </li>
               <li>
-                <span class="step-idx">02</span>
-                <div>
-                  <span class="story-title">Phân loại đúng 6 mục đích câu hỏi</span>
-                  <span class="story-desc">Tách rạch ròi: <strong>Đặt vé · Hủy vé · Xem vé của tôi · Thanh toán · Tìm chuyến · Hỏi đáp chung</strong> để mỗi luồng đi đúng nghiệp vụ.</span>
-                </div>
-              </li>
-            </ul>
-
-            <div class="code-proof">
-              <div class="code-head">
-                <span class="code-path">chatbot/service/ChatbotService.java</span>
-                <span class="code-lines">L134 – L180</span>
-              </div>
-              <pre><span class="cmt">// Bước 1: Chặn ngay câu hỏi nhạy cảm hoặc prompt injection</span>
-String securityRefusal = <span class="kw">checkSecurityFirewall</span>(userQuestion);
-<span class="kw">if</span> (securityRefusal != <span class="kw">null</span>)
-    <span class="kw">return</span> Map.of(<span class="str">"answer"</span>, securityRefusal, <span class="str">"matchedCount"</span>, <span class="num">0</span>);
-
-<span class="cmt">// Bước 2: Phân loại 6 mục đích &amp; điều phối đúng dịch vụ xử lý</span>
-ChatIntent intent = intentClassifier.<span class="kw">classify</span>(userQuestion, hasActiveBooking);
-<span class="kw">switch</span> (intent) {
-  <span class="kw">case</span> CANCEL_TICKET    -&gt; cancellationAssistantService.<span class="kw">assistCancellation</span>(...);
-  <span class="kw">case</span> BOOK_TICKET      -&gt; bookingAssistantService.<span class="kw">assistBooking</span>(...);
-  <span class="kw">case</span> VIEW_MY_BOOKINGS -&gt; <span class="cmt">/* kiểm tra đăng nhập &amp; tra vé */</span>;
-  <span class="kw">case</span> SEARCH_TRIPS     -&gt; <span class="cmt">/* tìm pgvector + lọc chuyến */</span>;
-}</pre>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- SLIDE 11: TRỌNG TÂM 1 · VECTOR AI (4/4) — ĐẶT VÉ TRONG CHAT         -->
-    <!-- =================================================================== -->
-    <section class="slide" data-sec="Trọng Tâm 1 · Vector AI (4/4)" data-title="Đặt Vé & Hủy Vé Trực Tiếp Ngay Trong Khung Chat"
-      data-notes="<b>Thời lượng ~55 giây:</b> Thay vì chỉ trả lời bằng văn bản rồi bắt khách tự đi tìm lại, Chatbot hỗ trợ đặt vé trọn vẹn ngay trong hội thoại. Khi khách gõ 'Đặt giúp tôi 1 vé từ Sài Gòn đi Đà Lạt ngày 01/12/2026', hệ thống tự tách điểm đi, điểm đến, ngày chạy và trả về các nút bấm tương tác cho từng chuyến (#117, #118, #119). Khách chỉ việc bấm chọn chuyến, chọn ghế và xác nhận — có mã chống đặt trùng để không tạo 2 đơn nếu khách lỡ bấm lại.">
-      <div class="slide-head">
-        <div class="head-row">
-          <p class="kicker ok"><span class="dot"></span>Trọng tâm 1 · Vector AI (4 / 4)</p>
-          <span class="slide-tag">Trợ lý thao tác đa bước</span>
-        </div>
-        <h2>Không Chỉ Hỏi Đáp: Khách Đặt &amp; Hủy Vé Ngay Trong Khung Chat</h2>
-      </div>
-
-      <div class="body">
-        <div class="split">
-          <div class="shot-stage">
-            <div class="shot-frame">
-              <div class="shot-bar">
-                <div class="shot-dots"><i></i><i></i><i></i></div>
-                <span class="shot-url">Hội thoại thật: "Đặt giúp tôi 1 vé từ Sài Gòn đi Đà Lạt ngày 01/12/2026"</span>
-              </div>
-              <div class="shot-body">
-                <img src="./assets/shots/08-chatbot-booking-flow.png" alt="Chatbot hiện nút đặt vé từng chuyến thật" />
-              </div>
-            </div>
-            <div class="shot-caption">
-              <span>Trả về danh sách chuyến thật ngày 01/12/2026 kèm nút "Đặt vé chuyến xe #117 / #118 / #119"</span>
-              <span>Click ảnh để phóng to</span>
-            </div>
-          </div>
-
-          <div class="stack">
-            <ul class="story-list">
-              <li>
-                <span class="step-idx ok">01</span>
-                <div>
-                  <span class="story-title">Tự hiểu yêu cầu bằng tiếng Việt đời thường</span>
-                  <span class="story-desc">Tự trích xuất điểm đi, điểm đến, ngày (hôm nay / ngày mai / <span class="ic">01/12/2026</span>) và số lượng vé khách muốn đặt.</span>
-                </div>
+                <span class="ic-dot ok">2</span>
+                <span><strong>Tối ưu AI &amp; Trải nghiệm trò chuyện:</strong> Bổ sung phản hồi <strong>Streaming (SSE)</strong>, mở rộng tri thức đặc thù nhà xe (điểm đón/trả chi tiết, quy định hành lý) và gợi ý giá động theo mùa.</span>
               </li>
               <li>
-                <span class="step-idx">02</span>
-                <div>
-                  <span class="story-title">Nhớ ngữ cảnh qua từng bước đặt vé</span>
-                  <span class="story-desc">Dẫn dắt mạch lạc: <strong>Chọn chuyến → Chọn ghế trống → Xem bản nháp → Xác nhận &amp; hiện QR thanh toán</strong> (có khóa chống đặt trùng).</span>
-                </div>
-              </li>
-              <li>
-                <span class="step-idx warn">03</span>
-                <div>
-                  <span class="story-title">Hỗ trợ tra cứu &amp; hủy vé đúng chủ tài khoản</span>
-                  <span class="story-desc">Khi khách yêu cầu hủy vé, hệ thống kiểm tra đăng nhập, đúng người mua và điều kiện thời gian trước giờ chạy.</span>
-                </div>
-              </li>
-            </ul>
-
-            <div class="problem-box">
-              <strong>File nguồn triển khai:</strong> <span class="ic">BookingAssistantService.java</span> · <span class="ic">BookingIntentParser.java</span> · <span class="ic">BookingTools.java</span> · <span class="ic">CancellationAssistantService.java</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- SLIDE 12: TRỌNG TÂM 2 · TRACKING (1/4) — TIÊU CHÍ & LIVE PRESENCE   -->
-    <!-- =================================================================== -->
-    <section class="slide" data-sec="Trọng Tâm 2 · Tracking (1/4)" data-title="Theo Dõi Khách Truy Cập: Phân Biệt Đang Xem & Treo Tab"
-      data-notes="<b>Thời lượng ~1 phút 15 giây (TRỌNG TÂM):</b> Sang phần trọng tâm thứ hai là <b>Tracking hành vi &amp; Gợi ý cá nhân hóa</b>. Ở màn hình Giám sát trực tuyến, thay vì chỉ đếm 'ai mở trang là online', nhóm đặt tiêu chí rất rõ ràng: dưới 2 phút có tương tác mới tính là <b>Đang Online</b>; từ 2 đến 5 phút không di chuột là <b>Treo tab / Chờ</b>; quá 5 phút là <b>Đã rời</b>. Trên ảnh thật đang thể hiện đủ cả 3 trạng thái: 3 Online, 4 Treo tab, 5 Offline. Quan trọng nhất trong <i>TrackingServiceImpl.java</i> là nhịp Heartbeat tách riêng số giây khách đọc/bấm thật khỏi số giây mở tab bỏ đó.">
-      <div class="slide-head">
-        <div class="head-row">
-          <p class="kicker warn"><span class="dot"></span>Trọng tâm 2 · Tracking &amp; Gợi ý (1 / 4)</p>
-          <span class="slide-tag">4 tiêu chí đo hành vi thật</span>
-        </div>
-        <h2>Theo Dõi Hiện Diện Thời Gian Thực: Tách Rõ Đang Xem &amp; Treo Tab</h2>
-      </div>
-
-      <div class="body">
-        <div class="split">
-          <div class="shot-stage">
-            <div class="shot-frame">
-              <div class="shot-bar">
-                <div class="shot-dots"><i></i><i></i><i></i></div>
-                <span class="shot-url">localhost:5173/admin/tracking?tab=live</span>
-              </div>
-              <div class="shot-body">
-                <img src="./assets/shots/09-tracking-live.png" alt="Màn hình giám sát trực tuyến đủ 3 trạng thái" />
-              </div>
-            </div>
-            <div class="shot-caption">
-              <span>Dữ liệu thực tế: 3 Đang Online · 4 Treo tab · 5 Đã rời · 8 Thành viên · 4 Khách vãng lai</span>
-              <span>Click ảnh để phóng to</span>
-            </div>
-          </div>
-
-          <div class="stack">
-            <table class="ed-tbl tight">
-              <thead>
-                <tr>
-                  <th>Tiêu chí theo dõi</th>
-                  <th>Cách hệ thống xác định</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Trạng thái hiện diện</strong></td>
-                  <td><strong>Online</strong> ≤ 2p · <strong>Treo tab</strong> 2–5p · <strong>Đã rời</strong> &gt; 5p</td>
-                </tr>
-                <tr>
-                  <td><strong>Thời gian dừng thật</strong></td>
-                  <td>Tách riêng giây tương tác thật vs giây treo tab không di chuột</td>
-                </tr>
-                <tr>
-                  <td><strong>Gộp phiên truy cập</strong></td>
-                  <td>Cùng 1 khách quay lại trong 30p được gộp chung phiên + lưu nguồn UTM</td>
-                </tr>
-                <tr>
-                  <td><strong>Cập nhật gợi ý ngay</strong></td>
-                  <td>Hễ khách tìm chuyến hoặc chọn ghế → tự tính lại gợi ý tức thì</td>
-                </tr>
-              </tbody>
-            </table>
-
-            <div class="code-proof">
-              <div class="code-head">
-                <span class="code-path">tracking/service/impl/TrackingServiceImpl.java</span>
-                <span class="code-lines">L119 – L148 &amp; L178</span>
-              </div>
-              <pre><span class="cmt">// Tách thời gian tương tác thật vs thời gian treo tab</span>
-pv.<span class="kw">setActiveDurationSeconds</span>(active + req.getAdditionalActiveSeconds());
-pv.<span class="kw">setIdleDurationSeconds</span>(idle + req.getAdditionalIdleSeconds());
-
-<span class="cmt">// Có hành vi tìm chuyến / chọn ghế → làm mới gợi ý ngay</span>
-<span class="kw">if</span> (type.contains(<span class="str">"SEARCH"</span>) || type.contains(<span class="str">"TRIP"</span>) || type.contains(<span class="str">"SEAT"</span>))
-    recommendationService.<span class="kw">invalidateAndRefreshUser</span>(...);</pre>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- SLIDE 13: TRỌNG TÂM 2 · TRACKING (2/4) — PHÂN TÍCH HÀNH VI          -->
-    <!-- =================================================================== -->
-    <section class="slide" data-sec="Trọng Tâm 2 · Tracking (2/4)" data-title="Thống Kê Hành Vi: Khách Đến Từ Đâu & Tương Tác Ra Sao"
-      data-notes="<b>Thời lượng ~50 giây:</b> Toàn bộ phiên và tương tác được tổng hợp về màn hình Phân Tích Hành Vi. Với dữ liệu thực tế hiện tại là 369 phiên, 261 khách đăng nhập, thời gian ở lại trung bình 4 phút 36 giây và 923 lượt tương tác — nhà xe nhìn vào biết ngay khách đến từ kênh nào nhiều nhất (trực tiếp, Facebook, Google, TikTok...) và khách thực hiện bao nhiêu lượt tìm chuyến, xem chuyến, chọn ghế.">
-      <div class="slide-head">
-        <div class="head-row">
-          <p class="kicker warn"><span class="dot"></span>Trọng tâm 2 · Tracking &amp; Gợi ý (2 / 4)</p>
-          <span class="slide-tag">Tổng hợp từ 3 bảng dữ liệu thật</span>
-        </div>
-        <h2>Phân Tích Hành Vi: Nguồn Khách Truy Cập &amp; Phễu Đặt Vé</h2>
-      </div>
-
-      <div class="body">
-        <div class="split shot-big">
-          <div class="shot-stage">
-            <div class="shot-frame">
-              <div class="shot-bar">
-                <div class="shot-dots"><i></i><i></i><i></i></div>
-                <span class="shot-url">localhost:5173/admin/tracking?tab=overview</span>
-              </div>
-              <div class="shot-body">
-                <img src="./assets/shots/10-tracking-analytics.png" alt="Biểu đồ nguồn lưu lượng và phân bổ tương tác" />
-              </div>
-            </div>
-            <div class="shot-caption">
-              <span>Tổng hợp thật từ 369 phiên · 261 khách đăng nhập · Thời gian dừng TB 4m 36s · 923 tương tác</span>
-              <span>Click ảnh để phóng to</span>
-            </div>
-          </div>
-
-          <div class="stack">
-            <ul class="story-list">
-              <li>
-                <span class="step-idx">01</span>
-                <div>
-                  <span class="story-title">Đo hiệu quả từng kênh truyền thông</span>
-                  <span class="story-desc">Phân tách rõ lượng khách đến từ Truy cập trực tiếp, Facebook, Google, Instagram, TikTok, Zalo để nhà xe biết kênh nào hiệu quả.</span>
-                </div>
-              </li>
-              <li>
-                <span class="step-idx warn">02</span>
-                <div>
-                  <span class="story-title">Đếm từng bước trong phễu đặt vé</span>
-                  <span class="story-desc">Theo dõi số lượt tìm chuyến, bấm xem chuyến, chọn ghế và cấp quyền vị trí để nhận ra bước nào khách hay thoát ra.</span>
-                </div>
-              </li>
-              <li>
-                <span class="step-idx ok">03</span>
-                <div>
-                  <span class="story-title">100% số liệu thật từ CSDL</span>
-                  <span class="story-desc">Tổng hợp qua <span class="ic">GET /api/admin/tracking/analytics</span> từ 3 bảng <span class="ic">user_sessions</span>, <span class="ic">page_views</span>, <span class="ic">user_actions</span>.</span>
-                </div>
+                <span class="ic-dot ok">3</span>
+                <span><strong>Ứng dụng Mobile &amp; Cloud Deployment:</strong> Phát triển ứng dụng di động cho hành khách nhận thông báo nhắc giờ xe chạy, ứng dụng quét QR nhanh cho tài xế/phụ xe và triển khai Cloud CI/CD.</span>
               </li>
             </ul>
           </div>
@@ -899,314 +1267,33 @@ pv.<span class="kw">setIdleDurationSeconds</span>(idle + req.getAdditionalIdleSe
     </section>
 
     <!-- =================================================================== -->
-    <!-- SLIDE 14: TRỌNG TÂM 2 · TRACKING (3/4) — HÀNH TRÌNH A-Z & 3 QUY TẮC -->
+    <!-- SLIDE 22: CẢM ƠN & HỎI ĐÁP (Giống Slide 21 mẫu 022)                  -->
     <!-- =================================================================== -->
-    <section class="slide" data-sec="Trọng Tâm 2 · Tracking (3/4)" data-title="Gộp Phiên Vãng Lai & Tự Tách Hành Trình A–Z Theo 3 Quy Tắc"
-      data-notes="<b>Thời lượng ~1 phút 15 giây (TRỌNG TÂM):</b> Khi muốn xem kỹ 1 khách cụ thể đã làm gì trước khi mua vé, màn hình Hành Trình A–Z giải quyết 2 việc khó: Thứ nhất, khách thường lướt web lúc chưa đăng nhập, lúc mua mới đăng nhập — hệ thống tự <b>gộp toàn bộ phiên vãng lai trước đó vào tài khoản</b> (trên ảnh đã gộp 15 phiên vãng lai của anh Luu Trung Nghia). Thứ hai, làm sao tách 848 sự kiện thành từng chuyến đi riêng biệt? Nhóm cài đặt <b>3 quy tắc tự ngắt hành trình</b> ở <i>TrackingServiceImpl.java</i> dòng 480–500: (1) Vừa đặt vé xong → sang hành trình mới; (2) Nghỉ quá 45 phút → sang hành trình mới, nhưng nếu vẫn tìm đúng tuyến cũ trong vòng 2 tiếng thì vẫn giữ chung 1 ý định; (3) Nghỉ quá 20 phút rồi đổi sang tìm tuyến khác → tách mới.">
-      <div class="slide-head">
-        <div class="head-row">
-          <p class="kicker warn"><span class="dot"></span>Trọng tâm 2 · Tracking &amp; Gợi ý (3 / 4)</p>
-          <span class="slide-tag">Gộp danh tính &amp; Tách cụm hành trình</span>
-        </div>
-        <h2>Nối Liền Lịch Sử Vãng Lai &amp; Tự Tách Hành Trình A–Z Theo 3 Quy Tắc</h2>
-      </div>
-
-      <div class="body">
-        <div class="split">
-          <div class="shot-stage">
-            <div class="shot-frame">
-              <div class="shot-bar">
-                <div class="shot-dots"><i></i><i></i><i></i></div>
-                <span class="shot-url">localhost:5173/admin/tracking?tab=journey&amp;id=luutrungnghia...</span>
-              </div>
-              <div class="shot-body">
-                <img src="./assets/shots/11-tracking-journey.png" alt="Truy vết hành trình A-Z của khách hàng" />
-              </div>
-            </div>
-            <div class="shot-caption">
-              <span>Tự gộp 15 phiên vãng lai trước khi đăng nhập · Tách 848 sự kiện thành 28 cụm hành trình</span>
-              <span>Click ảnh để phóng to</span>
-            </div>
-          </div>
-
-          <div class="stack">
-            <ul class="story-list">
-              <li>
-                <span class="step-idx warn">01</span>
-                <div>
-                  <span class="story-title">Không mất dấu khách trước khi đăng nhập</span>
-                  <span class="story-desc">Ngay khi đăng nhập, mọi phiên vãng lai (<span class="ic">anonymousId</span>) trước đó tự gộp vào tài khoản khách hàng.</span>
-                </div>
-              </li>
-              <li>
-                <span class="step-idx ok">02</span>
-                <div>
-                  <span class="story-title">Tự gắn kết quả từng lần tìm vé</span>
-                  <span class="story-desc">Mỗi cụm hành trình tự phân loại <strong>Chuyển đổi thành công</strong> (đã đặt) hay <strong>Bỏ rơi giỏ hàng</strong>.</span>
-                </div>
-              </li>
-            </ul>
-
-            <div class="code-proof">
-              <div class="code-head">
-                <span class="code-path">tracking/service/impl/TrackingServiceImpl.java</span>
-                <span class="code-lines">L480 – L500</span>
-              </div>
-              <pre><span class="cmt">// Quy tắc 1: Vừa chốt đơn xong → sang hành trình mới</span>
-<span class="kw">if</span> (previousWasConverted) shouldSplit = <span class="kw">true</span>;
-
-<span class="cmt">// Quy tắc 2: Ngưng &gt; 45p → tách, TRỪ khi tìm tuyến cũ ≤ 120p</span>
-<span class="kw">else if</span> (minutesDiff &gt; <span class="num">45</span>) {
-  shouldSplit = !(sameRoute &amp;&amp; minutesDiff &lt;= <span class="num">120</span>);
-}
-
-<span class="cmt">// Quy tắc 3: Ngưng &gt; 20p + đổi sang tuyến khác → tách mới</span>
-<span class="kw">else if</span> (routeChanged &amp;&amp; minutesDiff &gt; <span class="num">20</span>) shouldSplit = <span class="kw">true</span>;</pre>
-            </div>
-          </div>
+    <section class="slide thankyou" data-sec="Kết thúc" data-title="Cảm Ơn & Hỏi Đáp (Q&A)"
+      data-notes="<b>Kết thúc (~15 giây):</b> Phần trình bày của Nhóm 01 đến đây là kết thúc. Xin chân thành cảm ơn cô Đặng Thị Thu Hà và các bạn đã lắng nghe. Nhóm rất mong nhận được ý kiến đóng góp và sẵn sàng trả lời câu hỏi cũng như Demo trực tiếp hệ thống ạ!">
+      <div class="thankyou-card">
+        <span class="cover-label">Nhóm 01 · Khoa CNTT · ĐH Công Nghiệp TP.HCM</span>
+        <h1>CẢM ƠN THẦY/CÔ<br />VÀ CÁC BẠN ĐÃ LẮNG NGHE!</h1>
+        <p>Nhóm 01 sẵn sàng trả lời câu hỏi phản biện và <strong>Demo trực tiếp hệ thống VEXE</strong>.</p>
+        <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
+          <span class="tag navy" style="font-size: 17px; padding: 10px 20px;">Frontend: localhost:5173</span>
+          <span class="tag steel" style="font-size: 17px; padding: 10px 20px;">Backend API: localhost:8080</span>
+          <button id="btn-jump-videos-hero" type="button" class="hud-btn primary" style="font-size: 17px; padding: 10px 22px; border-radius: 999px;">Mở Phụ Lục Video Demo (Phím V) →</button>
         </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- SLIDE 15: TRỌNG TÂM 2 · GỢI Ý CÁ NHÂN HÓA (4/4)                     -->
+    <!-- SLIDE 23 (PHỤ LỤC): KHO VIDEO DEMO THEO COMBOBOX (PHÍM V)            -->
     <!-- =================================================================== -->
-    <section class="slide" data-sec="Trọng Tâm 2 · Gợi Ý AI (4/4)" data-title="Phân Loại 6 Nhóm Khách & Công Thức Gợi Ý Chuyến Xe"
-      data-notes="<b>Thời lượng ~1 phút 20 giây (TRỌNG TÂM):</b> Toàn bộ dữ liệu Tracking và pgvector hội tụ vào bộ máy gợi ý ở trang chủ. Tiêu chí phân nhóm rất rõ: hệ thống cộng điểm từ đơn đã đặt (+3), chiến dịch/hành động (+3) và trang đã xem (+2) để xếp khách vào <b>6 nhóm thói quen</b> (khách đi nhiều tỉnh, khách đi cố định 2 đầu A–B, khách thích Limousine Đà Lạt, khách gia đình Nha Trang, khách tìm giá rẻ, hoặc tuyến thịnh hành). Điểm phù hợp mỗi chuyến = <b>60% điểm thói quen + 40% độ khớp ngữ nghĩa pgvector</b>, cộng thêm <b>+0.35</b> nếu xe chạy ngay từ thành phố khách đang đứng, rồi cache Redis 3 phút. Riêng khách đi lặp 2 đầu TP.HCM ⇌ Phú Yên còn xét đủ 4 tình huống GPS (tắt GPS chia 50/50 hai chiều, đang ở HCM gợi ý về Phú Yên, đang ở Phú Yên gợi ý vào HCM, đang ở tỉnh thứ 3 gợi ý về cả 2 đầu).">
+    <section class="slide" id="slide-videos" data-sec="Phụ lục · Video Demo" data-title="Kho Video Demo Từng Chức Năng (Chọn Combobox)"
+      data-notes="<b>Phụ lục Video Demo (Phím V):</b> Chọn đúng mô-đun Giảng viên muốn kiểm tra từ Combobox trên cùng để phát video quay tự động trên dữ liệu thật.">
       <div class="slide-head">
         <div class="head-row">
-          <p class="kicker warn"><span class="dot"></span>Trọng tâm 2 · Tracking &amp; Gợi ý (4 / 4)</p>
-          <span class="slide-tag">6 nhóm khách · Điểm lai + GPS + Redis 3p</span>
+          <p class="kicker"><span class="dot"></span>Phụ lục · Demo kiểm chứng tự động</p>
+          <span class="slide-tag">7 Kịch bản MP4 · Playwright + PostgreSQL + pgvector + Redis</span>
         </div>
-        <h2>Phân Loại 6 Nhóm Hành Khách &amp; Cách Chấm Điểm Gợi Ý Chuyến Xe</h2>
-      </div>
-
-      <div class="body">
-        <div class="split">
-          <div class="shot-stage">
-            <div class="shot-frame">
-              <div class="shot-bar">
-                <div class="shot-dots"><i></i><i></i><i></i></div>
-                <span class="shot-url">localhost:5173/ · Gợi ý cá nhân hóa kèm tỷ lệ khớp &amp; lý do</span>
-              </div>
-              <div class="shot-body">
-                <img src="./assets/shots/12-recommendation-cards.png" alt="4 thẻ gợi ý chuyến xe cá nhân hóa trên trang chủ" />
-              </div>
-            </div>
-            <div class="shot-caption">
-              <span>Hiển thị rõ tỷ lệ khớp (98%, 96%, 94%) và giải thích lý do gợi ý theo lịch sử đặt vé</span>
-              <span>Click ảnh để phóng to</span>
-            </div>
-          </div>
-
-          <div class="stack">
-            <table class="ed-tbl tight">
-              <thead>
-                <tr>
-                  <th>Nhóm hành khách (6 Persona)</th>
-                  <th>Tiêu chí nhận diện &amp; Cách ưu tiên</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Đi nhiều tỉnh thành</strong></td>
-                  <td>Đặt vé đa tuyến → xếp hạng Top điểm đến #1, #2, #3</td>
-                </tr>
-                <tr>
-                  <td><strong>Cố định 2 đầu (A⇌B)</strong></td>
-                  <td>4 tình huống GPS: tắt GPS chia 50/50 · ở A gợi ý B (0.98) · ở tỉnh C gợi ý về A &amp; B (0.96)</td>
-                </tr>
-                <tr>
-                  <td><strong>Limousine Đà Lạt / Gia đình</strong></td>
-                  <td>Cộng điểm theo đơn đặt (+3), thao tác (+3), trang xem (+2)</td>
-                </tr>
-                <tr>
-                  <td><strong>Tiết kiệm / Thịnh hành</strong></td>
-                  <td>Ưu tiên vé ≤ 220k khi khách hay lọc giá rẻ, hoặc tuyến hot nhất</td>
-                </tr>
-              </tbody>
-            </table>
-
-            <div class="code-proof">
-              <div class="code-head">
-                <span class="code-path">recommendation/service/impl/RecommendationServiceImpl.java</span>
-                <span class="code-lines">L253 – L269 &amp; L356</span>
-              </div>
-              <pre><span class="cmt">// Điểm lai = 60% thói quen nhóm khách + 40% ngữ nghĩa pgvector</span>
-<span class="kw">double</span> hybridScore = Math.round((<span class="num">0.60</span> * personaScore + <span class="num">0.40</span> * vectorScore) * <span class="num">100.0</span>) / <span class="num">100.0</span>;
-
-<span class="cmt">// Cộng thưởng nếu khởi hành gần vị trí hiện tại + lưu cache Redis 3p</span>
-<span class="kw">if</span> (isNearbyDeparture) hybridScore = Math.min(<span class="num">0.99</span>, hybridScore + <span class="num">0.35</span>);
-<span class="kw">else</span>                   hybridScore = Math.max(<span class="num">0.15</span>, hybridScore - <span class="num">0.25</span>);
-redisTemplate.opsForValue().<span class="kw">set</span>(cacheKey, recommendations, <span class="num">3</span>, TimeUnit.MINUTES);</pre>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- SLIDE 16: ADMIN TÓM GỌN (1/2) — PHÂN QUYỀN CRUD CHI TIẾT 27 QUYỀN   -->
-    <!-- =================================================================== -->
-    <section class="slide" data-sec="Quản Trị · Tóm Gọn (1/2)" data-title="Phân Quyền Chi Tiết 27 Quyền CRUD & Quản Lý Danh Mục"
-      data-notes="<b>Thời lượng ~40 giây (Nói lướt nhanh):</b> Về các chức năng quản trị cơ bản (nhân viên, khách hàng, tuyến đường, xe, chuyến xe), hệ thống đã làm đầy đủ. Em chỉ nhấn mạnh 1 điểm là nhóm đã tách nhỏ quyền thành <b>ma trận 27 quyền CRUD trên 8 phân hệ</b> (chỉ Xem / Tạo mới / Cập nhật / Xóa) để Admin giao đúng việc cho từng nhân viên — khi đổi quyền thì phiên đăng nhập cũ của nhân viên đó bị thu hồi ngay để đảm bảo an toàn.">
-      <div class="slide-head">
-        <div class="head-row">
-          <p class="kicker"><span class="dot"></span>Quản trị nhà xe · Tóm gọn (1 / 2)</p>
-          <span class="slide-tag">Nói sơ lược · 1 ảnh tổng hợp</span>
-        </div>
-        <h2>Quản Lý Danh Mục &amp; Phân Quyền Chi Tiết Từng Thao Tác CRUD</h2>
-      </div>
-
-      <div class="body">
-        <div class="split shot-big">
-          <div class="shot-stage">
-            <div class="shot-frame">
-              <div class="shot-bar">
-                <div class="shot-dots"><i></i><i></i><i></i></div>
-                <span class="shot-url">localhost:5173/admin/users · Ma trận 27 quyền CRUD × 8 phân hệ</span>
-              </div>
-              <div class="shot-body">
-                <img src="./assets/shots/13-admin-rbac.png" alt="Modal phân quyền chi tiết 27 quyền CRUD" />
-              </div>
-            </div>
-            <div class="shot-caption">
-              <span>Tách rõ quyền Xem / Tạo mới / Cập nhật / Xóa hoặc Xuất file cho từng phân hệ</span>
-              <span>Click ảnh để phóng to</span>
-            </div>
-          </div>
-
-          <div class="stack">
-            <ul class="story-list">
-              <li>
-                <span class="step-idx warn">01</span>
-                <div>
-                  <span class="story-title">Giao quyền đúng việc, không gộp chung</span>
-                  <span class="story-desc">Có thể cấp nhân viên chỉ <strong>Xem báo cáo</strong> mà không được <strong>Xuất file</strong>, hoặc chỉ bán vé quầy mà không được sửa chuyến.</span>
-                </div>
-              </li>
-              <li>
-                <span class="step-idx">02</span>
-                <div>
-                  <span class="story-title">Chặn cả giao diện lẫn API Backend</span>
-                  <span class="story-desc">Ẩn nút không có quyền trên UI, chặn <span class="ic">403</span> trên từng API và <strong>thu hồi JWT cũ ngay lập tức</strong> khi Admin thay đổi quyền.</span>
-                </div>
-              </li>
-              <li>
-                <span class="step-idx ok">03</span>
-                <div>
-                  <span class="story-title">Đầy đủ CRUD vận hành cơ bản</span>
-                  <span class="story-desc">Quản lý Tuyến đường, Đội xe &amp; sơ đồ ghế, Lịch chuyến xe, Tài khoản nhân viên/khách hàng và Hồ sơ cá nhân.</span>
-                </div>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- SLIDE 17: ADMIN TÓM GỌN (2/2) — BÁO CÁO, DUYỆT HỦY & AUDIT LOG      -->
-    <!-- =================================================================== -->
-    <section class="slide" data-sec="Quản Trị · Tóm Gọn (2/2)" data-title="Báo Cáo Doanh Thu, Duyệt Hủy Vé & Nhật Ký Hệ Thống"
-      data-notes="<b>Thời lượng ~40 giây (Nói lướt nhanh):</b> Bên cạnh quản lý danh mục, hệ thống có trang Báo cáo thống kê (trái) tách minh bạch khoản thu thật với thanh toán demo, xuất file Excel/PDF khớp 100% số liệu trên màn hình; và trang Hàng đợi duyệt yêu cầu hủy vé (phải) cùng Nhật ký hệ thống tự động lưu hơn 16.000 dòng lịch sử thao tác.">
-      <div class="slide-head">
-        <div class="head-row">
-          <p class="kicker"><span class="dot"></span>Quản trị nhà xe · Tóm gọn (2 / 2)</p>
-          <span class="slide-tag">Báo cáo · Hủy vé · Lưu vết</span>
-        </div>
-        <h2>Báo Cáo Đối Soát Doanh Thu, Duyệt Hủy Vé &amp; Nhật Ký Thao Tác</h2>
-      </div>
-
-      <div class="body">
-        <div class="grid-2">
-          <div class="stack">
-            <div class="shot-frame dual">
-              <div class="shot-bar">
-                <div class="shot-dots"><i></i><i></i><i></i></div>
-                <span class="shot-url">/admin/reports · Xuất Excel / PDF</span>
-              </div>
-              <div class="shot-body">
-                <img src="./assets/shots/14a-admin-reports.png" alt="Báo cáo doanh thu và xuất Excel PDF" />
-              </div>
-            </div>
-            <div class="ruled-col ok" style="padding-top: 14px;">
-              <h3 style="font-size: 24px;">Báo cáo doanh thu minh bạch</h3>
-              <p>Tách rõ <strong>Thu ghi nhận thật</strong> và <strong>Thanh toán mô phỏng</strong>, lọc theo ngày/tuần/tháng/tuyến và xuất nguyên bộ dữ liệu ra Excel hoặc PDF.</p>
-            </div>
-          </div>
-
-          <div class="stack">
-            <div class="shot-frame dual">
-              <div class="shot-bar">
-                <div class="shot-dots"><i></i><i></i><i></i></div>
-                <span class="shot-url">/admin/cancel-requests</span>
-              </div>
-              <div class="shot-body">
-                <img src="./assets/shots/14b-admin-cancel-requests.png" alt="Hàng đợi duyệt yêu cầu hủy vé" />
-              </div>
-            </div>
-            <div class="ruled-col acc" style="padding-top: 14px;">
-              <h3 style="font-size: 24px;">Duyệt hủy vé &amp; Nhật ký hệ thống</h3>
-              <p>Nhân viên xem chi tiết đơn, bấm <strong>Duyệt / Từ chối</strong> kèm lý do rõ ràng; mọi thao tác quản trị đều tự động lưu vào Nhật ký (<span class="ic">16.258+</span> bản ghi).</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- SLIDE 18: TỔNG KẾT, KIỂM THỬ & DEMO                                 -->
-    <!-- =================================================================== -->
-    <section class="slide hero" data-sec="Tổng kết" data-title="Kết Quả Kiểm Thử & Sẵn Sàng Demo Trực Tiếp"
-      data-notes="<b>Thời lượng ~50 giây:</b> Tổng kết lại, nhóm đã xây dựng hoàn chỉnh hệ thống VEXE từ luồng đặt vé thực tế đến hai điểm kỹ thuật trọng tâm là Vector AI (pgvector + Chatbot) và Tracking hành vi + Gợi ý cá nhân hóa. Toàn bộ hệ thống đã qua bộ kiểm thử tự động: 70/70 unit test nghiệp vụ lõi, 49/49 E2E phân quyền và 95/95 kiểm tra toàn hệ thống đều đạt 100%. Em cảm ơn thầy/cô và các bạn đã lắng nghe, mời thầy/cô đặt câu hỏi hoặc yêu cầu demo trực tiếp trên hệ thống ạ!">
-      <p class="kicker ok"><span class="dot"></span>Tổng kết đồ án</p>
-      <h1 style="font-size: 62px; margin-top: 14px;">Hệ Thống Đã Kiểm Thử Đầy Đủ &amp; Sẵn Sàng Demo</h1>
-      <p class="lead">Tất cả tính năng trình bày trong slide đều chạy trên dữ liệu thật và có mã nguồn đối chiếu trực tiếp.</p>
-
-      <div class="grid-3" style="margin-top: 34px;">
-        <div class="ruled-col ok">
-          <div class="col-num">01 / KIỂM CHỨNG CHẤT LƯỢNG</div>
-          <h3>Kiểm thử tự động 100%</h3>
-          <p><strong>70 / 70</strong> Unit Test nghiệp vụ lõi PASS (Báo cáo, Hủy vé, Soát vé QR, Thanh toán).</p>
-          <p><strong>49 / 49</strong> bài test phân quyền 27 quyền CRUD PASS.</p>
-          <p><strong>95 / 95</strong> kiểm tra toàn bộ route FE &amp; API BE PASS.</p>
-        </div>
-
-        <div class="ruled-col acc">
-          <div class="col-num">02 / ĐIỂM NHẤN KỸ THUẬT</div>
-          <h3>Giải quyết bài toán thật</h3>
-          <p>Chống trùng ghế bằng <strong>Redis Lock 5 phút</strong> &amp; vé điện tử QR ZXing.</p>
-          <p><strong>Vector AI ngay trong PostgreSQL</strong> có lọc chiều tuyến &amp; tường lửa bảo mật.</p>
-          <p><strong>Tracking minh bạch</strong>: đo treo tab, tách hành trình 3 quy tắc &amp; gợi ý 6 nhóm khách.</p>
-        </div>
-
-        <div class="ruled-col warn">
-          <div class="col-num">03 / HƯỚNG PHÁT TRIỂN</div>
-          <h3>Mở rộng cho thực tế</h3>
-          <p>Kết nối đối soát chuyển khoản ngân hàng thật (VietQR webhook tự động).</p>
-          <p>Gửi tin nhắn nhắc giờ xuất bến &amp; cổng soát vé qua Zalo ZNS.</p>
-          <p>Tối ưu mô hình Embedding chuyên biệt cho địa danh địa phương Việt Nam.</p>
-        </div>
-      </div>
-
-      <div class="problem-box ok" style="margin-top: 36px; display: flex; justify-content: space-between; align-items: center; gap: 20px;">
-        <span><strong>Cảm ơn thầy/cô và các bạn đã lắng nghe!</strong> Mời thầy/cô đặt câu hỏi hoặc mở <strong>Slide 19 (Phím V)</strong> để phát ngay video demo từng chức năng theo yêu cầu.</span>
-        <button id="btn-jump-videos-hero" type="button" class="hud-btn" style="padding: 10px 18px; font-size: 15px; background: var(--accent); color: #fff; border-color: var(--accent);">Mở Kho Video Demo (V) →</button>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- SLIDE 19: KHO VIDEO DEMO THỰC TẾ THEO COMBOBOX (PLAYWRIGHT MP4)     -->
-    <!-- =================================================================== -->
-    <section class="slide" id="slide-videos" data-sec="Video Demo" data-title="Kho Video Demo Từng Chức Năng (Chọn Combobox)"
-      data-notes="<b>Hướng dẫn trình chiếu Video (Phím V):</b> Chọn đúng mô-đun Giảng viên muốn kiểm tra từ Combobox trên cùng. Tất cả 7 video quay tự động bằng Playwright không tiếng, bám sát PostgreSQL + pgvector + Redis thật. Riêng Video 06 (Chatbot Vector RAG) và Video 07 (Tracking &amp; Hybrid AI Algorithm) trình bày trọn vẹn thuật toán theo yêu cầu phản biện.">
-      <div class="slide-head">
-        <div class="head-row">
-          <p class="kicker"><span class="dot"></span>Demo Thực Tế · Kiểm Chứng Tự Động</p>
-          <span class="slide-tag">7 Kịch Bản MP4 Không Tiếng · Playwright + PostgreSQL + pgvector + Redis</span>
-        </div>
-        <h2>Chọn Chức Năng Từ Combobox Để Phát Video Demo Ngay</h2>
+        <h2>Kho Video Demo Từng Chức Năng (Chọn Từ Combobox)</h2>
       </div>
 
       <div class="body video-hub-body">
@@ -1215,16 +1302,16 @@ redisTemplate.opsForValue().<span class="kw">set</span>(cacheKey, recommendation
             <label for="pptVideoSelect" class="video-lbl">Kịch bản cần trình chiếu:</label>
             <select id="pptVideoSelect" class="video-select-box" aria-label="Chọn video demo theo chức năng">
               <optgroup label="★ Nhóm Trọng Tâm AI (Chatbot Vector RAG &amp; Thuật Toán Tracking)">
-                <option value="vexe-06-chatbot-vector-rag">06. [AI Trọng Tâm #1] Chatbot Vector AI (pgvector RAG, DB Grounding, Đặt vé &amp; Firewall — Uncut)</option>
-                <option value="vexe-07-tracking-ai-algorithm">07. [AI Trọng Tâm #2] Thuật Toán Tracking (Active/Idle, Identity Stitching) &amp; Hybrid AI 3 Chân Dung</option>
+                <option value="vexe-06-chatbot-vector-rag">06. [AI #1] Chatbot Vector AI (pgvector RAG, DB Grounding, Đặt vé &amp; Firewall)</option>
+                <option value="vexe-07-tracking-ai-algorithm">07. [AI #2] Thuật Toán Tracking (Active/Idle, Identity Stitching) &amp; Hybrid AI</option>
               </optgroup>
               <optgroup label="◆ Nhóm Nghiệp Vụ Lõi (Đặt Vé Redis &amp; Quầy POS)">
                 <option value="vexe-04-booking-redis-qr">04. [Lõi] Tìm kiếm → Sơ đồ ghế 2 tầng → Khóa ghế Redis 5p → Thanh toán &amp; Vé QR</option>
-                <option value="vexe-05-pos-cancel-reports">05. [Lõi] Quầy POS → Check-in QR → Khách hủy vé → Duyệt hủy 2 bước &amp; Báo cáo doanh thu</option>
+                <option value="vexe-05-pos-cancel-reports">05. [Lõi] Quầy POS → Check-in QR → Khách hủy vé → Duyệt hủy 2 bước &amp; Báo cáo</option>
               </optgroup>
               <optgroup label="● Nhóm Giao Diện &amp; CRUD Tiêu Chuẩn">
                 <option value="vexe-01-public-auth">01. [CRUD] Trang công khai (/about, /faq, /contact), Đăng ký OTP &amp; Hồ sơ cá nhân</option>
-                <option value="vexe-02-admin-routes-vehicles">02. [CRUD] Admin Tuyến đường (thập phân 3.3h) &amp; Đội xe (tự sinh Sơ đồ ghế 2 tầng)</option>
+                <option value="vexe-02-admin-routes-vehicles">02. [CRUD] Admin Tuyến đường &amp; Đội xe (tự sinh Sơ đồ ghế 2 tầng)</option>
                 <option value="vexe-03-admin-trips-users-rbac">03. [CRUD] Điều phối Chuyến xe, Manifest, Ma trận 27 quyền RBAC &amp; Audit Logs</option>
               </optgroup>
             </select>
@@ -1249,9 +1336,9 @@ redisTemplate.opsForValue().<span class="kw">set</span>(cacheKey, recommendation
 
           <div class="video-side">
             <div class="video-badge" id="pptVideoBadge">★ AI FLAGSHIP #1</div>
-            <h3 id="pptVideoTitle" style="font-size: 26px; margin: 4px 0 8px;">Chatbot Vector AI (pgvector RAG &amp; Firewall)</h3>
+            <h3 id="pptVideoTitle" style="font-size: 24px; margin: 4px 0 8px; color: var(--navy);">Chatbot Vector AI</h3>
             <p id="pptVideoSummary" class="video-summary"></p>
-            <ul id="pptVideoBullets" class="story-list" style="margin-top: 10px; gap: 10px;"></ul>
+            <ul id="pptVideoBullets" class="story-list" style="margin-top: 8px;"></ul>
             <div class="video-file-foot">
               <code id="pptVideoFileText">vexe-06-chatbot-vector-rag.mp4</code>
               <a id="pptVideoDirectLink" href="#" target="_blank" rel="noreferrer">Mở tab riêng ↗</a>
@@ -1269,7 +1356,7 @@ redisTemplate.opsForValue().<span class="kw">set</span>(cacheKey, recommendation
     <div id="notes-txt" class="notes-txt"></div>
   </aside>
 
-  <!-- Whisper-Quiet Bottom HUD -->
+  <!-- Clean Academic Bottom HUD -->
   <footer id="hud">
     <div class="hud-left">
       <span id="hsec" class="hud-sec"></span>
@@ -1278,9 +1365,9 @@ redisTemplate.opsForValue().<span class="kw">set</span>(cacheKey, recommendation
     </div>
     <div class="hud-right">
       <button id="btn-prev" class="hud-btn" type="button">←</button>
-      <span id="hn" class="hud-count">1 / 19</span>
+      <span id="hn" class="hud-count">1 / 23</span>
       <button id="btn-next" class="hud-btn" type="button">→</button>
-      <button id="btn-videos" class="hud-btn" type="button" style="border-color: var(--accent); color: var(--accent); font-weight: 700;">Video Demo (V)</button>
+      <button id="btn-videos" class="hud-btn primary" type="button">Video Demo (V)</button>
       <button id="btn-overview" class="hud-btn" type="button">Mục lục (G)</button>
       <button id="btn-notes" class="hud-btn" type="button">Ghi chú (N)</button>
       <button id="btn-theme" class="hud-btn" type="button">Nền Tối (L)</button>
@@ -1292,7 +1379,7 @@ redisTemplate.opsForValue().<span class="kw">set</span>(cacheKey, recommendation
   <!-- Slide Overview Grid (G) -->
   <div id="overview" role="dialog" aria-label="Danh sách slide">
     <div class="ov-top">
-      <h2 style="font-size: 26px;">Mục Lục 18 Slide — Bấm Để Chuyển Nhanh</h2>
+      <h2>Mục Lục 23 Slide — Bấm Để Chuyển Nhanh</h2>
       <button id="ov-close" class="hud-btn" type="button">Đóng (Esc)</button>
     </div>
     <div id="ov-grid" class="ov-grid"></div>
@@ -1308,10 +1395,9 @@ redisTemplate.opsForValue().<span class="kw">set</span>(cacheKey, recommendation
     <div class="help-box">
       <h3>Phím Tắt Thuyết Trình</h3>
       <p><kbd>→</kbd> <kbd>Space</kbd> Slide tiếp · <kbd>←</kbd> Slide trước · <kbd>Home</kbd> / <kbd>End</kbd></p>
-      <p><kbd>L</kbd> Chuyển <strong>Nền Sáng / Nền Tối</strong> (mặc định Nền Sáng rõ nhất trên máy chiếu)</p>
-      <p><kbd>N</kbd> Bật/tắt <strong>Ghi chú thuyết trình</strong> (kịch bản nói tự nhiên từng slide)</p>
-      <p><kbd>G</kbd> Mở mục lục 19 slide · <kbd>V</kbd> Nhảy thẳng Kho Video Demo · <kbd>T</kbd> / <kbd>R</kbd> Đồng hồ · <kbd>F</kbd> Toàn màn hình</p>
-      <p><strong>Click vào bất kỳ ảnh chụp nào</strong> để phóng to toàn màn hình (<kbd>Esc</kbd> để đóng).</p>
+      <p><kbd>N</kbd> Bật/tắt <strong>Ghi chú thuyết trình</strong> · <kbd>G</kbd> Mở mục lục 23 slide · <kbd>V</kbd> Mở Kho Video Demo</p>
+      <p><kbd>T</kbd> / <kbd>R</kbd> Bật/đặt lại đồng hồ · <kbd>F</kbd> Toàn màn hình · <kbd>L</kbd> Chuyển sáng/tối</p>
+      <p><strong>Click vào bất kỳ ảnh giao diện nào</strong> để phóng to toàn màn hình (<kbd>Esc</kbd> để đóng).</p>
       <p style="margin-bottom:0; color: var(--muted);">Xuất PDF: <kbd>Ctrl</kbd> + <kbd>P</kbd> → Save as PDF (Landscape, bật Background graphics).</p>
     </div>
   </div>

@@ -64,7 +64,7 @@
     const html = document.documentElement;
     const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
     html.setAttribute('data-theme', next);
-    localStorage.setItem('vexe-ppt-theme-v2', next);
+    localStorage.setItem('vexe-ppt-theme-v3', next);
     const btn = document.getElementById('btn-theme');
     if (btn) btn.textContent = next === 'light' ? 'Nền Tối (L)' : 'Nền Sáng (L)';
   }
@@ -135,11 +135,16 @@
   lightboxEl.addEventListener('click', () => lightboxEl.classList.remove('show'));
   helpEl.addEventListener('click', () => helpEl.classList.remove('show'));
 
+  function jumpToVideos() {
+    const vidIdx = slides.findIndex((s) => s.id === 'slide-videos');
+    show(vidIdx >= 0 ? vidIdx : slides.length - 1);
+  }
+
   // HUD buttons
   document.getElementById('btn-prev')?.addEventListener('click', () => show(cur - 1));
   document.getElementById('btn-next')?.addEventListener('click', () => show(cur + 1));
-  document.getElementById('btn-videos')?.addEventListener('click', () => show(slides.length - 1));
-  document.getElementById('btn-jump-videos-hero')?.addEventListener('click', () => show(slides.length - 1));
+  document.getElementById('btn-videos')?.addEventListener('click', jumpToVideos);
+  document.getElementById('btn-jump-videos-hero')?.addEventListener('click', jumpToVideos);
   document.getElementById('btn-notes')?.addEventListener('click', toggleNotes);
   document.getElementById('btn-overview')?.addEventListener('click', () => toggleOverview());
   document.getElementById('btn-theme')?.addEventListener('click', toggleTheme);
@@ -337,7 +342,7 @@
         break;
       case 'v':
       case 'V':
-        show(slides.length - 1);
+        jumpToVideos();
         break;
       case 'f':
       case 'F':
@@ -350,10 +355,12 @@
     }
   });
 
-  // Restore theme & hash (v2 defaults to crisp Light Editorial theme)
-  const savedTheme = localStorage.getItem('vexe-ppt-theme-v2');
+  // Restore theme & hash (v3 defaults strictly to crisp Light Academic theme matching 022_Slide PPTX)
+  const savedTheme = localStorage.getItem('vexe-ppt-theme-v3');
   if (savedTheme === 'light' || savedTheme === 'dark') {
     document.documentElement.setAttribute('data-theme', savedTheme);
+  } else {
+    document.documentElement.setAttribute('data-theme', 'light');
   }
   const themeBtn = document.getElementById('btn-theme');
   if (themeBtn) {
