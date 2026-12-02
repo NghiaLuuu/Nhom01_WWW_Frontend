@@ -20,11 +20,10 @@
   let timerHandle = null;
 
   function fit() {
-    const hudH = 40;
     const vw = window.innerWidth;
-    const vh = Math.max(200, window.innerHeight - hudH);
+    const vh = window.innerHeight;
     const scale = Math.min(vw / 1920, vh / 1080);
-    deck.style.transform = `translate(-50%, calc(-50% - ${hudH / 2}px)) scale(${scale})`;
+    deck.style.transform = `translate(-50%, -50%) scale(${scale})`;
   }
 
   function pad(n) {
@@ -41,6 +40,7 @@
     cur = Math.max(0, Math.min(slides.length - 1, idx));
     slides.forEach((s, i) => s.classList.toggle('on', i === cur));
     const active = slides[cur];
+    document.body.classList.toggle('is-divider', active.classList.contains('divider'));
     const secName = active.dataset.sec || '';
     const titleName = active.dataset.title || '';
     const note = active.dataset.notes || 'Không có ghi chú cho slide này.';

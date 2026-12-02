@@ -86,16 +86,25 @@ html, body {
 }
 
 body {
-  background: #ECEAE4;
+  background: var(--bg);
   color: var(--text);
   font-family: "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
   line-height: 1.5;
   overflow: hidden;
   -webkit-font-smoothing: antialiased;
+  transition: background 0.2s ease;
+}
+
+body.is-divider {
+  background: var(--section-bg);
 }
 
 :root[data-theme="dark"] body {
-  background: #0B0F1D;
+  background: var(--bg);
+}
+
+:root[data-theme="dark"] body.is-divider {
+  background: var(--section-bg);
 }
 
 #prog {
@@ -116,7 +125,6 @@ body {
   width: 1920px;
   height: 1080px;
   transform-origin: center center;
-  box-shadow: 0 24px 70px rgba(5, 6, 109, 0.14);
 }
 
 /* ==========================================================================
@@ -453,6 +461,7 @@ body {
   align-items: center;
   border-top: 1.5px solid var(--line);
   padding-top: 16px;
+  padding-right: 190px;
   font-size: 18px;
   color: var(--muted);
   font-weight: 600;
@@ -1132,26 +1141,38 @@ body {
 
 #clock.show { display: block; }
 
+/* Minimal floating page counter pill (bottom-right) — full bottom bar hidden */
 #hud {
   position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 44px;
-  background: rgba(251, 250, 248, 0.96);
+  right: 22px;
+  bottom: 16px;
+  left: auto;
+  height: auto;
+  background: rgba(251, 250, 248, 0.88);
   backdrop-filter: blur(8px);
-  border-top: 1px solid var(--line);
-  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 0 18px;
+  padding: 5px 8px;
   font-size: 13px;
   color: var(--text-2);
+  box-shadow: 0 4px 14px rgba(5, 6, 109, 0.08);
   z-index: 50;
 }
 
 :root[data-theme="dark"] #hud {
-  background: rgba(18, 23, 42, 0.95);
+  background: rgba(18, 23, 42, 0.88);
+}
+
+#hud .hud-left,
+#hud #btn-videos,
+#hud #btn-overview,
+#hud #btn-notes,
+#hud #btn-theme,
+#hud #btn-full,
+#hud #btn-help {
+  display: none !important;
 }
 
 .hud-left, .hud-right {
@@ -1175,13 +1196,13 @@ body {
 
 .hud-btn {
   font-family: inherit;
-  font-size: 12.5px;
-  font-weight: 600;
-  padding: 5px 11px;
-  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
   border: 1px solid var(--line-strong);
   background: var(--surface);
-  color: var(--text);
+  color: var(--navy);
   cursor: pointer;
   transition: all 0.15s ease;
 }
