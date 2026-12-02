@@ -7,14 +7,15 @@ type Props = {
   required?: boolean;
   type?: 'date' | 'datetime-local';
   ariaLabel?: string;
+  placeholder?: string;
   min?: string;
   max?: string;
 };
 
-export const VietnameseDateInput: React.FC<Props> = ({ value, onValueChange, className, required, type = 'date', ariaLabel, min, max }) => {
+export const VietnameseDateInput: React.FC<Props> = ({ value, onValueChange, className, required, type = 'date', ariaLabel, placeholder, min, max }) => {
   const [date, time] = value.split('T');
   const parts = date?.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-  const display = parts ? `${parts[3]}/${parts[2]}/${parts[1]}${type === 'datetime-local' && time ? ` ${time.slice(0, 5)}` : ''}` : 'dd/mm/yyyy';
+  const display = parts ? `${parts[3]}/${parts[2]}/${parts[1]}${type === 'datetime-local' && time ? ` ${time.slice(0, 5)}` : ''}` : (placeholder || 'dd/mm/yyyy');
 
   return (
     <div className="relative w-full">

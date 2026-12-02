@@ -21,8 +21,9 @@ export const RouteManagement: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingRoute, setEditingRoute] = useState<Route | null>(null);
 
-  // Search State
+  // Search & Filter State
   const [searchTerm, setSearchTerm] = useState('');
+  const [departureFilter, setDepartureFilter] = useState('ALL');
 
   // Form State
   const [departureLocation, setDepartureLocation] = useState('');
@@ -157,14 +158,20 @@ export const RouteManagement: React.FC = () => {
     }
   };
 
+  const departureLocations = useMemo(() => {
+    return Array.from(new Set(routes.map((r) => (r.departureLocation || '').trim()).filter(Boolean))).sort();
+  }, [routes]);
+
   // Filtered routes
   const filteredRoutes = useMemo(() => {
     const q = (searchTerm || '').toLowerCase();
     return routes.filter((r) => {
       const fullText = `${r.departureLocation || ''} ${r.arrivalLocation || ''}`.toLowerCase();
-      return !q || fullText.includes(q);
+      const matchSearch = !q || fullText.includes(q);
+      const matchDeparture = departureFilter === 'ALL' || (r.departureLocation || '').trim() === departureFilter;
+      return matchSearch && matchDeparture;
     });
-  }, [routes, searchTerm]);
+  }, [routes, searchTerm, departureFilter]);
 
   // Summary Metrics
   const stats = useMemo(() => {
@@ -238,15 +245,39 @@ export const RouteManagement: React.FC = () => {
   ];
 
   const toolbarFilters = (
-    <div className="relative">
-      <input
-        type="text"
-        value={searchTerm}
-        onChange={(e) => setSearchTerm(e.target.value)}
-        placeholder="Tìm điểm đi hoặc điểm đến..."
-        className="w-64 sm:w-80 py-1.5 pl-8 pr-3 text-xs bg-slate-950 border border-white/10 rounded-xl text-white placeholder-slate-400 focus:border-cyan-400 focus:outline-none transition-colors"
-      />
-      <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+    <div className="flex flex-wrap items-center gap-3">
+      <div className="relative">
+        <input
+          type="text"
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          placeholder="Tìm điểm đi hoặc điểm đến..."
+          className="w-64 sm:w-80 py-1.5 pl-8 pr-3 text-xs bg-slate-950 border border-white/10 rounded-xl text-white placeholder-slate-400 focus:border-cyan-400 focus:outline-none transition-colors"
+        />
+        <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+      </div>
+
+      <select
+        aria-label="Lọc theo điểm khởi hành"
+        value={departureFilter}
+        onChange={(e) => setDepartureFilter(e.target.value)}
+        className="py-1.5 px-3 text-xs bg-slate-950 border border-white/10 rounded-xl text-white focus:border-cyan-400 focus:outline-none transition-colors cursor-pointer"
+      >
+        <option value="ALL">Tất cả điểm khởi hành</option>
+        {departureLocations.map((loc) => (
+          <option key={loc} value={loc}>{loc}</option>
+        ))}
+      </select>
+
+      {(searchTerm || departureFilter !== 'ALL') && (
+        <button
+          type="button"
+          onClick={() => { setSearchTerm(''); setDepartureFilter('ALL'); }}
+          className="py-1.5 px-3 text-xs font-semibold rounded-xl bg-slate-900 border border-white/10 text-slate-300 hover:bg-slate-800 hover:text-white transition-colors cursor-pointer"
+        >
+          Xóa lọc
+        </button>
+      )}
     </div>
   );
 

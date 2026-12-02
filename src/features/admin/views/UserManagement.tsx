@@ -68,6 +68,7 @@ export const UserManagement: React.FC = () => {
   // Filters State
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('ALL');
+  const [roleFilter, setRoleFilter] = useState('ALL');
 
   useEffect(() => {
     if (activeTab === 'STAFF' && !canViewStaff && canViewCustomer) {
@@ -384,9 +385,11 @@ export const UserManagement: React.FC = () => {
     const q = (searchQuery || '').toLowerCase();
     const name = (user.fullName || '').toLowerCase();
     const email = (user.email || '').toLowerCase();
-    const matchesSearch = !q || name.includes(q) || email.includes(q);
+    const staffCode = (user.staffCode || '').toLowerCase();
+    const matchesSearch = !q || name.includes(q) || email.includes(q) || staffCode.includes(q);
     const matchesStatus = statusFilter === 'ALL' || user.status === statusFilter;
-    return matchesSearch && matchesStatus;
+    const matchesRole = activeTab !== 'STAFF' || roleFilter === 'ALL' || user.role?.name === roleFilter;
+    return matchesSearch && matchesStatus && matchesRole;
   });
 
   // Summary stats
@@ -429,6 +432,37 @@ export const UserManagement: React.FC = () => {
           <option value="LOCKED">Đã khóa</option>
         </select>
       </div>
+
+      {/* Role Filter (Staff tab) */}
+      {activeTab === 'STAFF' && (
+        <div className="relative">
+          <select
+            aria-label="Lọc theo vai trò"
+            value={roleFilter}
+            onChange={(e) => setRoleFilter(e.target.value)}
+            className="py-1.5 px-3 text-xs bg-slate-900 border border-slate-700 rounded-xl text-slate-100 focus:border-blue-500 focus:outline-none transition-colors appearance-none cursor-pointer"
+          >
+            <option value="ALL">Tất cả vai trò</option>
+            {staffRoles.map((r) => (
+              <option key={r.id} value={r.name}>{r.name}</option>
+            ))}
+          </select>
+        </div>
+      )}
+
+      {(searchQuery || statusFilter !== 'ALL' || (activeTab === 'STAFF' && roleFilter !== 'ALL')) && (
+        <button
+          type="button"
+          onClick={() => {
+            setSearchQuery('');
+            setStatusFilter('ALL');
+            setRoleFilter('ALL');
+          }}
+          className="py-1.5 px-3 text-xs font-semibold rounded-xl bg-slate-900 border border-slate-700 text-slate-300 hover:bg-slate-700 hover:text-white transition-colors cursor-pointer"
+        >
+          Xóa lọc
+        </button>
+      )}
     </div>
   );
 
@@ -518,6 +552,7 @@ export const UserManagement: React.FC = () => {
         </div>
 
         <DataTable
+          key={activeTab}
           data={filteredData}
           columns={activeTab === 'STAFF' ? staffColumns : customerColumns}
           isLoading={isLoading}

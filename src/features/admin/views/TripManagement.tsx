@@ -47,6 +47,9 @@ export const TripManagement: React.FC = () => {
   // Search & Filter State
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('ALL');
+  const [routeFilter, setRouteFilter] = useState<string>('ALL');
+  const [fromDate, setFromDate] = useState('');
+  const [toDate, setToDate] = useState('');
 
   // Form State
   const [routeId, setRouteId] = useState<number | ''>('');
@@ -171,11 +174,23 @@ export const TripManagement: React.FC = () => {
     return trips.filter((t) => {
       const routeStr = t.route ? `${t.route.departureLocation || ''} ${t.route.arrivalLocation || ''}`.toLowerCase() : '';
       const plateStr = t.vehicle ? (t.vehicle.licensePlate || '').toLowerCase() : '';
-      const matchSearch = !q || routeStr.includes(q) || plateStr.includes(q);
+      const matchSearch = !q || routeStr.includes(q) || plateStr.includes(q) || String(t.id).includes(q);
       const matchStatus = statusFilter === 'ALL' || t.status === statusFilter;
-      return matchSearch && matchStatus;
+      const matchRoute = routeFilter === 'ALL' || String(t.route?.id || '') === routeFilter;
+      let matchDate = true;
+      if (fromDate || toDate) {
+        const dep = t.departureTime ? new Date(t.departureTime) : null;
+        if (!dep || Number.isNaN(dep.getTime())) {
+          matchDate = false;
+        } else {
+          const ymd = `${dep.getFullYear()}-${String(dep.getMonth() + 1).padStart(2, '0')}-${String(dep.getDate()).padStart(2, '0')}`;
+          if (fromDate && ymd < fromDate) matchDate = false;
+          if (toDate && ymd > toDate) matchDate = false;
+        }
+      }
+      return matchSearch && matchStatus && matchRoute && matchDate;
     });
-  }, [trips, searchTerm, statusFilter]);
+  }, [trips, searchTerm, statusFilter, routeFilter, fromDate, toDate]);
 
   // Metric stats
   const stats = useMemo(() => {
@@ -316,21 +331,80 @@ export const TripManagement: React.FC = () => {
         }
       >
         {/* Search & Filter Toolbar */}
-        <div className="p-4 border-b border-white/5 bg-slate-900/40 flex flex-col sm:flex-row gap-3 items-center justify-between">
-          <div className="relative w-full sm:w-80">
-            <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-            <input
-              type="text"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Tìm theo tuyến đường, biển số xe..."
-              className="w-full pl-9 pr-4 py-2 bg-slate-950/70 border border-white/10 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-colors"
-            />
+        <div className="p-4 border-b border-white/5 bg-slate-900/40 space-y-3">
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="relative w-full sm:w-72">
+              <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+              <input
+                type="text"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                placeholder="Tìm tuyến đường, biển số xe, mã chuyến..."
+                className="w-full pl-9 pr-4 py-2 bg-slate-950/70 border border-white/10 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-colors"
+              />
+            </div>
+
+            <div className="relative w-full sm:w-56">
+              <select
+                aria-label="Lọc theo tuyến đường"
+                value={routeFilter}
+                onChange={(e) => setRouteFilter(e.target.value)}
+                className="w-full appearance-none pl-3 pr-8 py-2 bg-slate-950/70 border border-white/10 rounded-xl text-xs text-slate-200 focus:outline-none focus:border-cyan-400 cursor-pointer"
+              >
+                <option value="ALL">Tất cả tuyến đường</option>
+                {routes.map((r) => (
+                  <option key={r.id} value={String(r.id)}>
+                    {r.departureLocation} → {r.arrivalLocation}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown size={14} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+            </div>
+
+            <div className="flex items-center gap-2">
+              <Calendar size={14} className="text-cyan-400 shrink-0" />
+              <div className="w-32">
+                <VietnameseDateInput
+                  value={fromDate}
+                  onValueChange={setFromDate}
+                  ariaLabel="Khởi hành từ ngày"
+                  placeholder="Từ ngày"
+                  className="w-full px-3 py-2 bg-slate-950/70 border border-white/10 rounded-xl text-xs text-slate-200"
+                />
+              </div>
+              <span className="text-xs text-slate-500">–</span>
+              <div className="w-32">
+                <VietnameseDateInput
+                  value={toDate}
+                  min={fromDate || undefined}
+                  onValueChange={setToDate}
+                  ariaLabel="Khởi hành đến ngày"
+                  placeholder="Đến ngày"
+                  className="w-full px-3 py-2 bg-slate-950/70 border border-white/10 rounded-xl text-xs text-slate-200"
+                />
+              </div>
+            </div>
+
+            {(searchTerm || statusFilter !== 'ALL' || routeFilter !== 'ALL' || fromDate || toDate) && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchTerm('');
+                  setStatusFilter('ALL');
+                  setRouteFilter('ALL');
+                  setFromDate('');
+                  setToDate('');
+                }}
+                className="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-300 hover:text-white transition-colors cursor-pointer"
+              >
+                Xóa lọc
+              </button>
+            )}
           </div>
 
-          <div className="flex items-center gap-2 w-full sm:w-auto overflow-x-auto pb-1 sm:pb-0">
+          <div className="flex items-center gap-2 w-full overflow-x-auto pb-1 sm:pb-0">
             <Filter size={14} className="text-slate-400 shrink-0 ml-1" />
-            <span className="text-xs text-slate-400 mr-1 shrink-0">Lọc:</span>
+            <span className="text-xs text-slate-400 mr-1 shrink-0">Trạng thái:</span>
             {['ALL', 'PENDING', 'RUNNING', 'COMPLETED', 'CANCELLED'].map((st) => (
               <button
                 key={st}

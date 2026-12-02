@@ -1,5 +1,5 @@
 import { useModal } from '../../../context/ModalContext';
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { BookingService } from '../../booking/api/booking.service';
 import { TripService, type Trip } from '../api/trip.service';
 import type { BookingItem, TicketItem, CheckInResult } from '../../booking/types/booking.types';
@@ -22,15 +22,21 @@ import {
   ArrowLeftRight,
   Bus,
   ScanLine,
-  Users
+  Users,
+  Calendar,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react';
 import { CounterSaleModal } from '../components/CounterSaleModal';
 import { ChangeSeatModal } from '../../booking/components/ChangeSeatModal';
 import { PassengerManifestModal } from '../components/PassengerManifestModal';
+import { VietnameseDateInput } from '../../../components/VietnameseDateInput';
 import toast from 'react-hot-toast';
 import '../styles/ticket-theme.css';
 import { useAuthStore } from '../../../store/useAuthStore';
 import { hasAnyPermission } from '../constants/permissions';
+
+const BOOKINGS_PAGE_SIZE = 20;
 
 export const TicketManagement: React.FC = () => {
   const { prompt } = useModal();
@@ -46,6 +52,11 @@ export const TicketManagement: React.FC = () => {
   const [isLoadingBookings, setIsLoadingBookings] = useState(false);
   const [searchPhone, setSearchPhone] = useState('');
   const [searchTicketCode, setSearchTicketCode] = useState('');
+  const [statusFilter, setStatusFilter] = useState<string>('ALL');
+  const [dateFilterField, setDateFilterField] = useState<'createdAt' | 'departureTime'>('createdAt');
+  const [fromDate, setFromDate] = useState('');
+  const [toDate, setToDate] = useState('');
+  const [bookingsPage, setBookingsPage] = useState(1);
 
   // Selected Booking for Tickets Modal
   const [selectedBooking, setSelectedBooking] = useState<BookingItem | null>(null);
@@ -173,8 +184,44 @@ export const TicketManagement: React.FC = () => {
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setBookingsPage(1);
     fetchBookings();
   };
+
+  const filteredBookings = useMemo(() => {
+    return bookings.filter((b) => {
+      const st = String(b.status || '');
+      if (statusFilter !== 'ALL') {
+        if (statusFilter === 'PAID') {
+          if (st !== 'PAID' && st !== 'SUCCESS' && st !== 'COMPLETED') return false;
+        } else if (statusFilter === 'PENDING_PAYMENT') {
+          if (st !== 'PENDING_PAYMENT' && st !== 'PENDING') return false;
+        } else if (st !== statusFilter) {
+          return false;
+        }
+      }
+      if (fromDate || toDate) {
+        const raw = dateFilterField === 'departureTime' ? b.trip?.departureTime : b.createdAt;
+        const d = raw ? new Date(raw) : null;
+        if (!d || Number.isNaN(d.getTime())) return false;
+        const ymd = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        if (fromDate && ymd < fromDate) return false;
+        if (toDate && ymd > toDate) return false;
+      }
+      return true;
+    });
+  }, [bookings, statusFilter, dateFilterField, fromDate, toDate]);
+
+  const bookingsTotalPages = Math.max(1, Math.ceil(filteredBookings.length / BOOKINGS_PAGE_SIZE));
+  const safeBookingsPage = Math.min(bookingsPage, bookingsTotalPages);
+  const paginatedBookings = useMemo(() => {
+    const start = (safeBookingsPage - 1) * BOOKINGS_PAGE_SIZE;
+    return filteredBookings.slice(start, start + BOOKINGS_PAGE_SIZE);
+  }, [filteredBookings, safeBookingsPage]);
+
+  useEffect(() => {
+    setBookingsPage(1);
+  }, [statusFilter, dateFilterField, fromDate, toDate]);
 
   // Open Tickets Modal for a booking
   const handleOpenTicketsModal = async (booking: BookingItem) => {
@@ -433,7 +480,7 @@ export const TicketManagement: React.FC = () => {
               }`}
             >
               <Ticket size={14} />
-              <span>Đơn đặt vé ({bookings.length})</span>
+              <span>Đơn đặt vé ({filteredBookings.length})</span>
             </button>
             {canUpdateTicket && (
               <button
@@ -453,51 +500,114 @@ export const TicketManagement: React.FC = () => {
 
         {/* Tab 1: Bookings Filter */}
         {activeTab === 'BOOKINGS' && (
-          <form onSubmit={handleSearchSubmit} className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className="relative">
-              <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" size={16} />
-              <input
-                type="text"
-                placeholder="Tìm theo số điện thoại khách..."
-                aria-label="Số điện thoại khách hàng"
-                value={searchPhone}
-                onChange={(e) => setSearchPhone(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-blue-100 focus:border-blue-500"
-              />
-            </div>
-            <div className="relative">
-              <Ticket className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" size={16} />
-              <input
-                type="text"
-                placeholder="Tìm theo mã vé lẻ (VX...)..."
-                aria-label="Mã vé cần tìm"
-                value={searchTicketCode}
-                onChange={(e) => setSearchTicketCode(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-blue-100 focus:border-blue-500"
-              />
-            </div>
-            <div className="flex items-center space-x-2">
-              <button
-                type="submit"
-                disabled={isLoadingBookings}
-                className="flex-1 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition-colors shadow-xs flex items-center justify-center space-x-1"
-              >
-                <Search size={14} />
-                <span>Tìm kiếm</span>
-              </button>
-              {(searchPhone || searchTicketCode) && (
+          <form onSubmit={handleSearchSubmit} className="space-y-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="relative">
+                <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" size={16} />
+                <input
+                  type="text"
+                  placeholder="Tìm theo số điện thoại khách..."
+                  aria-label="Số điện thoại khách hàng"
+                  value={searchPhone}
+                  onChange={(e) => setSearchPhone(e.target.value)}
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-blue-100 focus:border-blue-500"
+                />
+              </div>
+              <div className="relative">
+                <Ticket className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" size={16} />
+                <input
+                  type="text"
+                  placeholder="Tìm theo mã vé lẻ (VX...)..."
+                  aria-label="Mã vé cần tìm"
+                  value={searchTicketCode}
+                  onChange={(e) => setSearchTicketCode(e.target.value)}
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-blue-100 focus:border-blue-500"
+                />
+              </div>
+              <div className="flex items-center space-x-2">
                 <button
-                  type="button"
-                  onClick={() => {
-                    setSearchPhone('');
-                    setSearchTicketCode('');
-                    fetchBookings();
-                  }}
-                  className="px-3 py-2.5 rounded-xl border border-gray-200 text-xs font-bold text-gray-500 hover:bg-gray-50"
+                  type="submit"
+                  disabled={isLoadingBookings}
+                  className="flex-1 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition-colors shadow-xs flex items-center justify-center space-x-1 cursor-pointer"
                 >
-                  Xóa lọc
+                  <Search size={14} />
+                  <span>Tìm kiếm</span>
                 </button>
-              )}
+                {(searchPhone || searchTicketCode || statusFilter !== 'ALL' || fromDate || toDate) && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const needRefetch = Boolean(searchPhone || searchTicketCode);
+                      setSearchPhone('');
+                      setSearchTicketCode('');
+                      setStatusFilter('ALL');
+                      setFromDate('');
+                      setToDate('');
+                      setBookingsPage(1);
+                      if (needRefetch) {
+                        BookingService.getAllBookingsAdmin().then((res) => {
+                          if (res.success && Array.isArray(res.data)) setBookings(res.data);
+                        }).catch(() => {});
+                      }
+                    }}
+                    className="px-3 py-2.5 rounded-xl border border-gray-200 text-xs font-bold text-gray-500 hover:bg-gray-50 cursor-pointer"
+                  >
+                    Xóa lọc
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              <div className="flex items-center gap-1.5">
+                <ListFilter size={14} className="text-gray-400 shrink-0" />
+                <select
+                  aria-label="Lọc theo trạng thái đơn"
+                  value={statusFilter}
+                  onChange={(e) => setStatusFilter(e.target.value)}
+                  className="py-2 px-3 rounded-xl border border-gray-200 text-xs font-semibold cursor-pointer focus:border-blue-500 focus:outline-none"
+                >
+                  <option value="ALL">Tất cả trạng thái</option>
+                  <option value="PAID">Đã thanh toán / Hoàn thành</option>
+                  <option value="PENDING_PAYMENT">Đang giữ chỗ / Chờ TT</option>
+                  <option value="CANCEL_REQUESTED">Yêu cầu hủy</option>
+                  <option value="CANCELLED">Đã hủy</option>
+                  <option value="EXPIRED">Hết hạn giữ chỗ</option>
+                </select>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <Calendar size={14} className="text-gray-400 shrink-0" />
+                <select
+                  aria-label="Loại ngày lọc"
+                  value={dateFilterField}
+                  onChange={(e) => setDateFilterField(e.target.value as 'createdAt' | 'departureTime')}
+                  className="py-2 px-3 rounded-xl border border-gray-200 text-xs font-semibold cursor-pointer focus:border-blue-500 focus:outline-none"
+                >
+                  <option value="createdAt">Ngày đặt đơn</option>
+                  <option value="departureTime">Ngày khởi hành dự kiến</option>
+                </select>
+                <div className="w-32">
+                  <VietnameseDateInput
+                    value={fromDate}
+                    onValueChange={setFromDate}
+                    ariaLabel="Từ ngày"
+                    placeholder="Từ ngày"
+                    className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs"
+                  />
+                </div>
+                <span className="text-xs text-gray-400">–</span>
+                <div className="w-32">
+                  <VietnameseDateInput
+                    value={toDate}
+                    min={fromDate || undefined}
+                    onValueChange={setToDate}
+                    ariaLabel="Đến ngày"
+                    placeholder="Đến ngày"
+                    className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs"
+                  />
+                </div>
+              </div>
             </div>
           </form>
         )}
@@ -773,28 +883,29 @@ export const TicketManagement: React.FC = () => {
               <RefreshCw size={24} className="animate-spin mx-auto text-blue-600" />
               <p className="text-xs text-gray-400">Đang tải danh sách đơn đặt vé...</p>
             </div>
-          ) : bookings.length === 0 ? (
+          ) : filteredBookings.length === 0 ? (
             <div className="py-20 text-center space-y-3">
               <Ticket size={32} className="mx-auto text-gray-300" />
               <p className="text-xs text-gray-500 font-bold">Không tìm thấy đơn đặt vé nào</p>
-              <p className="text-[11px] text-gray-400">Thử tìm kiếm với số điện thoại hoặc mã vé khác</p>
+              <p className="text-[11px] text-gray-400">Thử thay đổi bộ lọc ngày, trạng thái hoặc số điện thoại / mã vé</p>
             </div>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-xs">
-                <thead>
-                  <tr className="border-b border-gray-100 text-gray-400 font-bold uppercase tracking-wider bg-gray-50/50">
-                    <th className="py-3.5 px-4">Mã Đơn</th>
-                    <th className="py-3.5 px-4">Khách Hàng</th>
-                    <th className="py-3.5 px-4">Chuyến Xe</th>
-                    <th className="py-3.5 px-4">Ghế / Vé</th>
-                    <th className="py-3.5 px-4 text-right">Tổng Tiền</th>
-                    <th className="py-3.5 px-4 text-center">Trạng Thái</th>
-                    <th className="py-3.5 px-4 text-right">Thao Tác</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-50">
-                  {bookings.map((booking) => {
+            <>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr className="border-b border-gray-100 text-gray-400 font-bold uppercase tracking-wider bg-gray-50/50">
+                      <th className="py-3.5 px-4">Mã Đơn</th>
+                      <th className="py-3.5 px-4">Khách Hàng</th>
+                      <th className="py-3.5 px-4">Chuyến Xe</th>
+                      <th className="py-3.5 px-4">Ghế / Vé</th>
+                      <th className="py-3.5 px-4 text-right">Tổng Tiền</th>
+                      <th className="py-3.5 px-4 text-center">Trạng Thái</th>
+                      <th className="py-3.5 px-4 text-right">Thao Tác</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-50">
+                    {paginatedBookings.map((booking) => {
                     const trip = booking.trip;
                     const seatCount = ticketCounts[booking.id] || booking.tickets?.length || booking.seats?.length || 1;
                     return (
@@ -842,10 +953,38 @@ export const TicketManagement: React.FC = () => {
                         </td>
                       </tr>
                     );
-                  })}
-                </tbody>
-              </table>
-            </div>
+                    })}
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="px-4 py-3 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500">
+                <div>
+                  Hiển thị <strong>{(safeBookingsPage - 1) * BOOKINGS_PAGE_SIZE + 1}–{Math.min(safeBookingsPage * BOOKINGS_PAGE_SIZE, filteredBookings.length)}</strong> trên tổng <strong>{filteredBookings.length}</strong> đơn ({BOOKINGS_PAGE_SIZE} dòng/trang)
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    disabled={safeBookingsPage <= 1}
+                    onClick={() => setBookingsPage((p) => Math.max(1, p - 1))}
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-gray-200 font-semibold hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                  >
+                    <ChevronLeft size={14} />
+                    <span>Trước</span>
+                  </button>
+                  <span className="font-bold">Trang {safeBookingsPage} / {bookingsTotalPages}</span>
+                  <button
+                    type="button"
+                    disabled={safeBookingsPage >= bookingsTotalPages}
+                    onClick={() => setBookingsPage((p) => Math.min(bookingsTotalPages, p + 1))}
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-gray-200 font-semibold hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                  >
+                    <span>Sau</span>
+                    <ChevronRight size={14} />
+                  </button>
+                </div>
+              </div>
+            </>
           )}
         </div>
       )}

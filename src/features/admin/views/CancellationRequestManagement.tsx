@@ -4,6 +4,7 @@ import toast from 'react-hot-toast';
 import { AdminPageLayout } from '../../../components/AdminPageLayout';
 import { DataTable, type Column } from '../../../components/DataTable';
 import { FormModal } from '../../../components/FormModal';
+import { VietnameseDateInput } from '../../../components/VietnameseDateInput';
 import { CancellationService } from '../../../services/cancellation.service';
 import type { CancellationRequest, CancellationStatus } from '../../booking/types/cancellation.types';
 
@@ -31,6 +32,8 @@ export function CancellationRequestManagement() {
   const [requests, setRequests] = useState<CancellationRequest[]>([]);
   const [status, setStatus] = useState<CancellationStatus>('PENDING');
   const [query, setQuery] = useState('');
+  const [fromDate, setFromDate] = useState('');
+  const [toDate, setToDate] = useState('');
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -41,7 +44,7 @@ export function CancellationRequestManagement() {
   const [resolving, setResolving] = useState(false);
   const resolveLock = useRef(false);
   const sequence = useRef(0);
-  const pageSize = 10;
+  const pageSize = 20;
   const invalidateRequests = useCallback(() => { sequence.current++; }, []);
 
   const load = useCallback(async (initial = false) => {
@@ -83,10 +86,17 @@ export function CancellationRequestManagement() {
   }, { PENDING: 0, APPROVED: 0, REJECTED: 0 }), [requests]);
   const filtered = useMemo(() => requests.filter(request => {
     if (request.status !== status) return false;
+    if (fromDate || toDate) {
+      const created = request.createdAt ? new Date(request.createdAt) : null;
+      if (!created || Number.isNaN(created.getTime())) return false;
+      const ymd = `${created.getFullYear()}-${String(created.getMonth() + 1).padStart(2, '0')}-${String(created.getDate()).padStart(2, '0')}`;
+      if (fromDate && ymd < fromDate) return false;
+      if (toDate && ymd > toDate) return false;
+    }
     const booking = request.booking;
     const text = `${request.id} ${booking.id} ${booking.bookingCode} ${booking.customer.fullName} ${booking.customer.phoneNumber || ''} ${booking.customer.email} ${booking.trip.route.departureLocation} ${booking.trip.route.arrivalLocation}`;
     return normalize(text).includes(normalize(query.trim()));
-  }), [requests, status, query]);
+  }), [requests, status, query, fromDate, toDate]);
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const currentPage = Math.min(page, totalPages);
   const visible = filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize);
@@ -199,14 +209,44 @@ export function CancellationRequestManagement() {
             );
           })}
         </div>
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <label className="relative block w-full sm:max-w-md">
-            <Search size={16} className="absolute left-3 top-3 text-slate-400" />
-            <input aria-label="Tìm yêu cầu hủy vé" value={query}
-              onChange={event => { setQuery(event.target.value); setPage(1); }}
-              placeholder="Mã vé, tên khách, số điện thoại hoặc tuyến xe"
-              className="w-full rounded-lg border border-slate-600 bg-slate-900 py-2.5 pl-9 pr-3 text-sm text-white placeholder:text-slate-500 focus:border-blue-400 focus:outline-none focus:ring-1 focus:ring-blue-400" />
-          </label>
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-wrap items-center gap-2.5 flex-1">
+            <label className="relative block w-full sm:max-w-sm">
+              <Search size={16} className="absolute left-3 top-3 text-slate-400" />
+              <input aria-label="Tìm yêu cầu hủy vé" value={query}
+                onChange={event => { setQuery(event.target.value); setPage(1); }}
+                placeholder="Mã vé, tên khách, số điện thoại hoặc tuyến xe"
+                className="w-full rounded-lg border border-slate-600 bg-slate-900 py-2.5 pl-9 pr-3 text-sm text-white placeholder:text-slate-500 focus:border-blue-400 focus:outline-none focus:ring-1 focus:ring-blue-400" />
+            </label>
+            <div className="w-36">
+              <VietnameseDateInput
+                value={fromDate}
+                onValueChange={(v) => { setFromDate(v); setPage(1); }}
+                ariaLabel="Từ ngày gửi yêu cầu"
+                placeholder="Từ ngày"
+                className="w-full rounded-lg border border-slate-600 bg-slate-900 px-3 py-2.5 text-xs text-slate-200"
+              />
+            </div>
+            <div className="w-36">
+              <VietnameseDateInput
+                value={toDate}
+                min={fromDate || undefined}
+                onValueChange={(v) => { setToDate(v); setPage(1); }}
+                ariaLabel="Đến ngày gửi yêu cầu"
+                placeholder="Đến ngày"
+                className="w-full rounded-lg border border-slate-600 bg-slate-900 px-3 py-2.5 text-xs text-slate-200"
+              />
+            </div>
+            {(query || fromDate || toDate) && (
+              <button
+                type="button"
+                onClick={() => { setQuery(''); setFromDate(''); setToDate(''); setPage(1); }}
+                className="rounded-lg border border-slate-600 px-3 py-2.5 text-xs font-semibold text-slate-300 hover:bg-slate-700 hover:text-white cursor-pointer"
+              >
+                Xóa lọc
+              </button>
+            )}
+          </div>
           <p className="text-xs text-slate-400">Tự cập nhật mỗi 30 giây khi mở trang</p>
         </div>
       </div>
@@ -228,7 +268,7 @@ export function CancellationRequestManagement() {
         </div>
       ) : <>
         <div className="hidden xl:block">
-        <DataTable data={visible} columns={columns} isLoading={loading} actions={row => (
+        <DataTable data={visible} columns={columns} isLoading={loading} pagination={false} actions={row => (
           <div className="flex items-center gap-1.5">
             <button onClick={() => open(row)} title="Xem chi tiết yêu cầu"
               className="rounded-lg p-2 text-slate-300 hover:bg-slate-700 hover:text-white">

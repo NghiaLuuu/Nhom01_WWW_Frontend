@@ -20,7 +20,9 @@ import {
   AlertCircle,
   XCircle,
   ExternalLink,
+  ChevronLeft,
   ChevronRight,
+  Calendar,
   MousePointerClick,
   Globe,
   SlidersHorizontal,
@@ -41,6 +43,9 @@ import {
   type JourneyClusterDto
 } from '../../../services/tracking.service';
 import toast from 'react-hot-toast';
+import { VietnameseDateInput } from '../../../components/VietnameseDateInput';
+
+const TRACKING_PAGE_SIZE = 20;
 
 const EMPTY_ANALYTICS: TrackingAnalyticsResponse = {
   totalSessions: 0,
@@ -75,6 +80,9 @@ export const UserTrackingHub: React.FC = () => {
   const [presenceFilter, setPresenceFilter] = useState<'ALL' | 'ONLINE' | 'IDLE' | 'OFFLINE'>('ALL');
   const [customerTypeFilter, setCustomerTypeFilter] = useState<'ALL' | 'REGISTERED' | 'GUEST'>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
+  const [liveFromDate, setLiveFromDate] = useState('');
+  const [liveToDate, setLiveToDate] = useState('');
+  const [livePage, setLivePage] = useState(1);
 
   // Slide Drawer for Session Inspection
   const [drawerSessionId, setDrawerSessionId] = useState<string | null>(null);
@@ -85,6 +93,9 @@ export const UserTrackingHub: React.FC = () => {
   // ==================== TAB 2: BEHAVIOR ANALYTICS STATE ====================
   const [analytics, setAnalytics] = useState<TrackingAnalyticsResponse>(EMPTY_ANALYTICS);
   const [analyticsLoading, setAnalyticsLoading] = useState(true);
+  const [recentFromDate, setRecentFromDate] = useState('');
+  const [recentToDate, setRecentToDate] = useState('');
+  const [recentPage, setRecentPage] = useState(1);
 
   // ==================== TAB 3: CUSTOMER JOURNEY STATE ====================
   const [searchIdentifier, setSearchIdentifier] = useState(searchParams.get('id') || '');
@@ -315,7 +326,17 @@ export const UserTrackingHub: React.FC = () => {
       if (customerTypeFilter === 'REGISTERED' && !v.isRegisteredCustomer) return false;
       if (customerTypeFilter === 'GUEST' && v.isRegisteredCustomer) return false;
 
-      // 3. Search Query
+      // 3. Date Range Filter (lastActivityTime)
+      if (liveFromDate || liveToDate) {
+        const raw = v.lastActivityTime ? v.lastActivityTime.replace(' ', 'T') : '';
+        const d = raw ? new Date(raw) : null;
+        if (!d || Number.isNaN(d.getTime())) return false;
+        const ymd = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        if (liveFromDate && ymd < liveFromDate) return false;
+        if (liveToDate && ymd > liveToDate) return false;
+      }
+
+      // 4. Search Query
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();
         const matchIp = v.ipAddress?.toLowerCase().includes(q);
@@ -328,7 +349,43 @@ export const UserTrackingHub: React.FC = () => {
 
       return true;
     });
-  }, [processedVisitors, presenceFilter, customerTypeFilter, searchQuery]);
+  }, [processedVisitors, presenceFilter, customerTypeFilter, searchQuery, liveFromDate, liveToDate]);
+
+  const liveTotalPages = Math.max(1, Math.ceil(filteredLiveVisitors.length / TRACKING_PAGE_SIZE));
+  const safeLivePage = Math.min(livePage, liveTotalPages);
+  const paginatedLiveVisitors = useMemo(() => {
+    const start = (safeLivePage - 1) * TRACKING_PAGE_SIZE;
+    return filteredLiveVisitors.slice(start, start + TRACKING_PAGE_SIZE);
+  }, [filteredLiveVisitors, safeLivePage]);
+
+  useEffect(() => {
+    setLivePage(1);
+  }, [presenceFilter, customerTypeFilter, searchQuery, liveFromDate, liveToDate]);
+
+  const filteredRecentSessions = useMemo(() => {
+    const list = analytics.recentSessions || [];
+    if (!recentFromDate && !recentToDate) return list;
+    return list.filter(s => {
+      const raw = s.createdAt ? s.createdAt.replace(' ', 'T') : '';
+      const d = raw ? new Date(raw) : null;
+      if (!d || Number.isNaN(d.getTime())) return false;
+      const ymd = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      if (recentFromDate && ymd < recentFromDate) return false;
+      if (recentToDate && ymd > recentToDate) return false;
+      return true;
+    });
+  }, [analytics.recentSessions, recentFromDate, recentToDate]);
+
+  const recentTotalPages = Math.max(1, Math.ceil(filteredRecentSessions.length / TRACKING_PAGE_SIZE));
+  const safeRecentPage = Math.min(recentPage, recentTotalPages);
+  const paginatedRecentSessions = useMemo(() => {
+    const start = (safeRecentPage - 1) * TRACKING_PAGE_SIZE;
+    return filteredRecentSessions.slice(start, start + TRACKING_PAGE_SIZE);
+  }, [filteredRecentSessions, safeRecentPage]);
+
+  useEffect(() => {
+    setRecentPage(1);
+  }, [recentFromDate, recentToDate]);
 
   return (
     <div className="space-y-6">
@@ -616,6 +673,47 @@ export const UserTrackingHub: React.FC = () => {
                 </button>
               </div>
 
+              {/* DATE RANGE FILTER */}
+              <div className="flex items-center gap-1.5">
+                <Calendar size={14} className="text-slate-400 shrink-0" />
+                <div className="w-28">
+                  <VietnameseDateInput
+                    value={liveFromDate}
+                    onValueChange={setLiveFromDate}
+                    ariaLabel="Hoạt động từ ngày"
+                    placeholder="Từ ngày"
+                    className="w-full py-1.5 px-2.5 text-xs bg-slate-950 border border-slate-700 rounded-xl text-slate-200"
+                  />
+                </div>
+                <span className="text-xs text-slate-500">–</span>
+                <div className="w-28">
+                  <VietnameseDateInput
+                    value={liveToDate}
+                    min={liveFromDate || undefined}
+                    onValueChange={setLiveToDate}
+                    ariaLabel="Hoạt động đến ngày"
+                    placeholder="Đến ngày"
+                    className="w-full py-1.5 px-2.5 text-xs bg-slate-950 border border-slate-700 rounded-xl text-slate-200"
+                  />
+                </div>
+              </div>
+
+              {(searchQuery || presenceFilter !== 'ALL' || customerTypeFilter !== 'ALL' || liveFromDate || liveToDate) && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery('');
+                    setPresenceFilter('ALL');
+                    setCustomerTypeFilter('ALL');
+                    setLiveFromDate('');
+                    setLiveToDate('');
+                  }}
+                  className="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-semibold text-slate-300 hover:bg-slate-700 hover:text-white transition-colors cursor-pointer"
+                >
+                  Xóa lọc
+                </button>
+              )}
+
             </div>
           </div>
 
@@ -646,7 +744,7 @@ export const UserTrackingHub: React.FC = () => {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-700/60">
-                  {filteredLiveVisitors.map((v, vIdx) => {
+                  {paginatedLiveVisitors.map((v, vIdx) => {
                     const isOnline = v.computedStatus === 'ONLINE';
                     const isIdle = v.computedStatus === 'IDLE';
 
@@ -773,6 +871,35 @@ export const UserTrackingHub: React.FC = () => {
                 </tbody>
               </table>
             </div>
+
+            {filteredLiveVisitors.length > 0 && (
+              <div className="px-4 py-3 border-t border-slate-700 bg-slate-900/40 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+                <div>
+                  Hiển thị <strong className="text-slate-200">{(safeLivePage - 1) * TRACKING_PAGE_SIZE + 1}–{Math.min(safeLivePage * TRACKING_PAGE_SIZE, filteredLiveVisitors.length)}</strong> trên tổng <strong className="text-slate-200">{filteredLiveVisitors.length}</strong> phiên ({TRACKING_PAGE_SIZE} dòng/trang)
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    disabled={safeLivePage <= 1}
+                    onClick={() => setLivePage((p) => Math.max(1, p - 1))}
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                  >
+                    <ChevronLeft size={14} />
+                    <span>Trước</span>
+                  </button>
+                  <span className="font-semibold text-slate-200">Trang {safeLivePage} / {liveTotalPages}</span>
+                  <button
+                    type="button"
+                    disabled={safeLivePage >= liveTotalPages}
+                    onClick={() => setLivePage((p) => Math.min(liveTotalPages, p + 1))}
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                  >
+                    <span>Sau</span>
+                    <ChevronRight size={14} />
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
 
         </div>
@@ -927,12 +1054,44 @@ export const UserTrackingHub: React.FC = () => {
 
           {/* Recent Sessions Table with Instant A-Z Inspect Button */}
           <div className="rounded-2xl bg-slate-800 border border-slate-700 shadow-sm overflow-hidden">
-            <div className="p-4 sm:p-5 border-b border-slate-700 flex items-center justify-between">
+            <div className="p-4 sm:p-5 border-b border-slate-700 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <Users size={16} className="text-purple-400" />
                 <h3 className="font-bold text-white text-sm">
-                  Phiên Truy Cập Gần Đây (Bấm &quot;Xem A-Z&quot; để mở bản đồ hành trình)
+                  Phiên Truy Cập Gần Đây ({filteredRecentSessions.length})
                 </h3>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <Calendar size={14} className="text-slate-400 shrink-0" />
+                <div className="w-28">
+                  <VietnameseDateInput
+                    value={recentFromDate}
+                    onValueChange={setRecentFromDate}
+                    ariaLabel="Phiên truy cập từ ngày"
+                    placeholder="Từ ngày"
+                    className="w-full py-1.5 px-2.5 text-xs bg-slate-900 border border-slate-700 rounded-xl text-slate-200"
+                  />
+                </div>
+                <span className="text-xs text-slate-500">–</span>
+                <div className="w-28">
+                  <VietnameseDateInput
+                    value={recentToDate}
+                    min={recentFromDate || undefined}
+                    onValueChange={setRecentToDate}
+                    ariaLabel="Phiên truy cập đến ngày"
+                    placeholder="Đến ngày"
+                    className="w-full py-1.5 px-2.5 text-xs bg-slate-900 border border-slate-700 rounded-xl text-slate-200"
+                  />
+                </div>
+                {(recentFromDate || recentToDate) && (
+                  <button
+                    type="button"
+                    onClick={() => { setRecentFromDate(''); setRecentToDate(''); }}
+                    className="px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-semibold text-slate-300 hover:bg-slate-700 hover:text-white cursor-pointer"
+                  >
+                    Xóa lọc
+                  </button>
+                )}
               </div>
             </div>
 
@@ -947,7 +1106,7 @@ export const UserTrackingHub: React.FC = () => {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-700/60">
-                  {(analytics.recentSessions || []).map((s, sIdx) => (
+                  {paginatedRecentSessions.map((s, sIdx) => (
                     <tr key={`${s.sessionId}-${sIdx}`} className="hover:bg-slate-700/30 transition-colors">
                       <td className="py-2 px-3">
                         <div className="font-mono font-semibold text-white truncate">
@@ -983,9 +1142,45 @@ export const UserTrackingHub: React.FC = () => {
                       </td>
                     </tr>
                   ))}
+                  {filteredRecentSessions.length === 0 && (
+                    <tr>
+                      <td colSpan={4} className="py-8 text-center text-slate-400 text-xs">
+                        Không có phiên truy cập phù hợp trong khoảng ngày đã chọn.
+                      </td>
+                    </tr>
+                  )}
                 </tbody>
               </table>
             </div>
+
+            {filteredRecentSessions.length > 0 && (
+              <div className="px-4 py-3 border-t border-slate-700 bg-slate-900/40 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+                <div>
+                  Hiển thị <strong className="text-slate-200">{(safeRecentPage - 1) * TRACKING_PAGE_SIZE + 1}–{Math.min(safeRecentPage * TRACKING_PAGE_SIZE, filteredRecentSessions.length)}</strong> trên tổng <strong className="text-slate-200">{filteredRecentSessions.length}</strong> phiên ({TRACKING_PAGE_SIZE} dòng/trang)
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    disabled={safeRecentPage <= 1}
+                    onClick={() => setRecentPage((p) => Math.max(1, p - 1))}
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                  >
+                    <ChevronLeft size={14} />
+                    <span>Trước</span>
+                  </button>
+                  <span className="font-semibold text-slate-200">Trang {safeRecentPage} / {recentTotalPages}</span>
+                  <button
+                    type="button"
+                    disabled={safeRecentPage >= recentTotalPages}
+                    onClick={() => setRecentPage((p) => Math.min(recentTotalPages, p + 1))}
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                  >
+                    <span>Sau</span>
+                    <ChevronRight size={14} />
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
 
         </div>

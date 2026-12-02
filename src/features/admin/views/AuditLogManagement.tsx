@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import toast from 'react-hot-toast';
 import { AuditLogService, type AuditLog, type PageResponse } from '../../../services/auditlog.service';
+import { VietnameseDateInput } from '../../../components/VietnameseDateInput';
 import { 
   Shield, 
   Clock, 
@@ -12,7 +13,8 @@ import {
   RefreshCw, 
   Sparkles, 
   Layers, 
-  Terminal
+  Terminal,
+  Calendar
 } from 'lucide-react';
 
 const ACTION_STYLES: Record<string, string> = {
@@ -36,11 +38,13 @@ export const AuditLogManagement: React.FC = () => {
   const [entityNames, setEntityNames] = useState<string[]>(['Trip', 'Booking', 'Route', 'UserSession', 'Vehicle', 'Staff', 'Customer']);
   const [selectedEntity, setSelectedEntity] = useState<string>('');
   const [selectedAction, setSelectedAction] = useState<string>('');
+  const [fromDate, setFromDate] = useState<string>('');
+  const [toDate, setToDate] = useState<string>('');
   const [userEmail, setUserEmail] = useState<string>('');
   const [emailSearchTerm, setEmailSearchTerm] = useState<string>('');
   const [emailSuggestions, setEmailSuggestions] = useState<string[]>([]);
   const [isEmailDropdownOpen, setIsEmailDropdownOpen] = useState(false);
-  const [pageSize, setPageSize] = useState(10);
+  const [pageSize, setPageSize] = useState(20);
   const [currentPage, setCurrentPage] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
   const [totalElements, setTotalElements] = useState(0);
@@ -65,7 +69,10 @@ export const AuditLogManagement: React.FC = () => {
         currentPage,
         pageSize,
         selectedEntity || undefined,
-        userEmail || undefined
+        userEmail || undefined,
+        selectedAction || undefined,
+        fromDate || undefined,
+        toDate || undefined
       );
       if (res && res.success && res.data && Array.isArray(res.data.content)) {
         const pageData: PageResponse<AuditLog> = res.data;
@@ -86,7 +93,7 @@ export const AuditLogManagement: React.FC = () => {
     } finally {
       setIsLoading(false);
     }
-  }, [currentPage, pageSize, selectedEntity, userEmail]);
+  }, [currentPage, pageSize, selectedEntity, userEmail, selectedAction, fromDate, toDate]);
 
   useEffect(() => {
     fetchEntityNames();
@@ -157,15 +164,26 @@ export const AuditLogManagement: React.FC = () => {
     );
   };
 
-  // Filter logs by selectedAction and search locally if fallback
+  // Filter logs by selectedAction, date range, and search locally if fallback
   const filteredLogs = useMemo(() => {
     return logs.filter(log => {
       const matchAction = !selectedAction || log.action === selectedAction;
       const matchEntity = !selectedEntity || log.entityName === selectedEntity;
       const matchEmail = !userEmail || (log.userEmail && log.userEmail.toLowerCase().includes(userEmail.toLowerCase()));
-      return matchAction && matchEntity && matchEmail;
+      let matchDate = true;
+      if (fromDate || toDate) {
+        const d = log.createdAt ? new Date(log.createdAt) : null;
+        if (!d || Number.isNaN(d.getTime())) {
+          matchDate = false;
+        } else {
+          const ymd = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          if (fromDate && ymd < fromDate) matchDate = false;
+          if (toDate && ymd > toDate) matchDate = false;
+        }
+      }
+      return matchAction && matchEntity && matchEmail && matchDate;
     });
-  }, [logs, selectedAction, selectedEntity, userEmail]);
+  }, [logs, selectedAction, selectedEntity, userEmail, fromDate, toDate]);
 
   // Dynamic KPI calculations
   const kpiStats = useMemo(() => {
@@ -177,7 +195,9 @@ export const AuditLogManagement: React.FC = () => {
   }, [logs, totalElements]);
 
   const startRecord = filteredLogs.length > 0 ? currentPage * pageSize + 1 : 0;
-  const endRecord = Math.min((currentPage + 1) * pageSize, filteredLogs.length);
+  const endRecord = filteredLogs.length > 0
+    ? Math.min(currentPage * pageSize + filteredLogs.length, totalElements || filteredLogs.length)
+    : 0;
 
   return (
     <div className="space-y-6">
@@ -303,6 +323,31 @@ export const AuditLogManagement: React.FC = () => {
               </select>
             </div>
 
+            {/* Date Range Filter */}
+            <div className="flex items-center gap-1.5">
+              <Calendar size={14} className="text-slate-400 shrink-0" />
+              <div className="w-28">
+                <VietnameseDateInput
+                  value={fromDate}
+                  onValueChange={(v) => { setFromDate(v); setCurrentPage(0); }}
+                  ariaLabel="Nhật ký từ ngày"
+                  placeholder="Từ ngày"
+                  className="w-full py-1.5 px-2.5 text-xs bg-slate-900 border border-slate-700 rounded-xl text-slate-200"
+                />
+              </div>
+              <span className="text-xs text-slate-500">–</span>
+              <div className="w-28">
+                <VietnameseDateInput
+                  value={toDate}
+                  min={fromDate || undefined}
+                  onValueChange={(v) => { setToDate(v); setCurrentPage(0); }}
+                  ariaLabel="Nhật ký đến ngày"
+                  placeholder="Đến ngày"
+                  className="w-full py-1.5 px-2.5 text-xs bg-slate-900 border border-slate-700 rounded-xl text-slate-200"
+                />
+              </div>
+            </div>
+
             {/* Page Size */}
             <div className="relative">
               <select
@@ -315,6 +360,24 @@ export const AuditLogManagement: React.FC = () => {
                 ))}
               </select>
             </div>
+
+            {(selectedEntity || selectedAction || userEmail || emailSearchTerm || fromDate || toDate) && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedEntity('');
+                  setSelectedAction('');
+                  setUserEmail('');
+                  setEmailSearchTerm('');
+                  setFromDate('');
+                  setToDate('');
+                  setCurrentPage(0);
+                }}
+                className="py-1.5 px-3 text-xs font-semibold rounded-xl bg-slate-900 border border-slate-700 text-slate-300 hover:bg-slate-800 hover:text-white transition-colors cursor-pointer"
+              >
+                Xóa lọc
+              </button>
+            )}
           </div>
 
           {/* Right: Refresh button */}

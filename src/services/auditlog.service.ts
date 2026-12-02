@@ -24,14 +24,21 @@ export interface PageResponse<T> {
 }
 
 export const AuditLogService = {
-  getAuditLogs: async (page: number, size: number, entityName?: string, userEmail?: string) => {
+  getAuditLogs: async (
+    page: number,
+    size: number,
+    entityName?: string,
+    userEmail?: string,
+    action?: string,
+    fromDate?: string,
+    toDate?: string
+  ) => {
     const params: Record<string, string | number> = { page, size };
-    if (entityName) {
-      params.entityName = entityName;
-    }
-    if (userEmail) {
-      params.userEmail = userEmail;
-    }
+    if (entityName) params.entityName = entityName;
+    if (userEmail) params.userEmail = userEmail;
+    if (action) params.action = action;
+    if (fromDate) params.fromDate = fromDate;
+    if (toDate) params.toDate = toDate;
     const res = await api.get('/audit-logs', { params });
     return res.data;
   },
